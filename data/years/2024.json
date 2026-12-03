@@ -1,0 +1,790 @@
+{
+ "year": 2024,
+ "static": true,
+ "images": {
+  "wide": "assets/years/2024-wide.webp"
+ },
+ "picks": {},
+ "frozen": true,
+ "frozenAt": "2025-01-01T00:00:00Z",
+ "stats": {
+  "year": 2024,
+  "asOf": "2025-01-01",
+  "anime": {
+   "completed": 1029,
+   "mean": 6.51,
+   "episodes": 14574
+  },
+  "manga": {
+   "completed": 122,
+   "mean": 6.58,
+   "chapters": 3463
+  },
+  "months": [
+   3,
+   2,
+   6,
+   7,
+   6,
+   13,
+   5,
+   0,
+   6,
+   12,
+   6,
+   6
+  ],
+  "prevMonths": [
+   5,
+   0,
+   1,
+   1,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   6
+  ],
+  "total": 72,
+  "prevTotal": 28,
+  "change": 157.14,
+  "yearMean": 6.99,
+  "genres": [
+   {
+    "name": "Kids",
+    "count": 40,
+    "mean": 7.35
+   },
+   {
+    "name": "Shounen",
+    "count": 120,
+    "mean": 7.25
+   },
+   {
+    "name": "Adventure",
+    "count": 181,
+    "mean": 7.23
+   },
+   {
+    "name": "Suspense",
+    "count": 87,
+    "mean": 7.15
+   },
+   {
+    "name": "Mystery",
+    "count": 73,
+    "mean": 6.99
+   }
+  ],
+  "studios": [
+   {
+    "name": "ufotable",
+    "count": 19,
+    "mean": 8.26
+   },
+   {
+    "name": "White Fox",
+    "count": 18,
+    "mean": 7.89
+   },
+   {
+    "name": "OLM",
+    "count": 29,
+    "mean": 7.48
+   },
+   {
+    "name": "Madhouse",
+    "count": 17,
+    "mean": 7.41
+   },
+   {
+    "name": "Shin-Ei Animation",
+    "count": 19,
+    "mean": 7.26
+   }
+  ],
+  "seasonals": {
+   "Winter": {
+    "count": 7,
+    "featured": {
+     "malId": 52299,
+     "title": "Ore dake Level Up na Ken",
+     "cover": "https://cdn.myanimelist.net/images/anime/1801/142390l.jpg",
+     "score": 9
+    },
+    "options": [
+     {
+      "malId": 52299,
+      "title": "Ore dake Level Up na Ken",
+      "cover": "https://cdn.myanimelist.net/images/anime/1801/142390l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 52701,
+      "title": "Dungeon Meshi",
+      "cover": "https://cdn.myanimelist.net/images/anime/1711/142478l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 53590,
+      "title": "Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita.",
+      "cover": "https://cdn.myanimelist.net/images/anime/1280/138474l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 55973,
+      "title": "30-sai made Doutei dato Mahoutsukai ni Nareru Rashii",
+      "cover": "https://cdn.myanimelist.net/images/anime/1762/139690l.jpg",
+      "score": 7
+     },
+     {
+      "malId": 51180,
+      "title": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 3rd Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1332/139318l.jpg",
+      "score": 5
+     },
+     {
+      "malId": 52482,
+      "title": "Sasaki to Pii-chan",
+      "cover": "https://cdn.myanimelist.net/images/anime/1624/139672l.jpg",
+      "score": 4
+     },
+     {
+      "malId": 57315,
+      "title": "Meitou \"Isekai no Yu\" Kaitakuki: Around 40 Onsen Mania no Tensei Saki wa, Nonbiri Onsen Tengoku deshita",
+      "cover": "https://cdn.myanimelist.net/images/anime/1502/139926l.jpg",
+      "score": 1
+     }
+    ]
+   },
+   "Spring": {
+    "count": 5,
+    "featured": {
+     "malId": 55888,
+     "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+     "cover": "https://cdn.myanimelist.net/images/anime/1876/141251l.jpg",
+     "score": 8
+    },
+    "options": [
+     {
+      "malId": 55888,
+      "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+      "cover": "https://cdn.myanimelist.net/images/anime/1876/141251l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 49458,
+      "title": "Kono Subarashii Sekai ni Shukufuku wo! 3",
+      "cover": "https://cdn.myanimelist.net/images/anime/1758/141268l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 55701,
+      "title": "Kimetsu no Yaiba: Hashira Geiko-hen",
+      "cover": "https://cdn.myanimelist.net/images/anime/1565/142711l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 53356,
+      "title": "Shuumatsu Train Doko e Iku?",
+      "cover": "https://cdn.myanimelist.net/images/anime/1224/137451l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 52196,
+      "title": "Date A Live V",
+      "cover": "https://cdn.myanimelist.net/images/anime/1659/141438l.jpg",
+      "score": 7
+     }
+    ]
+   },
+   "Summer": {
+    "count": 7,
+    "featured": {
+     "malId": 58059,
+     "title": "Tsue to Tsurugi no Wistoria",
+     "cover": "https://cdn.myanimelist.net/images/anime/1281/144104l.jpg",
+     "score": 8
+    },
+    "options": [
+     {
+      "malId": 58059,
+      "title": "Tsue to Tsurugi no Wistoria",
+      "cover": "https://cdn.myanimelist.net/images/anime/1281/144104l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 57217,
+      "title": "Katsute Mahou Shoujo to Aku wa Tekitai shiteita.",
+      "cover": "https://cdn.myanimelist.net/images/anime/1653/143959l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 59505,
+      "title": "Kankin Kuiki Level X",
+      "cover": "https://cdn.myanimelist.net/images/anime/1509/144685l.jpg",
+      "score": 7
+     },
+     {
+      "malId": 40333,
+      "title": "Uzumaki",
+      "cover": "https://cdn.myanimelist.net/images/anime/1207/146272l.jpg",
+      "score": 7
+     },
+     {
+      "malId": 54724,
+      "title": "Nige Jouzu no Wakagimi",
+      "cover": "https://cdn.myanimelist.net/images/anime/1386/140401l.jpg",
+      "score": 6
+     },
+     {
+      "malId": 55848,
+      "title": "Isekai Suicide Squad",
+      "cover": "https://cdn.myanimelist.net/images/anime/1644/142052l.jpg",
+      "score": 5
+     },
+     {
+      "malId": 58985,
+      "title": "0-saiji Start Dash Monogatari",
+      "cover": "https://cdn.myanimelist.net/images/anime/1973/144062l.jpg",
+      "score": 2
+     }
+    ]
+   },
+   "Fall": {
+    "count": 2,
+    "featured": {
+     "malId": 58854,
+     "title": "Kinoko Inu",
+     "cover": "https://cdn.myanimelist.net/images/anime/1954/144622l.jpg",
+     "score": 8
+    },
+    "options": [
+     {
+      "malId": 58854,
+      "title": "Kinoko Inu",
+      "cover": "https://cdn.myanimelist.net/images/anime/1954/144622l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 56461,
+      "title": "Hamidashi Creative",
+      "cover": "https://cdn.myanimelist.net/images/anime/1773/150096l.jpg",
+      "score": 3
+     }
+    ]
+   }
+  },
+  "completed": [
+   {
+    "malId": 44074,
+    "title": "Shiguang Dailiren",
+    "cover": "https://cdn.myanimelist.net/images/anime/1135/114867l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 52991,
+    "title": "Sousou no Frieren",
+    "cover": "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 3297,
+    "title": "Aria the Origination",
+    "cover": "https://cdn.myanimelist.net/images/anime/1431/132867l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 22535,
+    "title": "Kiseijuu: Sei no Kakuritsu",
+    "cover": "https://cdn.myanimelist.net/images/anime/3/73178l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 50594,
+    "title": "Suzume no Tojimari",
+    "cover": "https://cdn.myanimelist.net/images/anime/1598/128450l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 52299,
+    "title": "Ore dake Level Up na Ken",
+    "cover": "https://cdn.myanimelist.net/images/anime/1801/142390l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 48411,
+    "title": "Aria the Benedizione",
+    "cover": "https://cdn.myanimelist.net/images/anime/1707/117069l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 6460,
+    "title": "Crayon Shin-chan Movie 05: Ankoku Tamatama Daitsuiseki",
+    "cover": "https://cdn.myanimelist.net/images/anime/3/22021l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 52701,
+    "title": "Dungeon Meshi",
+    "cover": "https://cdn.myanimelist.net/images/anime/1711/142478l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 55888,
+    "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1876/141251l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 49458,
+    "title": "Kono Subarashii Sekai ni Shukufuku wo! 3",
+    "cover": "https://cdn.myanimelist.net/images/anime/1758/141268l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 42941,
+    "title": "Uma Musume: Pretty Derby Season 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1447/114282l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 54870,
+    "title": "Seishun Buta Yarou wa Randoseru Girl no Yume wo Minai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1937/138379l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 585,
+    "title": "Mimi wo Sumaseba",
+    "cover": "https://cdn.myanimelist.net/images/anime/1764/138714l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 39247,
+    "title": "Kobayashi-san Chi no Maid Dragon S",
+    "cover": "https://cdn.myanimelist.net/images/anime/1252/115539l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 962,
+    "title": "Aria the Natural",
+    "cover": "https://cdn.myanimelist.net/images/anime/2/77621l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 2563,
+    "title": "Aria the OVA: Arietta",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/77622l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 55701,
+    "title": "Kimetsu no Yaiba: Hashira Geiko-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1565/142711l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 40174,
+    "title": "Zombieland Saga Revenge",
+    "cover": "https://cdn.myanimelist.net/images/anime/1118/115156l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 29893,
+    "title": "Aria the Avvenire",
+    "cover": "https://cdn.myanimelist.net/images/anime/10/74338l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 58059,
+    "title": "Tsue to Tsurugi no Wistoria",
+    "cover": "https://cdn.myanimelist.net/images/anime/1281/144104l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 41674,
+    "title": "Aria the Crepuscolo",
+    "cover": "https://cdn.myanimelist.net/images/anime/1934/111002l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 50275,
+    "title": "Sword Art Online: Progressive Movie - Kuraki Yuuyami no Scherzo",
+    "cover": "https://cdn.myanimelist.net/images/anime/1656/126446l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 53590,
+    "title": "Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita.",
+    "cover": "https://cdn.myanimelist.net/images/anime/1280/138474l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 33253,
+    "title": "Ajin Part 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1292/157314l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 57217,
+    "title": "Katsute Mahou Shoujo to Aku wa Tekitai shiteita.",
+    "cover": "https://cdn.myanimelist.net/images/anime/1653/143959l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 35759,
+    "title": "Sidonia no Kishi: Ai Tsumugu Hoshi",
+    "cover": "https://cdn.myanimelist.net/images/anime/1222/108354l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 53356,
+    "title": "Shuumatsu Train Doko e Iku?",
+    "cover": "https://cdn.myanimelist.net/images/anime/1224/137451l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 3745,
+    "title": "Crayon Shin-chan Movie 02: Buriburi Oukoku no Hihou",
+    "cover": "https://cdn.myanimelist.net/images/anime/8/22020l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 8358,
+    "title": "Crayon Shin-chan Movie 01: Action Kamen vs. Haigure Maou",
+    "cover": "https://cdn.myanimelist.net/images/anime/12/22017l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 54122,
+    "title": "Ooyukiumi no Kaina: Hoshi no Kenja",
+    "cover": "https://cdn.myanimelist.net/images/anime/1501/138171l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 58854,
+    "title": "Kinoko Inu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1954/144622l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 16662,
+    "title": "Kaze Tachinu",
+    "cover": "https://cdn.myanimelist.net/images/anime/8/52353l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 50593,
+    "title": "Natsu e no Tunnel, Sayonara no Deguchi",
+    "cover": "https://cdn.myanimelist.net/images/anime/1462/125397l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 53129,
+    "title": "Seishun Buta Yarou wa Odekake Sister no Yume wo Minai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1540/134808l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 52196,
+    "title": "Date A Live V",
+    "cover": "https://cdn.myanimelist.net/images/anime/1659/141438l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 597,
+    "title": "Neko no Ongaeshi",
+    "cover": "https://cdn.myanimelist.net/images/anime/1109/138719l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 55973,
+    "title": "30-sai made Doutei dato Mahoutsukai ni Nareru Rashii",
+    "cover": "https://cdn.myanimelist.net/images/anime/1762/139690l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 37807,
+    "title": "Princess Principal: Crown Handler 1",
+    "cover": "https://cdn.myanimelist.net/images/anime/1543/119200l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 34136,
+    "title": "Orange: Mirai",
+    "cover": "https://cdn.myanimelist.net/images/anime/10/82129l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 226,
+    "title": "Elfen Lied",
+    "cover": "https://cdn.myanimelist.net/images/anime/1780/121555l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 50598,
+    "title": "Aggressive Retsuko (ONA) 5th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1321/132900l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 8359,
+    "title": "Crayon Shin-chan Movie 04: Henderland no Daibouken",
+    "cover": "https://cdn.myanimelist.net/images/anime/1429/94854l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 33028,
+    "title": "Danganronpa 3: The End of Kibougamine Gakuen - Zetsubou-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/4/80932l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 45489,
+    "title": "Aggressive Retsuko (ONA) 4th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1228/118066l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 54198,
+    "title": "Yoru wa Neko to Issho Season 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1557/132646l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 37396,
+    "title": "Shikioriori",
+    "cover": "https://cdn.myanimelist.net/images/anime/1529/93093l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 59505,
+    "title": "Kankin Kuiki Level X",
+    "cover": "https://cdn.myanimelist.net/images/anime/1509/144685l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 40333,
+    "title": "Uzumaki",
+    "cover": "https://cdn.myanimelist.net/images/anime/1207/146272l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 42745,
+    "title": "Machikado Mazoku: 2-choume",
+    "cover": "https://cdn.myanimelist.net/images/anime/1036/121135l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 54724,
+    "title": "Nige Jouzu no Wakagimi",
+    "cover": "https://cdn.myanimelist.net/images/anime/1386/140401l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 34134,
+    "title": "One Punch Man 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1247/122044l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 32189,
+    "title": "Danganronpa 3: The End of Kibougamine Gakuen - Mirai-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/10/80931l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 6217,
+    "title": "Crayon Shin-chan Movie 03: Unkokusai no Yabou",
+    "cover": "https://cdn.myanimelist.net/images/anime/1497/94853l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 19383,
+    "title": "Yami Shibai",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/51995l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 36587,
+    "title": "Granblue Fantasy The Animation Season 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1948/103308l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 41623,
+    "title": "Isekai Maou to Shoukan Shoujo no Dorei Majutsu Ω",
+    "cover": "https://cdn.myanimelist.net/images/anime/1011/113703l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 51180,
+    "title": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1332/139318l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 30727,
+    "title": "Saenai Heroine no Sodatekata ♭",
+    "cover": "https://cdn.myanimelist.net/images/anime/2/84797l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 49303,
+    "title": "Alice to Therese no Maboroshi Koujou",
+    "cover": "https://cdn.myanimelist.net/images/anime/1429/137275l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 55848,
+    "title": "Isekai Suicide Squad",
+    "cover": "https://cdn.myanimelist.net/images/anime/1644/142052l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 51096,
+    "title": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1010/124180l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 52482,
+    "title": "Sasaki to Pii-chan",
+    "cover": "https://cdn.myanimelist.net/images/anime/1624/139672l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 56461,
+    "title": "Hamidashi Creative",
+    "cover": "https://cdn.myanimelist.net/images/anime/1773/150096l.jpg",
+    "score": 3
+   },
+   {
+    "malId": 3359,
+    "title": "Amatsuki",
+    "cover": "https://cdn.myanimelist.net/images/anime/12/75555l.jpg",
+    "score": 2
+   },
+   {
+    "malId": 58985,
+    "title": "0-saiji Start Dash Monogatari",
+    "cover": "https://cdn.myanimelist.net/images/anime/1973/144062l.jpg",
+    "score": 2
+   },
+   {
+    "malId": 57315,
+    "title": "Meitou \"Isekai no Yu\" Kaitakuki: Around 40 Onsen Mania no Tensei Saki wa, Nonbiri Onsen Tengoku deshita",
+    "cover": "https://cdn.myanimelist.net/images/anime/1502/139926l.jpg",
+    "score": 1
+   },
+   {
+    "malId": 4772,
+    "title": "Aria the Origination: Sono Choppiri Himitsu no Basho ni...",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/15053l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 49200,
+    "title": "Shiguang Dailiren Fanwai Pian: Biwu Zhaoqin",
+    "cover": "https://cdn.myanimelist.net/images/anime/1301/156792l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 34103,
+    "title": "Danganronpa 3: The End of Kibougamine Gakuen - Kibou-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1295/91106l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 5244,
+    "title": "Aria the Natural: Sono Futatabi Deaeru Kiseki ni...",
+    "cover": "https://cdn.myanimelist.net/images/anime/9/10494l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 376,
+    "title": "Elfen Lied: Tooriame nite Arui wa, Shoujo wa Ikani Shite Sono Shinjou ni Itatta ka? - Regenschauer",
+    "cover": "https://cdn.myanimelist.net/images/anime/1936/121639l.jpg",
+    "score": 0
+   }
+  ],
+  "top10": [
+   44074,
+   52991,
+   3297,
+   22535,
+   50594,
+   52299,
+   48411,
+   6460,
+   52701,
+   55888
+  ],
+  "top10Items": [
+   {
+    "malId": 44074,
+    "title": "Shiguang Dailiren",
+    "cover": "https://cdn.myanimelist.net/images/anime/1135/114867l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 52991,
+    "title": "Sousou no Frieren",
+    "cover": "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 3297,
+    "title": "Aria the Origination",
+    "cover": "https://cdn.myanimelist.net/images/anime/1431/132867l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 22535,
+    "title": "Kiseijuu: Sei no Kakuritsu",
+    "cover": "https://cdn.myanimelist.net/images/anime/3/73178l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 50594,
+    "title": "Suzume no Tojimari",
+    "cover": "https://cdn.myanimelist.net/images/anime/1598/128450l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 52299,
+    "title": "Ore dake Level Up na Ken",
+    "cover": "https://cdn.myanimelist.net/images/anime/1801/142390l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 48411,
+    "title": "Aria the Benedizione",
+    "cover": "https://cdn.myanimelist.net/images/anime/1707/117069l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 6460,
+    "title": "Crayon Shin-chan Movie 05: Ankoku Tamatama Daitsuiseki",
+    "cover": "https://cdn.myanimelist.net/images/anime/3/22021l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 52701,
+    "title": "Dungeon Meshi",
+    "cover": "https://cdn.myanimelist.net/images/anime/1711/142478l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 55888,
+    "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1876/141251l.jpg",
+    "score": 8
+   }
+  ]
+ }
+}

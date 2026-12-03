@@ -23,7 +23,7 @@
   // ---------- años ----------
   const idx = await Hub.getJson("data/years/index.json", { years: [] });
   const years = [...new Set([THIS_YEAR, ...idx.years.filter(y => !y.static).map(y => y.year)])].sort((a, b) => b - a);
-  $("year-select").innerHTML = years.map(y => `<option>${y}</option>`).join("");
+  $("year-select").innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join("");
   $("year-select").addEventListener("change", e => {
     if (dirty && !confirm("Discard unsaved changes?")) { e.target.value = year; return; }
     load(Number(e.target.value));
@@ -71,7 +71,7 @@
     const frozen = !!data.frozen;
     $("year-status").innerHTML = frozen
       ? `<b>${year} is closed</b> and public. Its numbers are frozen; you can still change your Top 10, featured seasonals and avatar.`
-      : `<b>${year} in progress</b> · ${st.total} anime completed so far. Not public: it closes on 1 January ${year + 1}${year < THIS_YEAR ? " (or now, with the button below)" : ""}.`;
+      : `<b>${year} in progress</b> · ${st.total} anime completed in ${year} so far. Not public: it closes on 1 January ${year + 1}${year < THIS_YEAR ? " (or now, with the button below)" : ""}.`;
     $("freeze").hidden = frozen || year >= THIS_YEAR;
 
     // Top 10

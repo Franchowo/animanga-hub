@@ -18,7 +18,7 @@
 
   <main class="wrap">
     <header class="title-box py-title"><h1>Past Years</h1></header>
-    <p class="py-lead">My yearly anime wrapped, and every anime I completed between 1 January and 31 December.</p>
+    <p class="py-lead">My yearly anime wrapped. Each one covers a full year and closes on 1 January of the next.</p>
     <nav class="py-cards" id="cards" aria-label="Years"></nav>
   </main>
 
@@ -33,13 +33,13 @@
         document.getElementById("cards").outerHTML = '<p class="error">Could not load the data.</p>'; return;
       }
       document.getElementById("cards").innerHTML = idx.years.map((y, i) => {
-        if (!y.published) return `<div class="py-card coming"><b>${y.year}</b><span>Coming 1 January ${y.year + 1}</span></div>`;
+        if (!y.published) return `<div class="py-card coming"><b>${y.year}</b><span>Closes 1 January ${y.year + 1}</span></div>`;
         const covers = y.covers.slice(0, 6);
         return `<a class="ycard n${covers.length >= 6 ? 6 : covers.length >= 3 ? 3 : 1}" href="past-year.html?y=${y.year}" style="--yc:${Hub.YEAR_COLORS[i % 4]}">
           <span class="mosaic">${covers.slice(0, covers.length >= 6 ? 6 : covers.length >= 3 ? 3 : 1).map(c => Hub.coverImg({ cover: c }, "140px")).join("")}</span>
           <span class="ycard-body">
             <b class="ycard-year">${y.year}</b>
-            <span class="ycard-meta">${y.count} anime completed · mean <b style="color:${colorFor(Math.round(y.mean))}">${y.mean.toFixed(2)}</b></span>
+            <span class="ycard-meta">${y.count} anime completed in ${y.year} · mean <b style="color:${colorFor(Math.round(y.mean))}">${y.mean.toFixed(2)}</b></span>
             <span class="ycard-top">My wrapped and full list</span>
           </span>
         </a>`;

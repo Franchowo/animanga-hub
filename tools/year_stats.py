@@ -3,6 +3,12 @@
 
 Uso:  python tools/year_stats.py 2026            -> muestra las estadísticas en vivo
       python tools/year_stats.py 2026 --freeze   -> congela el año en data/years/2026.json
+      python tools/year_stats.py 2025 --freeze --as-of 2026-01-01
+                                                  -> congela un año pasado con Main Stats reconstruidas
+                                                     a esa fecha (completados, medias, episodios, capítulos)
+
+Cada wrapped trata de un año: el de 2025 (My 2025 frente a 2024, Seasonals 2025, Top 10 y
+completados de 2025) y se cierra el 1 de enero de 2026. Main Stats y los dos Top 5 se toman al cierre.
 
 Reglas (acordadas con Franchowo):
 - "Visto en el año" = fecha de finalización en MAL entre el 1 de enero y el 31 de diciembre.
@@ -22,7 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MAL = ROOT / "data" / "mal.json"
 YEARS = ROOT / "data" / "years"
 INDEX = YEARS / "index.json"
-FIRST_LIVE_YEAR = 2026          # 2025 y anteriores son imágenes estáticas
+FIRST_LIVE_YEAR = 2025          # 2024 y anteriores son imágenes estáticas
+USER = "Franchowo"
 GENRE_MIN_SHARE = 0.05
 STUDIO_MIN = 15
 SEASONS = ["Winter", "Spring", "Summer", "Fall"]
@@ -76,7 +83,7 @@ def card(e):
     return {"malId": e["malId"], "title": e["title"], "cover": e.get("cover"), "score": e.get("score") or 0}
 
 
-def compute(year, mal=None, picks=None, totals=None):
+def compute(year, mal=None, picks=None, totals=None, as_of=None):
     mal = mal or json.loads(MAL.read_text(encoding="utf-8"))
     picks = picks or {}
     entries = mal["entries"]
@@ -106,7 +113,7 @@ def compute(year, mal=None, picks=None, totals=None):
     scored = [e["score"] for e in done if e.get("score")]
     stats = {
         "year": year,
-        "asOf": dt.date.today().isoformat(),
+        "asOf": as_of or dt.date.today().isoformat(),
         "anime": totals["anime"] if totals else mal.get("totals", {}),
         "manga": totals["manga"] if totals else mal.get("manga", {}),
         "months": months(done),
@@ -152,9 +159,35 @@ def live(year):
     return data
 
 
-def freeze(year):
+def totals_at(as_of):
+    """Main Stats tal y como estaban en la fecha as_of (AAAA-MM-DD), reconstruidas desde tus listas de MAL.
+    Cuenta cada entrada por su fecha de finalización (o de inicio si no la tiene); las que no tienen
+    ninguna fecha se consideran antiguas. Los episodios/capítulos de lo que estaba a medias son los de hoy."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from sync_mal import fetch_all, iso_date, COMPLETED
+
+    def before(e):
+        d = iso_date(e.get("finish_date_string")) or iso_date(e.get("start_date_string"))
+        return d is None or d < as_of
+
+    def summary(raw, count_key, label):
+        old = [e for e in raw if before(e)]
+        scored = [e["score"] for e in old if e.get("score")]
+        return {
+            "completed": sum(1 for e in old if e.get("status") == COMPLETED),
+            "mean": mean(scored),
+            label: sum(e.get(count_key) or 0 for e in old),
+        }
+
+    anime = summary(fetch_all(USER), "num_watched_episodes", "episodes")
+    manga = summary(fetch_all(USER, "manga"), "num_read_chapters", "chapters")
+    return {"anime": anime, "manga": manga}
+
+
+def freeze(year, as_of=None):
     data = load_year(year)
-    data["stats"] = compute(year, picks=data.get("picks"))
+    totals = totals_at(as_of) if as_of else None
+    data["stats"] = compute(year, picks=data.get("picks"), totals=totals, as_of=as_of)
     data["frozen"] = True
     data["frozenAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     save_year(data)
@@ -175,7 +208,8 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     y = int(sys.argv[1]) if len(sys.argv) > 1 else dt.date.today().year
     if "--freeze" in sys.argv:
-        freeze(y)
+        a = sys.argv.index("--as-of") + 1 if "--as-of" in sys.argv else None
+        freeze(y, as_of=sys.argv[a] if a else None)
         print(f"Froze {y}.")
     else:
         st = live(y)["stats"]

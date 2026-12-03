@@ -1,23 +1,18 @@
 {
  "year": 2025,
- "static": true,
- "images": {
-  "wide": "assets/years/2025-wide.webp",
-  "tall": "assets/years/2025-tall.png"
- },
  "picks": {},
  "stats": {
   "year": 2025,
-  "asOf": "2026-12-03",
+  "asOf": "2026-01-01",
   "anime": {
-   "completed": 1029,
-   "mean": 6.51,
-   "episodes": 14574
+   "completed": 953,
+   "mean": 6.49,
+   "episodes": 13850
   },
   "manga": {
-   "completed": 122,
-   "mean": 6.58,
-   "chapters": 3463
+   "completed": 96,
+   "mean": 6.67,
+   "chapters": 2989
   },
   "months": [
    5,
@@ -253,80 +248,6 @@
     ]
    }
   },
-  "top10": [
-   60489,
-   60098,
-   59192,
-   49413,
-   54857,
-   49918,
-   54789,
-   54492,
-   55791,
-   58567
-  ],
-  "top10Items": [
-   {
-    "malId": 60489,
-    "title": "Takopii no Genzai",
-    "cover": "https://cdn.myanimelist.net/images/anime/1182/149879l.jpg",
-    "score": 10
-   },
-   {
-    "malId": 60098,
-    "title": "Boku no Hero Academia: Final Season",
-    "cover": "https://cdn.myanimelist.net/images/anime/1959/151055l.jpg",
-    "score": 10
-   },
-   {
-    "malId": 59192,
-    "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
-    "cover": "https://cdn.myanimelist.net/images/anime/1681/148216l.jpg",
-    "score": 10
-   },
-   {
-    "malId": 49413,
-    "title": "Shiguang Dailiren II",
-    "cover": "https://cdn.myanimelist.net/images/anime/1897/137108l.jpg",
-    "score": 10
-   },
-   {
-    "malId": 54857,
-    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
-    "cover": "https://cdn.myanimelist.net/images/anime/1706/144725l.jpg",
-    "score": 10
-   },
-   {
-    "malId": 49918,
-    "title": "Boku no Hero Academia 6th Season",
-    "cover": "https://cdn.myanimelist.net/images/anime/1483/126005l.jpg",
-    "score": 10
-   },
-   {
-    "malId": 54789,
-    "title": "Boku no Hero Academia 7th Season",
-    "cover": "https://cdn.myanimelist.net/images/anime/1573/157212l.jpg",
-    "score": 10
-   },
-   {
-    "malId": 54492,
-    "title": "Kusuriya no Hitorigoto",
-    "cover": "https://cdn.myanimelist.net/images/anime/1708/138033l.jpg",
-    "score": 9
-   },
-   {
-    "malId": 55791,
-    "title": "[Oshi no Ko] 2nd Season",
-    "cover": "https://cdn.myanimelist.net/images/anime/1006/143302l.jpg",
-    "score": 9
-   },
-   {
-    "malId": 58567,
-    "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
-    "cover": "https://cdn.myanimelist.net/images/anime/1448/147351l.jpg",
-    "score": 9
-   }
-  ],
   "completed": [
    {
     "malId": 60489,
@@ -850,8 +771,82 @@
     "cover": "https://cdn.myanimelist.net/images/anime/11/88780l.jpg",
     "score": 0
    }
+  ],
+  "top10": [
+   60489,
+   60098,
+   59192,
+   49413,
+   54857,
+   49918,
+   54789,
+   54492,
+   55791,
+   58567
+  ],
+  "top10Items": [
+   {
+    "malId": 60489,
+    "title": "Takopii no Genzai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1182/149879l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 60098,
+    "title": "Boku no Hero Academia: Final Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1959/151055l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 59192,
+    "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1681/148216l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 49413,
+    "title": "Shiguang Dailiren II",
+    "cover": "https://cdn.myanimelist.net/images/anime/1897/137108l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54857,
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1706/144725l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 49918,
+    "title": "Boku no Hero Academia 6th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1483/126005l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54789,
+    "title": "Boku no Hero Academia 7th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1573/157212l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54492,
+    "title": "Kusuriya no Hitorigoto",
+    "cover": "https://cdn.myanimelist.net/images/anime/1708/138033l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 55791,
+    "title": "[Oshi no Ko] 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1006/143302l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 58567,
+    "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+    "cover": "https://cdn.myanimelist.net/images/anime/1448/147351l.jpg",
+    "score": 9
+   }
   ]
  },
  "frozen": true,
- "frozenAt": "2026-12-03T16:12:55Z"
+ "frozenAt": "2026-12-03T21:44:11Z"
 }
