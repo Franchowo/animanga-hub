@@ -99,9 +99,7 @@
   // Tiras de hitos, de dos en dos (más el próximo, pendiente)
   const tile = (m, side) => {
     const c = msColor(m.n);
-    const img = m.image
-      ? `<img src="${esc(m.image)}" alt="" loading="lazy" style="object-position:${m.imageX ?? 50}% ${m.imageY ?? 50}%">`
-      : m.cover ? `<img class="fallback" src="${esc(m.cover)}" alt="" loading="lazy" style="object-position:50% ${m.imageY ?? 22}%">` : "";
+    const img = m.img.src ? `<img src="${esc(m.img.src)}" alt="" loading="lazy" style="${Hub.frameStyle(m.img.x, m.img.y, m.img.zoom)}">` : "";
     return `<a class="ms-tile ${side}" href="${Hub.malUrl(m.malId)}" target="_blank" rel="noopener" style="--mc:${c}"
         aria-label="Milestone ${m.n}: ${esc(m.title)}">
       <span class="ms-img">${img}</span>

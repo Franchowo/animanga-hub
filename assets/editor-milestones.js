@@ -5,6 +5,7 @@
     Hub.getJson("data/mal.json"),
     Hub.getJson("data/milestones.json", { banner: null, milestones: [] })
   ]);
+  const banners = await Hub.loadBanners();
   const byId = new Map(mal.entries.map(e => [e.malId, e]));
   const byTitle = new Map(mal.entries.map(e => [e.title.toLowerCase(), e]));
   let dirty = false;
@@ -46,13 +47,12 @@
   });
 
   // ---------- hitos ----------
+  const imgOf = m => Hub.msImage(m, byId.get(m.malId) || {}, banners);
   function tileHtml(m) {
     const e = byId.get(m.malId) || {};
-    const img = m.image
-      ? `<img src="${esc(m.image)}" alt="" style="object-position:${m.imageX ?? 50}% ${m.imageY ?? 50}%">`
-      : e.cover ? `<img src="${esc(e.cover)}" alt="" style="object-position:50% ${m.imageY ?? 22}%">` : "";
-    return `<div class="ms-tile left" style="--mc:${msColor(m.n)}">
-      <span class="ms-img">${img}</span>
+    const im = imgOf(m);
+    return `<div class="ms-tile left" style="--mc:${msColor(m.n)}" title="Drag to reposition">
+      <span class="ms-img">${im.src ? `<img src="${esc(im.src)}" alt="" style="${Hub.frameStyle(im.x, im.y, im.zoom)}">` : ""}</span>
       <span class="ms-badge"><b>${m.n}</b></span>
       <span class="ms-info"><b>${esc(m.title || e.title || "Pick an anime")}</b><span>${esc(m.date || e.finished || "Date unknown")}</span></span>
     </div>`;
@@ -61,6 +61,8 @@
     ms.milestones.sort((a, b) => a.n - b.n);
     $("list").innerHTML = ms.milestones.map((m, i) => {
       const e = byId.get(m.malId);
+      const im = imgOf(m);
+      const src = m.image ? "custom" : im.kind;
       return `<div class="ms-ed" data-i="${i}">
         <div class="preview">${tileHtml(m)}</div>
         <div class="fields">
@@ -68,10 +70,22 @@
           <label>Anime <input type="text" data-f="anime" list="anime-list" value="${e ? esc(e.title) : ""}" placeholder="Type a title…" class="${e ? "" : "bad"}"></label>
           <label>Date <input type="date" data-f="date" value="${m.date || ""}" title="Empty = MAL finish date${e?.finished ? " (" + e.finished + ")" : ""}"></label>
           <div class="wide">
-            <label>Image URL <input type="url" data-f="image" value="${m.image && !m.image.startsWith("assets/") ? esc(m.image) : ""}" placeholder="${m.image?.startsWith("assets/") ? "Uploaded" : "empty = MAL cover"}" style="width:220px"></label>
-            <label class="btn">Upload… <input type="file" data-f="file" accept="image/*" hidden></label>
-            <label>↔ <input type="range" data-f="imageX" min="0" max="100" value="${m.imageX ?? 50}"></label>
-            <label>↕ <input type="range" data-f="imageY" min="0" max="100" value="${m.imageY ?? (m.image ? 50 : 22)}"></label>
+            <label>Image
+              <select data-f="source">
+                <option value="banner" ${src === "banner" ? "selected" : ""} ${im.hasBanner ? "" : "disabled"}>AniList banner${im.hasBanner ? " (wide, HD)" : " (not available)"}</option>
+                <option value="cover" ${src === "cover" ? "selected" : ""}>MAL cover</option>
+                <option value="custom" ${src === "custom" ? "selected" : ""}>My own image</option>
+              </select></label>
+            <span class="own" ${src === "custom" ? "" : "hidden"}>
+              <label>URL <input type="url" data-f="image" value="${m.image && !m.image.startsWith("assets/") ? esc(m.image) : ""}" placeholder="${m.image?.startsWith("assets/") ? "Uploaded" : "https://…"}" style="width:180px"></label>
+              <label class="btn">Upload… <input type="file" data-f="file" accept="image/*" hidden></label>
+            </span>
+          </div>
+          <div class="wide">
+            <label>Zoom <input type="range" data-f="imageZoom" min="1" max="3" step="0.01" value="${im.zoom}"></label>
+            <label>↔ <input type="range" data-f="imageX" min="0" max="100" value="${im.x}"></label>
+            <label>↕ <input type="range" data-f="imageY" min="0" max="100" value="${im.y}"></label>
+            <button type="button" class="btn" data-f="reframe">Reset framing</button>
             ${m.auto ? '<span class="tag">auto</span>' : ""}
             ${e ? `<a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener" style="font-size:.8rem">MAL ↗</a>` : ""}
             <button type="button" class="btn danger" data-f="remove">Remove</button>
@@ -80,13 +94,46 @@
       </div>`;
     }).join("");
   }
-  const refreshPreview = (row, m) => { row.querySelector(".preview").innerHTML = tileHtml(m); };
+  const refreshPreview = (row, m) => {
+    row.querySelector(".preview").innerHTML = tileHtml(m);
+    const im = imgOf(m);
+    row.querySelector('[data-f="imageX"]').value = im.x;
+    row.querySelector('[data-f="imageY"]').value = im.y;
+    row.querySelector('[data-f="imageZoom"]').value = im.zoom;
+  };
+  const resetFrame = m => { delete m.imageX; delete m.imageY; delete m.imageZoom; };
+  const setFrame = (row, m, patch) => {
+    for (const [k, v] of Object.entries(patch)) m[k] = k === "imageZoom" ? Number(v) : Math.round(Math.min(100, Math.max(0, v)) * 10) / 10;
+    setDirty(true); refreshPreview(row, m);
+  };
 
   $("list").addEventListener("input", ev => {
     const row = ev.target.closest(".ms-ed"); if (!row) return;
     const m = ms.milestones[row.dataset.i]; const f = ev.target.dataset.f;
-    if (f === "imageX" || f === "imageY") { m[f] = Number(ev.target.value); setDirty(true); refreshPreview(row, m); }
+    if (["imageX", "imageY", "imageZoom"].includes(f)) setFrame(row, m, { [f]: Number(ev.target.value) });
   });
+
+  // Arrastrar la imagen en la vista previa para encuadrarla
+  let drag = null;
+  $("list").addEventListener("pointerdown", ev => {
+    const tile = ev.target.closest(".preview .ms-tile"); if (!tile) return;
+    const row = tile.closest(".ms-ed"), m = ms.milestones[row.dataset.i], im = imgOf(m);
+    drag = { row, m, tile, x: ev.clientX, y: ev.clientY, ix: im.x, iy: im.y, z: im.zoom };
+    tile.setPointerCapture(ev.pointerId);
+  });
+  $("list").addEventListener("pointermove", ev => {
+    if (!drag) return;
+    const r = drag.tile.getBoundingClientRect();
+    setFrame(drag.row, drag.m, {
+      imageX: drag.ix - (ev.clientX - drag.x) / r.width * 100 / drag.z,
+      imageY: drag.iy - (ev.clientY - drag.y) / r.height * 100 / drag.z
+    });
+    drag.tile = drag.row.querySelector(".preview .ms-tile");
+  });
+  const stop = () => { drag = null; };
+  $("list").addEventListener("pointerup", stop);
+  $("list").addEventListener("pointercancel", stop);
+
   $("list").addEventListener("change", async ev => {
     const row = ev.target.closest(".ms-ed"); if (!row) return;
     const m = ms.milestones[row.dataset.i]; const f = ev.target.dataset.f; const v = ev.target.value.trim();
@@ -99,18 +146,29 @@
       const e = byTitle.get(v.toLowerCase());
       ev.target.classList.toggle("bad", !e);
       if (!e) return;
-      m.malId = e.malId; delete m.auto; setDirty(true);
+      m.malId = e.malId; delete m.auto; resetFrame(m); setDirty(true); render(); return;
     }
     if (f === "date") { if (v) m.date = v; else delete m.date; setDirty(true); }
-    if (f === "image") { if (v) m.image = v; else delete m.image; setDirty(true); }
+    if (f === "source") {
+      if (v === "custom") { row.querySelector(".own").hidden = false; row.querySelector('[data-f="image"]').focus(); return; }
+      delete m.image; resetFrame(m);
+      if (v === "cover") m.source = "cover"; else delete m.source;
+      setDirty(true); render(); return;
+    }
+    if (f === "image") { if (v) { m.image = v; resetFrame(m); } else delete m.image; setDirty(true); render(); return; }
     if (f === "file") {
       const file = ev.target.files[0]; ev.target.value = "";
       if (!file) return;
       const path = await upload("milestones", String(m.n), file);
       if (!path) return;
-      m.image = path; m.imageX = 50; m.imageY = 50; setDirty(true); render(); return;
+      m.image = path; resetFrame(m); setDirty(true); render(); return;
     }
     refreshPreview(row, m);
+  });
+  $("list").addEventListener("click", ev => {
+    if (ev.target.dataset.f !== "reframe") return;
+    const row = ev.target.closest(".ms-ed"), m = ms.milestones[row.dataset.i];
+    resetFrame(m); setDirty(true); refreshPreview(row, m);
   });
   $("list").addEventListener("click", ev => {
     if (ev.target.dataset.f !== "remove") return;

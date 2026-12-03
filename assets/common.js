@@ -119,16 +119,56 @@ window.Hub = (function () {
     </${tag}>`;
   }
 
+  // ---------- Banners anchos de AniList (data/anilist.json) ----------
+  let bannersP = null;
+  const loadBanners = () => bannersP || (bannersP = getJson("data/anilist.json", { banners: {} }).then(d => d.banners || {}));
+
+  // Encuadre de una imagen ancha: x/y en %, zoom >= 1 (la imagen ya es grande: transform no la degrada)
+  function frameStyle(x = 50, y = 50, zoom = 1) {
+    return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;transform:scale(${zoom})`;
+  }
+
+  // ---------- Yearly Ranks: podio y banner de cada año ----------
+  const byRank = (a, b) => b.score - a.score || (b.malScore || 0) - (a.malScore || 0) || byTitle(a, b);
+  // Top 3: tu elección (overrides.years[año].podium) y, si falta alguno, el siguiente por nota
+  function yearTop3(list, yo = {}) {
+    const byId = new Map(list.map(e => [e.malId, e]));
+    const slots = [0, 1, 2].map(i => byId.get((yo.podium || [])[i]) || null);   // cada elección en su puesto
+    const rest = [...list].sort(byRank).filter(e => !slots.includes(e));
+    return slots.map(e => e || rest.shift()).filter(Boolean);
+  }
+  // Banner del año: imagen propia > banner de AniList elegido > banner del nº 1 del podio > portada difuminada
+  function yearBanner(list, yo = {}, banners = {}) {
+    const pos = { x: yo.bannerX ?? 50, y: yo.bannerY ?? 50, zoom: yo.bannerZoom ?? 1 };
+    if (yo.banner) return { src: yo.banner, kind: "custom", ...pos };
+    const from = list.find(e => e.malId === yo.bannerFrom);
+    if (from && banners[from.malId]) return { src: banners[from.malId], kind: "anime", anime: from, ...pos };
+    const top = yearTop3(list, yo);
+    const withBanner = top.find(e => banners[e.malId]) || [...list].sort(byRank).find(e => banners[e.malId]);
+    if (withBanner) return { src: banners[withBanner.malId], kind: "auto", anime: withBanner, ...pos };
+    return { src: top[0]?.cover, kind: "cover", anime: top[0], x: 50, y: 25, zoom: 1 };
+  }
+
   // ---------- Milestones ----------
   // Un color por cada centena, como en el diseño original: rojo, naranja, amarillo, lima, azul, morado.
   const MS_COLORS = ["#ff4b4b", "#ffb03b", "#ffd43b", "#b5d94f", "#38b6ff", "#8e55f2"];
   const msColor = n => MS_COLORS[Math.floor(n / 100) % MS_COLORS.length];
 
   // Une cada hito con su anime (todos los completados, también sin nota) y su fecha.
+  // Imagen de una tira de Milestones: tu imagen > banner ancho de AniList > portada de MAL
+  function msImage(m, e = {}, banners = {}) {
+    let src, kind, def;
+    if (m.image) { src = m.image; kind = "custom"; def = [50, 50]; }
+    else if (m.source !== "cover" && banners[m.malId]) { src = banners[m.malId]; kind = "banner"; def = [50, 50]; }
+    else { src = e.cover; kind = "cover"; def = [50, 22]; }
+    return { src, kind, x: m.imageX ?? def[0], y: m.imageY ?? def[1], zoom: m.imageZoom ?? 1, hasBanner: !!banners[m.malId] };
+  }
+
   async function loadMilestones() {
-    const [mal, ms] = await Promise.all([
+    const [mal, ms, banners] = await Promise.all([
       getJson("data/mal.json"),
-      getJson("data/milestones.json", { banner: null, milestones: [] })
+      getJson("data/milestones.json", { banner: null, milestones: [] }),
+      loadBanners()
     ]);
     const byId = new Map(mal.entries.map(e => [e.malId, e]));
     const list = ms.milestones.map(m => {
@@ -139,11 +179,12 @@ window.Hub = (function () {
         cover: e.cover,
         score: e.score || 0,
         date: m.date || e.finished || null,
-        image: m.image || null
+        image: m.image || null,
+        img: msImage(m, e, banners)
       };
     }).sort((a, b) => a.n - b.n);
     return { mal, ms, list, total: mal.entries.length };
   }
 
-  return { MS_COLORS, msColor, loadMilestones, SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
+  return { msImage, loadBanners, frameStyle, yearTop3, yearBanner, MS_COLORS, msColor, loadMilestones, SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
 })();

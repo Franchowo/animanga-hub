@@ -99,6 +99,11 @@ class Handler(SimpleHTTPRequestHandler):
         return f"assets/{kind}/{path.name}"
 
     def do_GET(self):
+        if self.path == "/api/private-tabs":
+            # Pestañas privadas del editor (carpeta private/, que git ignora: nunca llega a GitHub)
+            f = ROOT / "private" / "tabs.json"
+            tabs = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+            return self._json(200, {"ok": True, "tabs": tabs})
         if self.path.startswith("/api/year/"):
             m = re.fullmatch(r"/api/year/(\d{4})", self.path)
             if not m:

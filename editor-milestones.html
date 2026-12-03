@@ -14,9 +14,11 @@
   <link rel="stylesheet" href="assets/editor.css">
   <style>
     .ms-ed label { font-size: .8rem; color: var(--ink); display: flex; align-items: center; gap: 6px; }
-    .ms-ed { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+    .ms-ed { display: grid; grid-template-columns: minmax(300px, 520px) 1fr; gap: 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
     .ms-ed:first-of-type { border-top: 0; }
-    .ms-ed .ms-tile { pointer-events: none; }
+    .ms-ed .preview .ms-tile { height: 108px; cursor: grab; touch-action: none; user-select: none; }
+    .ms-ed .preview .ms-tile:active { cursor: grabbing; }
+    .ms-ed .preview img { pointer-events: none; }
     .ms-ed .ms-info { opacity: 1; }
     .ms-ed .fields { display: grid; grid-template-columns: 90px 1fr 150px; gap: 8px; }
     .ms-ed .fields .wide { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
@@ -71,5 +73,6 @@
 
   <script src="assets/common.js"></script>
   <script src="assets/editor-milestones.js"></script>
+  <script src="assets/editor-tabs.js"></script>
 </body>
 </html>

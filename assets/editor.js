@@ -57,47 +57,92 @@
   function yearOv() { return ov.years[year] || (ov.years[year] = {}); }
 
   // ---------- banner ----------
-  function renderBanner() {
-    const yo = ov.years[year] || {};
-    const list = entries.filter(e => e.year === year && !e.hidden);
-    const best = [...list].sort((a, b) => b.score - a.score || (b.malScore || 0) - (a.malScore || 0))[0];
-    const b = $("banner");
-    b.querySelector("img")?.remove();
-    const img = document.createElement("img");
-    img.alt = "";
-    if (yo.banner) {
-      img.src = yo.banner;
-      img.style.objectPosition = `${yo.bannerX ?? 50}% ${yo.bannerY ?? 50}%`;
-      b.classList.remove("fallback");
-    } else if (best) {
-      img.src = best.cover;
-      img.style.objectPosition = "50% 25%";
-      b.classList.add("fallback");
-    }
-    b.prepend(img);
-    $("banner-year").textContent = year;
-    $("banner-url").value = yo.banner && !yo.banner.startsWith("assets/") ? yo.banner : "";
-    $("banner-url").placeholder = yo.banner?.startsWith("assets/") ? "Uploaded image: " + yo.banner : "https://… (empty = cover of your favourite)";
-    $("banner-x").value = yo.bannerX ?? 50;
-    $("banner-y").value = yo.bannerY ?? 50;
-  }
+  const banners = await Hub.loadBanners();
+  const yearList = () => entries.filter(e => e.year === year && !e.hidden);
   function cleanYear() {
     if (ov.years[year] && !Object.keys(ov.years[year]).length) delete ov.years[year];
   }
-  $("banner-url").addEventListener("change", e => {
-    const v = e.target.value.trim();
-    if (v) yearOv().banner = v; else delete yearOv().banner;
+  function paintBanner() {
+    const yo = ov.years[year] || {};
+    const bn = Hub.yearBanner(yearList(), yo, banners);
+    const b = $("banner");
+    let img = b.querySelector("img");
+    if (!img) { img = document.createElement("img"); img.alt = ""; b.prepend(img); }
+    if (img.getAttribute("src") !== bn.src) img.src = bn.src || "";
+    img.setAttribute("style", Hub.frameStyle(bn.x, bn.y, bn.zoom));
+    b.classList.toggle("fallback", bn.kind === "cover");
+    $("banner-src").textContent = {
+      custom: "Using your own image.",
+      anime: `Using the AniList banner of ${bn.anime?.title}.`,
+      auto: `Automatic: AniList banner of ${bn.anime?.title} (your Top 3). Pick another below or upload your own.`,
+      cover: "Automatic: blurred cover of your favourite (no AniList banner available)."
+    }[bn.kind] + " Drag the image to reposition it.";
+    $("banner-x").value = bn.x; $("banner-y").value = bn.y; $("banner-zoom").value = bn.zoom;
+    return bn;
+  }
+  function renderBanner() {
+    const yo = ov.years[year] || {};
+    $("banner-year").textContent = year;
+    $("banner-url").value = yo.banner && !yo.banner.startsWith("assets/") ? yo.banner : "";
+    $("banner-url").placeholder = yo.banner?.startsWith("assets/") ? "Uploaded image" : "https://…";
+    const bn = paintBanner();
+    const opts = yearList().filter(e => banners[e.malId]).sort((a, b) => b.score - a.score || Hub.byTitle(a, b));
+    $("pick-count").textContent = `· ${opts.length} with an AniList banner`;
+    const auto = !yo.banner && !yo.bannerFrom;
+    $("banner-pick").innerHTML = `<button type="button" class="auto" data-pick="auto" aria-pressed="${auto}">Automatic<br>(#1 of your Top 3)</button>` +
+      opts.map(e => `<button type="button" data-pick="${e.malId}" aria-pressed="${!yo.banner && yo.bannerFrom === e.malId}" title="${Hub.esc(e.title)} · ${e.score || "–"}">
+        <img src="${Hub.esc(banners[e.malId])}" alt="" loading="lazy"><span>${Hub.esc(e.title)}</span></button>`).join("");
+  }
+  // Encuadre: siempre editable, sea cual sea la imagen
+  function setFrame(patch) {
+    const yo = yearOv();
+    if (patch.x != null) yo.bannerX = Math.round(Math.min(100, Math.max(0, patch.x)) * 10) / 10;
+    if (patch.y != null) yo.bannerY = Math.round(Math.min(100, Math.max(0, patch.y)) * 10) / 10;
+    if (patch.zoom != null) yo.bannerZoom = Number(patch.zoom);
+    if (yo.bannerX === 50) delete yo.bannerX;
+    if (yo.bannerY === 50) delete yo.bannerY;
+    if (yo.bannerZoom === 1) delete yo.bannerZoom;
+    cleanYear(); setDirty(true); paintBanner();
+  }
+  $("banner-x").addEventListener("input", e => setFrame({ x: Number(e.target.value) }));
+  $("banner-y").addEventListener("input", e => setFrame({ y: Number(e.target.value) }));
+  $("banner-zoom").addEventListener("input", e => setFrame({ zoom: Number(e.target.value) }));
+  $("banner-center").addEventListener("click", () => {
+    const yo = yearOv(); delete yo.bannerX; delete yo.bannerY; delete yo.bannerZoom; cleanYear(); setDirty(true); paintBanner();
+  });
+  let bdrag = null;
+  $("banner").addEventListener("pointerdown", ev => {
+    const bn = Hub.yearBanner(yearList(), ov.years[year] || {}, banners);
+    bdrag = { x: ev.clientX, y: ev.clientY, bx: bn.x, by: bn.y, z: bn.zoom };
+    $("banner").setPointerCapture(ev.pointerId);
+  });
+  $("banner").addEventListener("pointermove", ev => {
+    if (!bdrag) return;
+    const r = $("banner").getBoundingClientRect();
+    setFrame({ x: bdrag.bx - (ev.clientX - bdrag.x) / r.width * 100 / bdrag.z, y: bdrag.by - (ev.clientY - bdrag.y) / r.height * 100 / bdrag.z });
+  });
+  const endDrag = () => { bdrag = null; };
+  $("banner").addEventListener("pointerup", endDrag);
+  $("banner").addEventListener("pointercancel", endDrag);
+
+  $("banner-pick").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-pick]"); if (!b) return;
+    const yo = yearOv();
+    delete yo.banner;
+    if (b.dataset.pick === "auto") delete yo.bannerFrom; else yo.bannerFrom = Number(b.dataset.pick);
+    delete yo.bannerX; delete yo.bannerY; delete yo.bannerZoom;
     cleanYear(); setDirty(true); renderBanner();
   });
-  for (const axis of ["x", "y"]) {
-    $("banner-" + axis).addEventListener("input", e => {
-      if (!ov.years[year]?.banner) return;
-      yearOv()["banner" + axis.toUpperCase()] = Number(e.target.value);
-      setDirty(true);
-      $("banner").querySelector("img").style.objectPosition = `${$("banner-x").value}% ${$("banner-y").value}%`;
-    });
-  }
-  $("banner-reset").addEventListener("click", () => { delete ov.years[year]; setDirty(true); renderBanner(); });
+  $("banner-url").addEventListener("change", e => {
+    const v = e.target.value.trim();
+    if (v) { yearOv().banner = v; delete yearOv().bannerFrom; } else delete yearOv().banner;
+    cleanYear(); setDirty(true); renderBanner();
+  });
+  $("banner-reset").addEventListener("click", () => {
+    const yo = yearOv();
+    for (const k of ["banner", "bannerFrom", "bannerX", "bannerY", "bannerZoom"]) delete yo[k];
+    cleanYear(); setDirty(true); renderBanner();
+  });
   $("banner-file").addEventListener("change", async e => {
     const f = e.target.files[0];
     if (!f) return;
@@ -106,8 +151,33 @@
     const r = await fetch(`/api/banner/${year}`, { method: "POST", headers: { "Content-Type": f.type }, body: f }).then(r => r.json());
     e.target.value = "";
     if (!r.ok) { alert(r.error); setDirty(dirty); return; }
-    Object.assign(yearOv(), { banner: r.path + "?v=" + Date.now(), bannerX: 50, bannerY: 50 });
+    const yo = yearOv();
+    yo.banner = r.path + "?v=" + Date.now();
+    for (const k of ["bannerFrom", "bannerX", "bannerY", "bannerZoom"]) delete yo[k];
     setDirty(true); renderBanner();
+  });
+
+  // ---------- Top 3 ----------
+  function renderPodium() {
+    const list = yearList().sort((a, b) => b.score - a.score || Hub.byTitle(a, b));
+    const picks = (ov.years[year] || {}).podium || [];
+    const auto = Hub.yearTop3(list, {});
+    $("podium-picks").innerHTML = ["1st", "2nd", "3rd"].map((label, i) => `<label>${label}
+      <select data-place="${i}">
+        <option value="">By score (${Hub.esc(auto[i]?.title || "–")})</option>
+        ${list.map(e => `<option value="${e.malId}" ${picks[i] === e.malId ? "selected" : ""}>${Hub.esc(e.title)} (${e.score || "–"})</option>`).join("")}
+      </select></label>`).join("");
+  }
+  $("podium-picks").addEventListener("change", e => {
+    const i = Number(e.target.dataset.place);
+    const yo = yearOv();
+    const p = [...(yo.podium || [null, null, null])];
+    while (p.length < 3) p.push(null);
+    const v = Number(e.target.value) || null;
+    if (v) p.forEach((x, k) => { if (x === v && k !== i) p[k] = null; });  // un anime no puede repetirse
+    p[i] = v;
+    if (p.some(Boolean)) yo.podium = p; else delete yo.podium;
+    cleanYear(); setDirty(true); renderPodium(); paintBanner();
   });
 
   // ---------- cuadrícula ----------
@@ -124,7 +194,7 @@
     const b = e.target.closest("[data-id]");
     if (b) openDialog(Number(b.dataset.id));
   });
-  function renderAll() { renderBanner(); renderGrid(); $("view").href = `year.html?y=${year}`; }
+  function renderAll() { renderBanner(); renderPodium(); renderGrid(); $("view").href = `year.html?y=${year}`; }
 
   // ---------- diálogo de recorte ----------
   const dlg = $("dlg"), box = $("crop-box"), cimg = $("crop-img");

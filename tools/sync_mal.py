@@ -153,6 +153,7 @@ def main():
         same_counts = old.get("totals", {}).get("completed") == totals["completed"] and old.get("manga", {}).get("completed") == manga["completed"]
         if mine(old.get("entries", [])) == mine(entries) and same_counts and age_days < 7:
             print(f"No changes in your list ({len(entries)} anime); nothing written.")
+            fetch_banners()
             close_years()
             return False
 
@@ -166,8 +167,18 @@ def main():
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     no_year = sum(1 for x in entries if not x["year"])
     print(f"{len(raw)} in list, {len(entries)} completed ({sum(1 for x in entries if x['score'])} scored) -> {OUT}  (no year: {no_year})")
+    fetch_banners()
     close_years()
     return True
+
+
+def fetch_banners():
+    """Banners anchos de AniList para los animes nuevos (no debe romper nunca la sincronización)."""
+    try:
+        import anilist_banners
+        anilist_banners.main()
+    except Exception as e:
+        print(f"Could not fetch AniList banners: {e}")
 
 
 def close_years():

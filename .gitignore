@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Herramientas privadas: solo existen en tu ordenador, nunca se suben a GitHub
+private/

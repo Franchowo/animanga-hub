@@ -23,21 +23,18 @@
     else a.setAttribute("aria-disabled", "true");
   }
 
-  // Banner: el que elijas en el editor o, si no hay, la portada de tu favorito del año
+  // Banner y podio: tus elecciones del editor; si no hay, banner de AniList de tu nº 1
   const scored = list.filter(e => e.score);
-  const best = [...scored].sort((a, b) => b.score - a.score || (b.malScore || 0) - (a.malScore || 0))[0] || list[0];
   const yo = data.overrides.years[year] || {};
+  const top = Hub.yearTop3(list, yo);
+  const best = top[0];
+  const bn = Hub.yearBanner(list, yo, await Hub.loadBanners());
   const banner = document.getElementById("banner");
   const img = document.createElement("img");
   img.alt = "";
-  if (yo.banner) {
-    img.src = yo.banner;
-    img.style.objectPosition = `${yo.bannerX ?? 50}% ${yo.bannerY ?? 50}%`;
-  } else {
-    img.src = best.cover;
-    img.style.objectPosition = "50% 25%";
-    banner.classList.add("fallback");
-  }
+  img.src = bn.src;
+  img.setAttribute("style", Hub.frameStyle(bn.x, bn.y, bn.zoom));
+  if (bn.kind === "cover") banner.classList.add("fallback");
   banner.prepend(img);
   document.getElementById("year-title").textContent = year;
 
@@ -57,8 +54,7 @@
     <div class="stat"><span>My scores 1→10</span><div class="dist">${counts.map((c, k) =>
       `<i style="height:${c / max * 100}%;background:${c ? colorFor(k + 1) : "#eee"}" title="Score ${k + 1}: ${c}"></i>`).join("")}</div></div>`;
 
-  // Podio: top 3 del año (empates por nota de MAL)
-  const top = [...list].sort((a, b) => b.score - a.score || (b.malScore || 0) - (a.malScore || 0)).slice(0, 3);
+  // Podio: top 3 del año (elegido por ti en el editor o, si no, por nota)
   const medals = ["1st", "2nd", "3rd"];
   if (top.length >= 3) {
     document.getElementById("podium").innerHTML = `<h2>Top of ${year}</h2><div class="podium-row">` +
