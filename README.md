@@ -20,26 +20,25 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 
 ## Editing
 
-```powershell
-python tools/editor_server.py
-```
+Double-click **Open AniManga Editor** on the Desktop (or `Open Editor.bat` in this folder). A small window opens and the editor appears in your browser. Keep that window open while you edit; close it to stop the editor.
 
-Then open <http://localhost:8765/editor.html>. From there you can:
+In the editor:
 
 - **Sync MAL**: pull the latest list from MyAnimeList.
 - Click a cover to change its crop, title, airing year or alternative cover, or hide it.
 - Set a banner per year, from a URL or an uploaded image.
-- **Save changes**: writes `data/overrides.json`.
+- **Save changes**: stores your edits locally.
+- **Publish**: saves and uploads your data to GitHub. The live site updates in 1–2 minutes.
 
-## Publishing changes
+Publish only uploads `data/` and `assets/banners/`. Code changes are committed separately.
 
-After editing or syncing, commit and push. GitHub Pages updates in a minute or two.
+Requirements: Python 3, and GitHub CLI logged in (`gh auth login`) for Publish.
 
-```powershell
-git add -A
-git commit -m "Update Yearly Ranks"
-git push
-```
+## Automatic MAL sync
+
+A GitHub Action (`.github/workflows/sync-mal.yml`) downloads the MAL list every 3 hours and publishes it if your list changed, so new scores appear on the site without opening the editor. You can also run it now from the repo's **Actions** tab → *Sync MyAnimeList* → **Run workflow**.
+
+The editor pulls those updates when it opens, and **Publish** merges with them before uploading.
 
 ## Rules
 

@@ -10,10 +10,11 @@
   }
   await loadAll();
 
-  const serverOk = await fetch("/api/ping", { method: "POST" }).then(r => r.status === 404).catch(() => false);
+  const serverOk = await fetch("/api/ping", { method: "POST" }).then(r => r.ok).catch(() => false);
   if (!serverOk) {
     $("offline").hidden = false;
     $("sync").disabled = true;
+    $("publish").disabled = true;
   }
 
   function setDirty(v) {
@@ -196,13 +197,29 @@
   });
 
   // ---------- guardar / sincronizar ----------
-  $("save").addEventListener("click", async () => {
+  async function save() {
     $("status").textContent = "Saving…";
     const r = await fetch("/api/overrides", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ov) })
       .then(r => r.json()).catch(err => ({ ok: false, error: String(err) }));
-    if (!r.ok) { $("status").textContent = "Error: " + r.error; return; }
+    if (!r.ok) { $("status").textContent = "Error: " + r.error; return false; }
     setDirty(false);
     $("status").textContent = "Saved ✓";
+    return true;
+  }
+  $("save").addEventListener("click", save);
+
+  // Publicar: guarda si hace falta y sube los cambios a GitHub
+  $("publish").addEventListener("click", async () => {
+    if (!confirm("Publish your saved changes to the public website?")) return;
+    if (dirty && !(await save())) return;
+    $("publish").disabled = true;
+    $("status").textContent = "Publishing…";
+    const r = await fetch("/api/publish", { method: "POST" }).then(r => r.json()).catch(err => ({ ok: false, error: String(err) }));
+    $("publish").disabled = false;
+    if (!r.ok) { $("status").textContent = "Publish failed: " + r.error; alert("Publish failed:\n\n" + r.error); return; }
+    $("status").textContent = r.message === "Published"
+      ? "Published ✓ · live in 1–2 min"
+      : r.message;
   });
   $("sync").addEventListener("click", async () => {
     if (dirty && !confirm("You have unsaved changes. They will be kept, but remember to save afterwards. Sync now?")) return;

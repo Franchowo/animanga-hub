@@ -18,7 +18,8 @@
       background: #2b2b2b; color: #fff; cursor: pointer; text-decoration: none;
     }
     .ed-bar .primary { background: var(--blue); border-color: var(--blue); color: #08263a; }
-    .ed-bar .primary:disabled { opacity: .45; cursor: default; }
+    .ed-bar .primary:disabled, .ed-bar .publish:disabled { opacity: .45; cursor: default; }
+    .ed-bar .publish { background: #7ed957; border-color: #7ed957; color: #173a08; }
     .ed-bar .spacer { flex: 1; }
     #status { font-size: .82rem; color: #bbb; }
     .panel { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-top: 16px; }
@@ -72,13 +73,14 @@
       <button type="button" id="sync">↻ Sync MAL</button>
       <a id="view" target="_blank">View page</a>
       <button type="button" class="primary" id="save" disabled>Save changes</button>
+      <button type="button" class="publish" id="publish" title="Upload saved changes to the public website">⇪ Publish</button>
+      <a href="https://franchowo.github.io/animanga-hub/" target="_blank" rel="noopener">Live site ↗</a>
     </div>
   </div>
 
   <main class="wrap">
     <div class="offline" id="offline" hidden>
-      The editor can only save when opened through the local server:
-      <code>python tools/editor_server.py</code> → <code>http://localhost:8765/editor.html</code>
+      Read-only view. To edit, double-click <b>Open Editor</b> on your Desktop (or <code>Open Editor.bat</code> in the project folder).
     </div>
 
     <section class="panel">
