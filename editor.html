@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editor · Yearly Ranks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/ranks.css">
+  <style>
+    .ed-bar { position: sticky; top: 0; z-index: 30; background: #1d1d1d; color: #fff; }
+    .ed-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 56px; }
+    .ed-bar h1 { font: 800 1.2rem var(--round); margin: 0 8px 0 0; }
+    .ed-bar select, .ed-bar button, .ed-bar a {
+      font: 600 .85rem var(--body); border-radius: 8px; padding: 7px 12px; border: 1px solid #444;
+      background: #2b2b2b; color: #fff; cursor: pointer; text-decoration: none;
+    }
+    .ed-bar .primary { background: var(--blue); border-color: var(--blue); color: #08263a; }
+    .ed-bar .primary:disabled { opacity: .45; cursor: default; }
+    .ed-bar .spacer { flex: 1; }
+    #status { font-size: .82rem; color: #bbb; }
+    .panel { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-top: 16px; }
+    .panel h2 { font: 800 1.1rem var(--round); margin: 0 0 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 10px; }
+    .row label { font-size: .82rem; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .row input[type=text], .row input[type=url], .row input[type=number] {
+      font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; min-width: 0;
+    }
+    .row input[type=url] { width: min(520px, 100%); }
+    .btn { font: 600 .82rem var(--body); padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    .btn.danger { color: #b42318; border-color: #f1b8b2; }
+    .hint { color: var(--muted); font-size: .78rem; margin: 6px 0 0; }
+    .cover-card.is-hidden { opacity: .3; }
+    .cover-card.is-edited::before {
+      content: "✎"; position: absolute; top: 2px; right: 4px; z-index: 2; color: #fff; font-size: .8rem;
+      text-shadow: 0 1px 2px #000;
+    }
+    .cover-card.is-selected { outline: 4px solid var(--dark); outline-offset: -4px; }
+
+    /* panel de recorte */
+    dialog { border: 0; border-radius: 14px; padding: 0; width: min(760px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+    dialog::backdrop { background: rgba(0,0,0,.55); }
+    .dlg { display: grid; grid-template-columns: 300px 1fr; gap: 18px; padding: 18px; }
+    .dlg h3 { font: 800 1.05rem var(--round); margin: 0 0 4px; grid-column: 1 / -1; }
+    .crop-box { width: 300px; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: #ddd; cursor: grab; touch-action: none; position: relative; }
+    .crop-box:active { cursor: grabbing; }
+    .crop-box img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+    .crop-box::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(transparent 33.2%, rgba(255,255,255,.5) 33.3%, transparent 33.4%, transparent 66.6%, rgba(255,255,255,.5) 66.7%, transparent 66.8%),
+                  linear-gradient(90deg, transparent 33.2%, rgba(255,255,255,.5) 33.3%, transparent 33.4%, transparent 66.6%, rgba(255,255,255,.5) 66.7%, transparent 66.8%); }
+    .fields { display: flex; flex-direction: column; gap: 10px; font-size: .84rem; }
+    .fields label { display: flex; flex-direction: column; gap: 4px; color: var(--ink); }
+    .fields input[type=text], .fields input[type=url], .fields input[type=number] { font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; }
+    .fields .inline { flex-direction: row; align-items: center; gap: 8px; }
+    .dlg-actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: space-between; }
+    .offline { background: #fff3c4; color: #6b5200; border: 1px solid #f0d978; padding: 10px 14px; border-radius: 8px; margin-top: 16px; font-size: .88rem; }
+    @media (max-width: 680px) {
+      .dlg { grid-template-columns: 1fr; }
+      .crop-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ed-bar">
+    <div class="wrap">
+      <h1>Editor</h1>
+      <select id="year-select" aria-label="Year"></select>
+      <span class="spacer"></span>
+      <span id="status" role="status"></span>
+      <button type="button" id="sync">↻ Sync MAL</button>
+      <a id="view" target="_blank">View page</a>
+      <button type="button" class="primary" id="save" disabled>Save changes</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="offline" id="offline" hidden>
+      The editor can only save when opened through the local server:
+      <code>python tools/editor_server.py</code> → <code>http://localhost:8765/editor.html</code>
+    </div>
+
+    <section class="panel">
+      <h2>Year banner</h2>
+      <div class="banner" id="banner"><h1 id="banner-year"></h1></div>
+      <div class="row">
+        <label>Image URL <input type="url" id="banner-url" placeholder="https://… (empty = cover of your favourite)"></label>
+        <label class="btn">Upload image… <input type="file" id="banner-file" accept="image/*" hidden></label>
+        <button type="button" class="btn danger" id="banner-reset">Remove banner</button>
+      </div>
+      <div class="row">
+        <label>Horizontal <input type="range" id="banner-x" min="0" max="100"></label>
+        <label>Vertical <input type="range" id="banner-y" min="0" max="100"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Covers <small id="count" style="font:600 .8rem var(--body);color:var(--muted)"></small></h2>
+      <p class="hint">Click a cover to adjust its crop, change its title, move it to another year or hide it. ✎ = has manual edits.</p>
+      <div class="grid-rule"></div>
+      <div class="cover-grid" id="grid"></div>
+    </section>
+  </main>
+
+  <dialog id="dlg">
+    <form method="dialog" class="dlg">
+      <h3 id="dlg-title"></h3>
+      <div>
+        <div class="crop-box" id="crop-box"><img id="crop-img" alt=""></div>
+        <p class="hint">Drag the image to frame it.</p>
+      </div>
+      <div class="fields">
+        <label>Zoom <input type="range" id="crop-zoom" min="1" max="3" step="0.01"></label>
+        <label>Displayed title <input type="text" id="f-title"></label>
+        <label>Year (airing) <input type="number" id="f-year" min="1900" max="2100"></label>
+        <label>Alternative cover (URL) <input type="url" id="f-cover" placeholder="empty = MAL cover"></label>
+        <label class="inline"><input type="checkbox" id="f-hidden"> Hide on the website</label>
+        <a id="f-mal" target="_blank" rel="noopener">View on MyAnimeList ↗</a>
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="btn danger" id="dlg-reset">Reset all</button>
+        <button class="btn" value="close">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/editor.js"></script>
+</body>
+</html>

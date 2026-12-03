@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yearly Ranks · Franchowo AniManga Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/ranks.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <a href="yearly-ranks.html">← Yearly Ranks</a>
+      <span class="spacer"></span>
+      <a class="yr-step" id="prev" aria-label="Previous year">‹ <span></span></a>
+      <a class="yr-step" id="next" aria-label="Next year"><span></span> ›</a>
+    </div>
+  </div>
+
+  <main class="wrap" id="main">
+    <section class="banner" id="banner"><h1 id="year-title"></h1></section>
+    <section class="stats" id="stats" aria-label="Year summary"></section>
+    <section class="podium" id="podium" aria-label="Top 3"></section>
+    <div class="filters">
+      <input type="search" id="q" class="search" placeholder="Search this year…" aria-label="Search anime in this year" autocomplete="off">
+      <span class="result-count" id="result-count" aria-live="polite"></span>
+      <div class="toolbar" role="group" aria-label="Sort">
+        <button type="button" data-sort="az" aria-pressed="true">A–Z</button>
+        <button type="button" data-sort="score" aria-pressed="false">By score</button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by genre"></div>
+    <div class="grid-rule"></div>
+    <section class="cover-grid" id="grid" aria-label="Anime of the year"></section>
+    <div class="legend" id="legend"></div>
+  </main>
+
+  <footer class="footer">Click a cover to open it on <a href="https://myanimelist.net/animelist/Franchowo" target="_blank" rel="noopener">MyAnimeList</a></footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/year.js"></script>
+</body>
+</html>

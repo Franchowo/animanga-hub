@@ -1,0 +1,222 @@
+(async function () {
+  const $ = id => document.getElementById(id);
+  const { esc } = Hub;
+  let mal, ov, entries, year, current = null, dirty = false;
+
+  // ---------- carga ----------
+  async function loadAll() {
+    const d = await Hub.load();
+    mal = d.mal; ov = d.overrides; entries = d.entries;
+  }
+  await loadAll();
+
+  const serverOk = await fetch("/api/ping", { method: "POST" }).then(r => r.status === 404).catch(() => false);
+  if (!serverOk) {
+    $("offline").hidden = false;
+    $("sync").disabled = true;
+  }
+
+  function setDirty(v) {
+    dirty = v;
+    $("save").disabled = !v || !serverOk;
+    $("status").textContent = v ? "Unsaved changes" : "";
+  }
+  window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+  // ---------- años ----------
+  function allYears() {
+    return [...new Set(entries.map(e => e.year).filter(Boolean))].sort((a, b) => b - a);
+  }
+  function fillYears() {
+    const ys = allYears();
+    const want = Number(new URLSearchParams(location.search).get("y")) || year || ys[0];
+    year = ys.includes(want) ? want : ys[0];
+    $("year-select").innerHTML = ys.map(y => `<option ${y === year ? "selected" : ""}>${y}</option>`).join("");
+  }
+  $("year-select").addEventListener("change", e => {
+    year = Number(e.target.value);
+    history.replaceState(null, "", `?y=${year}`);
+    renderAll();
+  });
+
+  // ---------- overrides ----------
+  function entryOv(id) { return ov.entries[id] || (ov.entries[id] = {}); }
+  function cleanEntry(id) {
+    const o = ov.entries[id];
+    if (o && !Object.keys(o).length) delete ov.entries[id];
+  }
+  function setField(id, key, value) {
+    const o = entryOv(id);
+    if (value === undefined || value === null || value === "" || value === false) delete o[key];
+    else o[key] = value;
+    cleanEntry(id);
+    entries = Hub.merge(mal, ov);
+    setDirty(true);
+  }
+  function yearOv() { return ov.years[year] || (ov.years[year] = {}); }
+
+  // ---------- banner ----------
+  function renderBanner() {
+    const yo = ov.years[year] || {};
+    const list = entries.filter(e => e.year === year && !e.hidden);
+    const best = [...list].sort((a, b) => b.score - a.score || (b.malScore || 0) - (a.malScore || 0))[0];
+    const b = $("banner");
+    b.querySelector("img")?.remove();
+    const img = document.createElement("img");
+    img.alt = "";
+    if (yo.banner) {
+      img.src = yo.banner;
+      img.style.objectPosition = `${yo.bannerX ?? 50}% ${yo.bannerY ?? 50}%`;
+      b.classList.remove("fallback");
+    } else if (best) {
+      img.src = best.cover;
+      img.style.objectPosition = "50% 25%";
+      b.classList.add("fallback");
+    }
+    b.prepend(img);
+    $("banner-year").textContent = year;
+    $("banner-url").value = yo.banner && !yo.banner.startsWith("assets/") ? yo.banner : "";
+    $("banner-url").placeholder = yo.banner?.startsWith("assets/") ? "Uploaded image: " + yo.banner : "https://… (empty = cover of your favourite)";
+    $("banner-x").value = yo.bannerX ?? 50;
+    $("banner-y").value = yo.bannerY ?? 50;
+  }
+  function cleanYear() {
+    if (ov.years[year] && !Object.keys(ov.years[year]).length) delete ov.years[year];
+  }
+  $("banner-url").addEventListener("change", e => {
+    const v = e.target.value.trim();
+    if (v) yearOv().banner = v; else delete yearOv().banner;
+    cleanYear(); setDirty(true); renderBanner();
+  });
+  for (const axis of ["x", "y"]) {
+    $("banner-" + axis).addEventListener("input", e => {
+      if (!ov.years[year]?.banner) return;
+      yearOv()["banner" + axis.toUpperCase()] = Number(e.target.value);
+      setDirty(true);
+      $("banner").querySelector("img").style.objectPosition = `${$("banner-x").value}% ${$("banner-y").value}%`;
+    });
+  }
+  $("banner-reset").addEventListener("click", () => { delete ov.years[year]; setDirty(true); renderBanner(); });
+  $("banner-file").addEventListener("change", async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    if (!serverOk) { alert("Open the editor through the local server to upload images."); return; }
+    $("status").textContent = "Uploading…";
+    const r = await fetch(`/api/banner/${year}`, { method: "POST", headers: { "Content-Type": f.type }, body: f }).then(r => r.json());
+    e.target.value = "";
+    if (!r.ok) { alert(r.error); setDirty(dirty); return; }
+    Object.assign(yearOv(), { banner: r.path + "?v=" + Date.now(), bannerX: 50, bannerY: 50 });
+    setDirty(true); renderBanner();
+  });
+
+  // ---------- cuadrícula ----------
+  function renderGrid() {
+    const list = entries.filter(e => e.year === year).sort(Hub.byTitle);
+    const hidden = list.filter(e => e.hidden).length;
+    $("count").textContent = `${list.length - hidden} visible${hidden ? ` · ${hidden} hidden` : ""}`;
+    $("grid").innerHTML = list.map(e => {
+      const cls = [e.hidden && "is-hidden", ov.entries[e.malId] && "is-edited", current === e.malId && "is-selected"].filter(Boolean).join(" ");
+      return Hub.cardHtml(e, { link: false, extraClass: cls });
+    }).join("");
+  }
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest("[data-id]");
+    if (b) openDialog(Number(b.dataset.id));
+  });
+  function renderAll() { renderBanner(); renderGrid(); $("view").href = `year.html?y=${year}`; }
+
+  // ---------- diálogo de recorte ----------
+  const dlg = $("dlg"), box = $("crop-box"), cimg = $("crop-img");
+  const get = () => entries.find(e => e.malId === current);
+  function paintCrop() { cimg.setAttribute("style", Hub.cropStyle(get().crop)); }
+
+  function openDialog(id) {
+    current = id;
+    const e = get();
+    $("dlg-title").textContent = e.malTitle;
+    cimg.src = e.cover;
+    $("crop-zoom").value = e.crop?.zoom ?? 1;
+    $("f-title").value = ov.entries[id]?.title || "";
+    $("f-title").placeholder = e.malTitle;
+    $("f-year").value = e.year;
+    $("f-cover").value = ov.entries[id]?.cover || "";
+    $("f-hidden").checked = e.hidden;
+    $("f-mal").href = Hub.malUrl(id);
+    paintCrop();
+    renderGrid();
+    dlg.showModal();
+  }
+  dlg.addEventListener("close", () => {
+    const moved = get() && get().year !== year;
+    current = null;
+    if (moved) fillYears();
+    renderAll();
+  });
+
+  function updateCrop(patch) {
+    const c = { x: 50, y: 50, zoom: 1, ...(get().crop || {}), ...patch };
+    c.x = Math.min(100, Math.max(0, Math.round(c.x * 10) / 10));
+    c.y = Math.min(100, Math.max(0, Math.round(c.y * 10) / 10));
+    const isDefault = c.x === 50 && c.y === 50 && Number(c.zoom) === 1;
+    setField(current, "crop", isDefault ? null : c);
+    paintCrop();
+  }
+  let drag = null;
+  box.addEventListener("pointerdown", ev => {
+    const c = get().crop || {};
+    drag = { x: ev.clientX, y: ev.clientY, cx: c.x ?? 50, cy: c.y ?? 50 };
+    box.setPointerCapture(ev.pointerId);
+  });
+  box.addEventListener("pointermove", ev => {
+    if (!drag) return;
+    const size = box.clientWidth;
+    const z = Number(get().crop?.zoom ?? 1);
+    // arrastrar a la derecha = ver más de la izquierda
+    updateCrop({ x: drag.cx - (ev.clientX - drag.x) / size * 100 / z, y: drag.cy - (ev.clientY - drag.y) / size * 100 / z });
+  });
+  box.addEventListener("pointerup", () => { drag = null; });
+  box.addEventListener("pointercancel", () => { drag = null; });
+  $("crop-zoom").addEventListener("input", e => updateCrop({ zoom: Number(e.target.value) }));
+
+  $("f-title").addEventListener("change", e => setField(current, "title", e.target.value.trim()));
+  $("f-year").addEventListener("change", e => {
+    const y = Number(e.target.value);
+    setField(current, "year", y && y !== get().malYear ? y : null);
+  });
+  $("f-cover").addEventListener("change", e => {
+    setField(current, "cover", e.target.value.trim());
+    cimg.src = get().cover;
+  });
+  $("f-hidden").addEventListener("change", e => setField(current, "hidden", e.target.checked));
+  $("dlg-reset").addEventListener("click", () => {
+    delete ov.entries[current];
+    entries = Hub.merge(mal, ov);
+    setDirty(true);
+    openDialog(current);
+  });
+
+  // ---------- guardar / sincronizar ----------
+  $("save").addEventListener("click", async () => {
+    $("status").textContent = "Saving…";
+    const r = await fetch("/api/overrides", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ov) })
+      .then(r => r.json()).catch(err => ({ ok: false, error: String(err) }));
+    if (!r.ok) { $("status").textContent = "Error: " + r.error; return; }
+    setDirty(false);
+    $("status").textContent = "Saved ✓";
+  });
+  $("sync").addEventListener("click", async () => {
+    if (dirty && !confirm("You have unsaved changes. They will be kept, but remember to save afterwards. Sync now?")) return;
+    $("sync").disabled = true;
+    $("status").textContent = "Syncing with MyAnimeList…";
+    const r = await fetch("/api/sync", { method: "POST" }).then(r => r.json()).catch(err => ({ ok: false, error: String(err) }));
+    $("sync").disabled = false;
+    if (!r.ok) { $("status").textContent = "Error: " + r.error; return; }
+    mal = await Hub.getJson("data/mal.json");
+    entries = Hub.merge(mal, ov);
+    fillYears(); renderAll();
+    $("status").textContent = `Synced: ${mal.entries.length} anime` + (dirty ? " · unsaved changes" : "");
+  });
+
+  fillYears();
+  renderAll();
+})();

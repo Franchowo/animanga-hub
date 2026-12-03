@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yearly Ranks · Franchowo AniManga Hub</title>
+  <meta name="description" content="Every anime I have completed and scored, grouped by airing year, with a link to MyAnimeList.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/ranks.css">
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><a href="index.html">← AniManga Hub</a></div></div>
+
+  <main class="wrap">
+    <header class="title-box"><h1>Yearly Ranks</h1></header>
+
+    <div class="global-search" role="search">
+      <input type="search" id="gq" class="search" placeholder="Search all years…" aria-label="Search anime in all years" autocomplete="off">
+      <select id="ggenre" class="genre-select" aria-label="Filter by genre"><option value="">All genres</option></select>
+    </div>
+    <section class="search-results" id="results" aria-live="polite" hidden></section>
+
+    <div id="browse">
+    <section class="overview" id="overview" aria-label="Overview"></section>
+    <section class="timeline-box" aria-label="Anime per year">
+      <div class="timeline-head"><span>Anime per year</span><span class="legend-mini">bar colour = my mean score that year</span></div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <div id="decades"></div>
+    </div>
+  </main>
+
+  <footer class="footer">Data from <a href="https://myanimelist.net/animelist/Franchowo" target="_blank" rel="noopener">MyAnimeList</a> · year = airing year · only scored anime</footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/yearly-index.js"></script>
+</body>
+</html>
