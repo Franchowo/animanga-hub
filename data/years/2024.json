@@ -6,12 +6,12 @@
    22535,
    52991,
    52299,
-   3297,
    6460,
+   3297,
    50594,
    48411,
-   58854,
-   52701
+   49458,
+   58854
   ],
   "avatar": "assets/years/avatar-2024.jpg?v=1796335630661",
   "seasonals": {
@@ -728,12 +728,12 @@
    22535,
    52991,
    52299,
-   3297,
    6460,
+   3297,
    50594,
    48411,
-   58854,
-   52701
+   49458,
+   58854
   ],
   "top10Items": [
    {
@@ -761,15 +761,15 @@
     "score": 9
    },
    {
-    "malId": 3297,
-    "title": "Aria the Origination",
-    "cover": "https://cdn.myanimelist.net/images/anime/1431/132867l.jpg",
-    "score": 9
-   },
-   {
     "malId": 6460,
     "title": "Crayon Shin-chan Movie 05: Ankoku Tamatama Daitsuiseki",
     "cover": "https://cdn.myanimelist.net/images/anime/3/22021l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 3297,
+    "title": "Aria the Origination",
+    "cover": "https://cdn.myanimelist.net/images/anime/1431/132867l.jpg",
     "score": 9
    },
    {
@@ -785,15 +785,15 @@
     "score": 9
    },
    {
-    "malId": 58854,
-    "title": "Kinoko Inu",
-    "cover": "https://cdn.myanimelist.net/images/anime/1954/144622l.jpg",
+    "malId": 49458,
+    "title": "Kono Subarashii Sekai ni Shukufuku wo! 3",
+    "cover": "https://cdn.myanimelist.net/images/anime/1758/141268l.jpg",
     "score": 8
    },
    {
-    "malId": 52701,
-    "title": "Dungeon Meshi",
-    "cover": "https://cdn.myanimelist.net/images/anime/1711/142478l.jpg",
+    "malId": 58854,
+    "title": "Kinoko Inu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1954/144622l.jpg",
     "score": 8
    }
   ]

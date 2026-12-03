@@ -1,6 +1,19 @@
 {
  "year": 2025,
- "picks": {},
+ "picks": {
+  "top10": [
+   54857,
+   59192,
+   49413,
+   60489,
+   49918,
+   60098,
+   54789,
+   59675,
+   58913,
+   53111
+  ]
+ },
  "stats": {
   "year": 2025,
   "asOf": "2026-01-01",
@@ -773,28 +786,22 @@
    }
   ],
   "top10": [
-   60489,
-   60098,
+   54857,
    59192,
    49413,
-   54857,
+   60489,
    49918,
+   60098,
    54789,
-   54492,
-   55791,
-   58567
+   59675,
+   58913,
+   53111
   ],
   "top10Items": [
    {
-    "malId": 60489,
-    "title": "Takopii no Genzai",
-    "cover": "https://cdn.myanimelist.net/images/anime/1182/149879l.jpg",
-    "score": 10
-   },
-   {
-    "malId": 60098,
-    "title": "Boku no Hero Academia: Final Season",
-    "cover": "https://cdn.myanimelist.net/images/anime/1959/151055l.jpg",
+    "malId": 54857,
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1706/144725l.jpg",
     "score": 10
    },
    {
@@ -810,9 +817,9 @@
     "score": 10
    },
    {
-    "malId": 54857,
-    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
-    "cover": "https://cdn.myanimelist.net/images/anime/1706/144725l.jpg",
+    "malId": 60489,
+    "title": "Takopii no Genzai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1182/149879l.jpg",
     "score": 10
    },
    {
@@ -822,27 +829,33 @@
     "score": 10
    },
    {
+    "malId": 60098,
+    "title": "Boku no Hero Academia: Final Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1959/151055l.jpg",
+    "score": 10
+   },
+   {
     "malId": 54789,
     "title": "Boku no Hero Academia 7th Season",
     "cover": "https://cdn.myanimelist.net/images/anime/1573/157212l.jpg",
     "score": 10
    },
    {
-    "malId": 54492,
-    "title": "Kusuriya no Hitorigoto",
-    "cover": "https://cdn.myanimelist.net/images/anime/1708/138033l.jpg",
+    "malId": 59675,
+    "title": "Apocalypse Hotel",
+    "cover": "https://cdn.myanimelist.net/images/anime/1511/148642l.jpg",
     "score": 9
    },
    {
-    "malId": 55791,
-    "title": "[Oshi no Ko] 2nd Season",
-    "cover": "https://cdn.myanimelist.net/images/anime/1006/143302l.jpg",
+    "malId": 58913,
+    "title": "Hikaru ga Shinda Natsu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1104/148614l.jpg",
     "score": 9
    },
    {
-    "malId": 58567,
-    "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
-    "cover": "https://cdn.myanimelist.net/images/anime/1448/147351l.jpg",
+    "malId": 53111,
+    "title": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Shin Shou - Yakusai-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1476/128693l.jpg",
     "score": 9
    }
   ]
