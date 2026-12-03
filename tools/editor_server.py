@@ -27,8 +27,9 @@ PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 
 URL = f"http://localhost:{PORT}/editor.html"
 MILESTONES = ROOT / "data" / "milestones.json"
 UPLOAD_DIRS = {"banners": ROOT / "assets" / "banners", "milestones": ROOT / "assets" / "milestones",
-               "years": ROOT / "assets" / "years"}
-PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones", "assets/years"]
+               "years": ROOT / "assets" / "years", "challenges": ROOT / "assets" / "challenges"}
+PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones", "assets/years", "assets/challenges"]
+CHALLENGES = ROOT / "data" / "challenges.json"
 PROFILE = ROOT / "data" / "profile.json"
 IMG_HOSTS = {"cdn.myanimelist.net"}
 
@@ -169,6 +170,15 @@ class Handler(SimpleHTTPRequestHandler):
                 year_stats.save_year(data)
                 return self._json(200, {"ok": True})
 
+            if self.path == "/api/challenges":
+                data = json.loads(self._body())
+                if not isinstance(data, dict) or not isinstance(data.get("groups"), list):
+                    raise ValueError("Invalid format")
+                for g in data["groups"]:
+                    g["entries"].sort(key=lambda e: -int(e.get("year") or 0))
+                CHALLENGES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+                return self._json(200, {"ok": True})
+
             if self.path == "/api/profile":
                 data = json.loads(self._body())
                 if not isinstance(data, dict):
@@ -176,7 +186,7 @@ class Handler(SimpleHTTPRequestHandler):
                 PROFILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
                 return self._json(200, {"ok": True})
 
-            m = re.fullmatch(r"/api/upload/(banners|milestones|years)/([a-z0-9-]{1,40})", self.path)
+            m = re.fullmatch(r"/api/upload/(banners|milestones|years|challenges)/([a-z0-9-]{1,40})", self.path)
             if m:
                 return self._json(200, {"ok": True, "path": self._save_image(m.group(1), m.group(2))})
 

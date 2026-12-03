@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editor · Challenges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/ranks.css">
+  <link rel="stylesheet" href="assets/challenges.css">
+  <link rel="stylesheet" href="assets/editor.css">
+  <style>
+    .ce-row { display: grid; grid-template-columns: 140px repeat(4, auto) 1fr; gap: 8px 10px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line); }
+    .ce-row:first-of-type { border-top: 0; }
+    .ce-row label { display: flex; flex-direction: column; gap: 3px; font-size: .75rem; color: var(--ink); }
+    .ce-row input, .ce-row select { font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: var(--r-sm); min-width: 0; }
+    .ce-row input[type=number] { width: 80px; }
+    .ce-row input[type=color] { width: 44px; height: 32px; padding: 2px; }
+    .ce-badge { grid-row: span 2; display: flex; flex-direction: column; gap: 6px; align-self: start; }
+    .ce-badge .ch-badge { width: 140px; }
+    .ce-wide { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+    .ce-wide .grow { flex: 1 1 220px; }
+    .ce-wide .grow input { width: 100%; }
+    .ce-preview { margin-top: 12px; }
+    .ce-preview .ch-group { margin-top: 0; }
+    @media (max-width: 760px) {
+      .ce-row { grid-template-columns: 1fr 1fr; }
+      .ce-badge { grid-row: auto; grid-column: 1 / -1; }
+      .ce-wide { grid-column: 1 / -1; }
+    }
+  </style>
+  <script src="assets/bg.js" defer></script>
+</head>
+<body>
+  <div class="ed-bar">
+    <div class="wrap">
+      <h1>Editor</h1>
+      <a class="tab" href="editor.html">Yearly Ranks</a>
+      <a class="tab" href="editor-milestones.html">Milestones</a>
+      <a class="tab" href="editor-years.html">Past Years</a>
+      <a class="tab on" href="editor-challenges.html" aria-current="page">Challenges</a>
+      <span class="spacer"></span>
+      <span id="status" role="status"></span>
+      <a href="challenges.html" target="_blank">View page</a>
+      <button type="button" class="primary" id="save" disabled>Save changes</button>
+      <button type="button" class="publish" id="publish" title="Upload saved changes to the public website">⇪ Publish</button>
+      <a href="https://franchowo.github.io/animanga-hub/challenges.html" target="_blank" rel="noopener">Live site ↗</a>
+    </div>
+  </div>
+
+  <main class="wrap" style="max-width:1100px">
+    <div class="offline" id="offline" hidden>
+      Read-only view. To edit, double-click <b>Open AniManga Editor</b> on your Desktop.
+    </div>
+    <div id="groups"></div>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/challenges.js"></script>
+  <script src="assets/editor-challenges.js"></script>
+</body>
+</html>

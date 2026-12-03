@@ -12,11 +12,13 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `yearly-ranks.html` | Year index: overview, timeline, decades, cross-year search |
 | `year.html?y=2024` | One year: banner, stats, top 3, cover grid, search and genre filter |
 | `milestones.html` | Every 50th completed anime, progress to the next one, pace and journey chart |
+| `challenges.html` | Anime Watching and Manga Reading challenges: badge, status, progress and level |
 | `past-years.html`, `past-year.html?y=2025` | Yearly wrapped (image or live template) and every anime completed that year, by score |
-| `editor.html`, `editor-milestones.html`, `editor-years.html` | Private editor: Yearly Ranks, Milestones and Past Years tabs (only works through the local server) |
+| `editor.html`, `editor-milestones.html`, `editor-years.html` | Private editor: Yearly Ranks, Milestones, Past Years and Challenges tabs (only works through the local server) |
 | `data/mal.json` | Snapshot of my MAL list (all completed anime; unscored ones have score 0) |
 | `data/years/AAAA.json`, `data/profile.json` | Past Years: your picks per year and, once closed, its frozen stats |
 | `tools/year_stats.py` | Computes each year's wrapped stats (single source for editor, auto-close and site) |
+| `data/challenges.json` | Challenges (edited from the Challenges tab; images in `assets/challenges/`) |
 | `data/milestones.json` | Milestones: number, MAL id, optional date, image and header |
 | `data/overrides.json` | My manual edits: cover crops, banners, titles, years, hidden entries |
 | `assets/banners/`, `assets/milestones/` | Images uploaded from the editor |

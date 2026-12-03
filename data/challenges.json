@@ -1,0 +1,92 @@
+{
+ "groups": [
+  {
+   "id": "awc",
+   "name": "Anime Watching Challenge",
+   "short": "AWC",
+   "unit": "anime",
+   "banner": "assets/challenges/awc-banner.webp",
+   "entries": [
+    {
+     "year": 2026,
+     "status": "participant",
+     "done": 11,
+     "total": 75,
+     "level": "Connoisseur Level",
+     "color": "#2e9e47",
+     "badge": "assets/challenges/awc-2026.png",
+     "url": "https://myanimelist.net/forum/?topicid=2245806&msgid=73630362"
+    },
+    {
+     "year": 2025,
+     "status": "completed",
+     "done": 75,
+     "total": 75,
+     "level": "Ringmaster Level",
+     "color": "#2f8fe0",
+     "badge": "assets/challenges/awc-2025.png",
+     "url": "https://myanimelist.net/forum/?goto=post&topicid=2196122&id=72197380"
+    },
+    {
+     "year": 2024,
+     "status": "completed",
+     "done": 40,
+     "total": 40,
+     "level": "Level 2",
+     "color": "#d6408f",
+     "badge": "assets/challenges/awc-2024.png",
+     "url": "https://myanimelist.net/forum/?goto=post&topicid=2138549&id=70364620"
+    },
+    {
+     "year": 2018,
+     "status": "completed",
+     "done": 30,
+     "total": 30,
+     "level": "Baron Level",
+     "color": "#2e9e47",
+     "badge": "assets/challenges/awc-2018.png",
+     "url": "https://myanimelist.net/forum/?goto=post&topicid=1696289&id=53611256"
+    },
+    {
+     "year": 2017,
+     "status": "completed",
+     "done": 49,
+     "total": 49,
+     "level": "Emperor Level",
+     "color": "#8e3fc9",
+     "badge": "assets/challenges/awc-2017.png",
+     "url": "https://myanimelist.net/forum/?goto=post&topicid=1582476&id=49294504"
+    }
+   ]
+  },
+  {
+   "id": "mrc",
+   "name": "Manga Reading Challenge",
+   "short": "MRC",
+   "unit": "manga",
+   "banner": "assets/challenges/mrc-banner.webp",
+   "entries": [
+    {
+     "year": 2026,
+     "status": "participant",
+     "done": 2,
+     "total": 36,
+     "level": "Scholar Level",
+     "color": "#2e9e47",
+     "badge": "assets/challenges/mrc-2026.png",
+     "url": "https://myanimelist.net/forum/?topicid=2248536&show=50&msgid=73747590"
+    },
+    {
+     "year": 2025,
+     "status": "completed",
+     "done": 16,
+     "total": 16,
+     "level": "Novice Level",
+     "color": "#2f8fe0",
+     "badge": "assets/challenges/mrc-2025.png",
+     "url": "https://myanimelist.net/forum/?goto=post&topicid=2205133&id=73604502"
+    }
+   ]
+  }
+ ]
+}

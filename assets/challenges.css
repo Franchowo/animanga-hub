@@ -1,0 +1,51 @@
+/* My Challenges. Tokens y fuentes en base.css */
+.title-box.ch-title { border-top-color: var(--blue); border-bottom-color: var(--blue); border-left-color: var(--green); border-right-color: var(--green); }
+.ch-wrap { max-width: 1000px; }
+.ch-lead { text-align: center; color: var(--ink); max-width: 640px; margin: 12px auto 0; }
+.ch-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 0; }
+
+.ch-group { margin-top: 34px; }
+.ch-banner { display: block; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; border-radius: var(--r-md); box-shadow: 0 6px 20px rgba(0, 0, 0, .1); background: #eee; }
+.ch-banner.placeholder {
+  display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;
+  font: 400 clamp(1.6rem, 5vw, 2.6rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: 2px;
+  background: linear-gradient(120deg, var(--blue), var(--pink));
+}
+.ch-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 14px 2px 8px; flex-wrap: wrap; }
+.ch-group-head h2 { font: 400 1.6rem var(--display); margin: 0; color: var(--dark); }
+.ch-group-head h2 b { font-weight: 400; color: var(--blue); }
+.ch-group-head span { color: var(--muted); font-size: .82rem; }
+
+.ch-list { display: flex; flex-direction: column; gap: 10px; }
+.ch-entry {
+  display: grid; grid-template-columns: 172px 1fr; gap: 16px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px 10px 10px;
+}
+.ch-badge { width: 172px; aspect-ratio: 115 / 50; border-radius: var(--r-sm); overflow: hidden; background: #f1eef0; display: grid; place-items: center; }
+.ch-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ch-badge b { font: 400 1.5rem var(--display); color: var(--muted); }
+.ch-info { min-width: 0; }
+.ch-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ch-name { font: 800 1.08rem var(--round); color: var(--dark); margin: 0; }
+.ch-pill { font: 600 .7rem var(--body); text-transform: uppercase; letter-spacing: .5px; padding: 3px 9px; border-radius: var(--r-pill); }
+.ch-pill.completed { background: #e3f7e6; color: #1d7a34; }
+.ch-pill.participant { background: #e6f4ff; color: #0b6aa2; }
+.ch-level { font: 600 .78rem var(--body); padding: 3px 9px; border-radius: var(--r-pill); border: 1px solid currentColor; }
+.ch-progress { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.ch-bar { flex: 1; height: 10px; background: #eee; border-radius: var(--r-pill); overflow: hidden; }
+.ch-bar i { display: block; height: 100%; border-radius: var(--r-pill); background: var(--blue); }
+.ch-entry.completed .ch-bar i { background: var(--green); }
+.ch-count { font: 800 1rem var(--round); color: var(--ink); white-space: nowrap; }
+.ch-count small { font: 600 .75rem var(--body); color: var(--muted); }
+.ch-link { font-size: .78rem; color: var(--ink); margin-left: auto; }
+
+@media (max-width: 640px) {
+  .ch-stats { grid-template-columns: repeat(2, 1fr); }
+  .ch-entry { grid-template-columns: 1fr; gap: 10px; padding: 10px; }
+  .ch-badge { width: 100%; max-width: 230px; }
+  .ch-link { margin-left: 0; }
+}
+
+/* El badge abre el post del reto */
+a.ch-badge { transition: transform .15s ease, box-shadow .15s ease; }
+a.ch-badge:hover, a.ch-badge:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
