@@ -1,4 +1,4 @@
-name: Sync MyAnimeList
+name: Sync MyAnimeList and YouTube
 
 on:
   schedule:
@@ -24,6 +24,9 @@ jobs:
 
       - name: Download MAL list
         run: python tools/sync_mal.py
+
+      - name: Download latest YouTube videos
+        run: python tools/sync_youtube.py || echo "YouTube sync failed; keeping previous videos"
 
       - name: Commit if the list changed
         run: |

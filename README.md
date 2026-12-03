@@ -12,6 +12,7 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `yearly-ranks.html` | Year index: overview, timeline, decades, cross-year search |
 | `year.html?y=2024` | One year: banner, stats, top 3, cover grid, search and genre filter |
 | `milestones.html` | Every 50th completed anime, progress to the next one, pace and journey chart |
+| `youtube.html` | Latest videos from the YouTube channel, playable on the page, filtered by series |
 | `challenges.html` | Anime Watching and Manga Reading challenges: badge, status, progress and level |
 | `past-years.html`, `past-year.html?y=2025` | Yearly wrapped (image or live template) and every anime completed that year, by score |
 | `editor.html`, `editor-milestones.html`, `editor-years.html` | Private editor: Yearly Ranks, Milestones, Past Years and Challenges tabs (only works through the local server) |
@@ -41,9 +42,9 @@ Publish only uploads `data/` and `assets/banners/`. Code changes are committed s
 
 Requirements: Python 3, and GitHub CLI logged in (`gh auth login`) for Publish.
 
-## Automatic MAL sync
+## Automatic MAL and YouTube sync
 
-A GitHub Action (`.github/workflows/sync-mal.yml`) downloads the MAL list every 3 hours and publishes it if your list changed, so new scores appear on the site without opening the editor. You can also run it now from the repo's **Actions** tab → *Sync MyAnimeList* → **Run workflow**.
+A GitHub Action (`.github/workflows/sync-mal.yml`) downloads the MAL list and the latest YouTube videos (`tools/sync_youtube.py`) every 3 hours and publishes it if your list changed, so new scores appear on the site without opening the editor. You can also run it now from the repo's **Actions** tab → *Sync MyAnimeList and YouTube* → **Run workflow**.
 
 The editor pulls those updates when it opens, and **Publish** merges with them before uploading.
 

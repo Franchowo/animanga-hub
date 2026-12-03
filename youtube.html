@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Channel · Franchowo AniManga Hub</title>
+  <meta name="description" content="Latest videos from my anime YouTube channel: opening rankings, duo ranks and yearly bests.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/ranks.css">
+  <link rel="stylesheet" href="assets/youtube.css">
+  <script src="assets/bg.js" defer></script>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><a href="index.html">← AniManga Hub</a></div></div>
+
+  <main class="wrap yt-wrap" id="main">
+    <header class="title-box yt-title"><h1>YouTube Channel</h1></header>
+    <section class="yt-channel" id="channel" aria-label="Channel"></section>
+    <section class="yt-feature" aria-label="Now playing">
+      <div class="yt-player" id="player"></div>
+      <div class="yt-info" id="info"></div>
+    </section>
+    <div class="yt-head">
+      <h2>Latest videos</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter by series" style="margin:0"></div>
+    </div>
+    <section class="yt-grid" id="grid" aria-label="Videos"></section>
+  </main>
+
+  <footer class="footer">Latest videos from the channel, updated automatically</footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/youtube.js"></script>
+</body>
+</html>

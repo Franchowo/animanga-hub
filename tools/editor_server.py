@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import sync_mal  # noqa: E402
 import year_stats  # noqa: E402
+import sync_youtube  # noqa: E402
 import urllib.parse  # noqa: E402
 import urllib.request  # noqa: E402
 
@@ -192,6 +193,10 @@ class Handler(SimpleHTTPRequestHandler):
 
             if self.path == "/api/sync":
                 sync_mal.main()
+                try:
+                    sync_youtube.main()
+                except Exception as e:  # YouTube caído no debe impedir sincronizar MAL
+                    print(f"YouTube sync failed: {e}")
                 return self._json(200, {"ok": True})
 
             m = re.fullmatch(r"/api/banner/(\d{4})", self.path)  # Yearly Ranks
