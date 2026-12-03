@@ -21,6 +21,8 @@
     .ed-bar .primary:disabled, .ed-bar .publish:disabled { opacity: .45; cursor: default; }
     .ed-bar .publish { background: #7ed957; border-color: #7ed957; color: #173a08; }
     .ed-bar .spacer { flex: 1; }
+    .ed-bar .tab { background: transparent; border-color: transparent; color: #bbb; }
+    .ed-bar .tab.on { background: #fff; color: #1d1d1d; }
     #status { font-size: .82rem; color: #bbb; }
     .panel { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-top: 16px; }
     .panel h2 { font: 800 1.1rem var(--round); margin: 0 0 10px; }
@@ -67,6 +69,8 @@
   <div class="ed-bar">
     <div class="wrap">
       <h1>Editor</h1>
+      <a class="tab on" href="editor.html" aria-current="page">Yearly Ranks</a>
+      <a class="tab" href="editor-milestones.html">Milestones</a>
       <select id="year-select" aria-label="Year"></select>
       <span class="spacer"></span>
       <span id="status" role="status"></span>

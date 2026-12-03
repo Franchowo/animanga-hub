@@ -119,5 +119,31 @@ window.Hub = (function () {
     </${tag}>`;
   }
 
-  return { SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
+  // ---------- Milestones ----------
+  // Un color por cada centena, como en el diseño original: rojo, naranja, amarillo, lima, azul, morado.
+  const MS_COLORS = ["#ff4b4b", "#ffb03b", "#ffd43b", "#b5d94f", "#38b6ff", "#8e55f2"];
+  const msColor = n => MS_COLORS[Math.floor(n / 100) % MS_COLORS.length];
+
+  // Une cada hito con su anime (todos los completados, también sin nota) y su fecha.
+  async function loadMilestones() {
+    const [mal, ms] = await Promise.all([
+      getJson("data/mal.json"),
+      getJson("data/milestones.json", { banner: null, milestones: [] })
+    ]);
+    const byId = new Map(mal.entries.map(e => [e.malId, e]));
+    const list = ms.milestones.map(m => {
+      const e = byId.get(m.malId) || {};
+      return {
+        ...m,
+        title: m.title || e.title || `MAL #${m.malId}`,
+        cover: e.cover,
+        score: e.score || 0,
+        date: m.date || e.finished || null,
+        image: m.image || null
+      };
+    }).sort((a, b) => a.n - b.n);
+    return { mal, ms, list, total: mal.entries.length };
+  }
+
+  return { MS_COLORS, msColor, loadMilestones, SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
 })();

@@ -22,7 +22,9 @@ BANNERS = ROOT / "assets" / "banners"
 IMAGE_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
 PORT = 8765
 URL = f"http://localhost:{PORT}/editor.html"
-PUBLISH_PATHS = ["data", "assets/banners"]
+MILESTONES = ROOT / "data" / "milestones.json"
+UPLOAD_DIRS = {"banners": ROOT / "assets" / "banners", "milestones": ROOT / "assets" / "milestones"}
+PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones"]
 
 
 def git(*args):
@@ -76,6 +78,18 @@ class Handler(SimpleHTTPRequestHandler):
             raise ValueError("File too large (max 15 MB)")
         return self.rfile.read(n)
 
+    def _save_image(self, kind, name):
+        ext = IMAGE_TYPES.get((self.headers.get("Content-Type") or "").split(";")[0])
+        if not ext:
+            raise ValueError("Use a JPG, PNG, WEBP or GIF image")
+        folder = UPLOAD_DIRS[kind]
+        folder.mkdir(parents=True, exist_ok=True)
+        for old in folder.glob(f"{name}.*"):
+            old.unlink()
+        path = folder / f"{name}.{ext}"
+        path.write_bytes(self._body())
+        return f"assets/{kind}/{path.name}"
+
     def do_POST(self):
         try:
             if self.path == "/api/overrides":
@@ -93,21 +107,28 @@ class Handler(SimpleHTTPRequestHandler):
             if self.path == "/api/publish":
                 return self._json(200, {"ok": True, "message": publish()})
 
+            if self.path == "/api/milestones":
+                data = json.loads(self._body())
+                if not isinstance(data, dict) or not isinstance(data.get("milestones"), list):
+                    raise ValueError("Invalid format")
+                for m in data["milestones"]:
+                    if not isinstance(m.get("n"), int) or not isinstance(m.get("malId"), int):
+                        raise ValueError("Each milestone needs a number and an anime")
+                data["milestones"].sort(key=lambda m: m["n"])
+                MILESTONES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+                return self._json(200, {"ok": True})
+
+            m = re.fullmatch(r"/api/upload/(banners|milestones)/([a-z0-9-]{1,40})", self.path)
+            if m:
+                return self._json(200, {"ok": True, "path": self._save_image(m.group(1), m.group(2))})
+
             if self.path == "/api/sync":
                 sync_mal.main()
                 return self._json(200, {"ok": True})
 
-            m = re.fullmatch(r"/api/banner/(\d{4})", self.path)
+            m = re.fullmatch(r"/api/banner/(\d{4})", self.path)  # Yearly Ranks
             if m:
-                ext = IMAGE_TYPES.get((self.headers.get("Content-Type") or "").split(";")[0])
-                if not ext:
-                    raise ValueError("Use a JPG, PNG, WEBP or GIF image")
-                BANNERS.mkdir(parents=True, exist_ok=True)
-                for old in BANNERS.glob(f"{m.group(1)}.*"):
-                    old.unlink()
-                path = BANNERS / f"{m.group(1)}.{ext}"
-                path.write_bytes(self._body())
-                return self._json(200, {"ok": True, "path": f"assets/banners/{path.name}"})
+                return self._json(200, {"ok": True, "path": self._save_image("banners", m.group(1))})
 
             self._json(404, {"ok": False, "error": "Unknown route"})
         except Exception as e:  # el editor muestra el mensaje

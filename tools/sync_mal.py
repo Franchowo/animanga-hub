@@ -1,8 +1,11 @@
 """Descarga la lista pública de MyAnimeList y genera data/mal.json.
 
 Uso:  python tools/sync_mal.py [usuario]
-Solo se guardan los animes completados y puntuados. El año es el de emisión (temporada de MAL,
-o el año de inicio si MAL no tiene temporada, p. ej. películas y OVAs).
+Se guardan todos los completados (los que no tienen nota, con score 0: Yearly Ranks los ignora,
+Milestones sí los cuenta). El año es el de emisión (temporada de MAL, o el año de inicio si MAL
+no tiene temporada, p. ej. películas y OVAs).
+
+También detecta hitos nuevos (cada 50 completados) y los apunta en data/milestones.json.
 """
 import json
 import re
@@ -15,6 +18,8 @@ _args = [a for a in sys.argv[1:] if not a.startswith("--")]
 USER = _args[0] if _args else "Franchowo"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "mal.json"
+MILESTONES = ROOT / "data" / "milestones.json"
+STEP = 50
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnimangaHub/1.0"
 COMPLETED = 2
 
@@ -53,11 +58,51 @@ def air_year(e):
     return None
 
 
+def iso_date(s):
+    """MAL da 'DD-MM-YY' (según tu configuración de MAL) -> 'YYYY-MM-DD'."""
+    m = re.fullmatch(r"(\d{2})-(\d{2})-(\d{2})", s or "")
+    if not m:
+        return None
+    d, mo, yy = m.groups()
+    year = 2000 + int(yy) if int(yy) < 50 else 1900 + int(yy)
+    return f"{year}-{mo}-{d}"
+
+
+def detect_milestones(raw, old_ids, total):
+    """Apunta los hitos que se han cruzado desde la última sincronización.
+
+    Los hitos pasados no se pueden deducir de las fechas (faltan fechas antiguas), así que solo se
+    detectan hacia delante: si antes había 1029 y ahora 1051, el anime nº 1050 es el 21º de los
+    nuevos, ordenados por fecha de finalización y, a igualdad, por cuándo lo marcaste en MAL.
+    """
+    if not MILESTONES.exists() or not old_ids:
+        return []
+    data = json.loads(MILESTONES.read_text(encoding="utf-8"))
+    have = {m["n"] for m in data["milestones"]}
+    last = max(have, default=0)
+    prev = len(old_ids)
+    fresh = [e for e in raw if e.get("status") == COMPLETED and e["anime_id"] not in old_ids]
+    fresh.sort(key=lambda e: (iso_date(e.get("finish_date_string")) or "9999", e.get("updated_at") or 0))
+    added = []
+    n = (prev // STEP + 1) * STEP
+    while n <= total:
+        k = n - prev - 1
+        if n > last and n not in have and 0 <= k < len(fresh):
+            e = fresh[k]
+            data["milestones"].append({"n": n, "malId": e["anime_id"], "auto": True})
+            added.append((n, e["anime_title"]))
+        n += STEP
+    if added:
+        data["milestones"].sort(key=lambda m: m["n"])
+        MILESTONES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    return added
+
+
 def main():
     raw = fetch_all(USER)
     entries = []
     for e in raw:
-        if e.get("status") != COMPLETED or not e.get("score"):  # sin nota = no se registra
+        if e.get("status") != COMPLETED:
             continue
         entries.append({
             "malId": e["anime_id"],
@@ -72,14 +117,18 @@ def main():
             "genres": [g["name"] for g in e.get("genres") or []],
             "studios": [s["name"] for s in e.get("anime_studios") or []],
             "cover": big_cover(e.get("anime_image_path")),
-            "finished": e.get("finish_date_string"),
+            "finished": iso_date(e.get("finish_date_string")),
         })
     entries.sort(key=lambda x: (-(x["year"] or 0), x["title"].lower()))
 
+    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    added = detect_milestones(raw, {x["malId"] for x in old.get("entries", [])}, len(entries))
+    for n, title in added:
+        print(f"New milestone #{n}: {title}")
+
     # Evita commits inútiles: solo reescribe si cambia tu lista (no la nota media de MAL),
     # o una vez por semana para refrescar las notas de la comunidad.
-    if OUT.exists() and "--force" not in sys.argv:
-        old = json.loads(OUT.read_text(encoding="utf-8"))
+    if old and not added and "--force" not in sys.argv:
         mine = lambda lst: [{k: v for k, v in x.items() if k != "malScore"} for x in lst]
         try:
             age_days = (time.time() - time.mktime(time.strptime(old["syncedAt"][:19], "%Y-%m-%dT%H:%M:%S"))) / 86400
@@ -96,7 +145,7 @@ def main():
         "entries": entries,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     no_year = sum(1 for x in entries if not x["year"])
-    print(f"{len(raw)} in list, {len(entries)} completed and scored -> {OUT}  (no year: {no_year})")
+    print(f"{len(raw)} in list, {len(entries)} completed ({sum(1 for x in entries if x['score'])} scored) -> {OUT}  (no year: {no_year})")
     return True
 
 

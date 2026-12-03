@@ -11,10 +11,12 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `index.html` | Hub home with the five sections |
 | `yearly-ranks.html` | Year index: overview, timeline, decades, cross-year search |
 | `year.html?y=2024` | One year: banner, stats, top 3, cover grid, search and genre filter |
-| `editor.html` | Private editor (only works through the local server) |
-| `data/mal.json` | Snapshot of my MAL list (completed and scored anime only) |
+| `milestones.html` | Every 50th completed anime, progress to the next one, pace and journey chart |
+| `editor.html`, `editor-milestones.html` | Private editor, Yearly Ranks and Milestones tabs (only works through the local server) |
+| `data/mal.json` | Snapshot of my MAL list (all completed anime; unscored ones have score 0) |
+| `data/milestones.json` | Milestones: number, MAL id, optional date, image and header |
 | `data/overrides.json` | My manual edits: cover crops, banners, titles, years, hidden entries |
-| `assets/banners/` | Banner images uploaded from the editor |
+| `assets/banners/`, `assets/milestones/` | Images uploaded from the editor |
 | `tools/sync_mal.py` | Downloads my MAL list into `data/mal.json` |
 | `tools/editor_server.py` | Local server for the editor |
 
@@ -43,5 +45,6 @@ The editor pulls those updates when it opens, and **Publish** merges with them b
 ## Rules
 
 - The year is the anime's **airing year**, taken from MAL.
-- Only **completed and scored** anime appear.
+- Yearly Ranks shows only **completed and scored** anime; Milestones counts **every completed** anime.
+- Past milestones are set by hand. New ones (1050, 1100…) are added by the MAL sync when the count crosses them.
 - Manual edits live in `overrides.json`, so a MAL sync never overwrites them.
