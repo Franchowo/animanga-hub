@@ -3,88 +3,134 @@
  "milestones": [
   {
    "n": 1,
-   "malId": 527
+   "malId": 527,
+   "imageX": 46.3,
+   "imageY": 75
   },
   {
    "n": 50,
    "malId": 2142,
-   "date": "2010-04-09"
+   "date": "2010-04-09",
+   "imageX": 42.5,
+   "imageY": 79.6
   },
   {
    "n": 100,
-   "malId": 9756
+   "malId": 9756,
+   "imageX": 100,
+   "imageY": 100
   },
   {
    "n": 150,
-   "malId": 5630
+   "malId": 5630,
+   "imageX": 39.2,
+   "imageY": 32.4
   },
   {
    "n": 200,
-   "malId": 31442
+   "malId": 31442,
+   "imageX": 26,
+   "imageY": 37.9
   },
   {
    "n": 250,
-   "malId": 9253
+   "malId": 9253,
+   "imageX": 60.2,
+   "imageY": 17.6
   },
   {
    "n": 300,
-   "malId": 33836
+   "malId": 33836,
+   "imageX": 42.9,
+   "imageY": 21.3
   },
   {
    "n": 350,
-   "malId": 34262
+   "malId": 34262,
+   "imageX": 100,
+   "imageY": 27.1,
+   "imageZoom": 1.25
   },
   {
    "n": 400,
-   "malId": 2220
+   "malId": 2220,
+   "image": "https://i.imgur.com/eE9x1sk.png",
+   "imageX": 49.2,
+   "imageY": 50
   },
   {
    "n": 450,
-   "malId": 17549
+   "malId": 17549,
+   "imageX": 46.3,
+   "imageY": 40.7
   },
   {
    "n": 500,
-   "malId": 36800
+   "malId": 36800,
+   "imageX": 41,
+   "imageY": 17.6
   },
   {
    "n": 550,
-   "malId": 37924
+   "malId": 37924,
+   "imageX": 34,
+   "imageY": 47.3
   },
   {
    "n": 600,
-   "malId": 38472
+   "malId": 38472,
+   "imageX": 19.4,
+   "imageY": 47.2
   },
   {
    "n": 650,
-   "malId": 38663
+   "malId": 38663,
+   "imageX": 39.4,
+   "imageY": 0
   },
   {
    "n": 700,
-   "malId": 39388
+   "malId": 39388,
+   "imageX": 70.4,
+   "imageY": 0
   },
   {
    "n": 750,
-   "malId": 4898
+   "malId": 4898,
+   "imageX": 36.7,
+   "imageY": 27.8
   },
   {
    "n": 800,
-   "malId": 45489
+   "malId": 45489,
+   "imageX": 45.8,
+   "imageY": 0
   },
   {
    "n": 850,
-   "malId": 597
+   "malId": 597,
+   "imageX": 43.1,
+   "imageY": 52.8
   },
   {
    "n": 900,
-   "malId": 30355
+   "malId": 30355,
+   "image": "https://static.zerochan.net/Wakaba%2AGirl.full.1907665.jpg",
+   "imageX": 37.6,
+   "imageY": 13.9
   },
   {
    "n": 950,
-   "malId": 58772
+   "malId": 58772,
+   "image": "https://scontent.fgrx2-1.fna.fbcdn.net/v/t39.30808-6/509278806_1250689079748839_4699092556051271130_n.jpg?stp=dst-jpg_tt6&cstp=mx1280x905&ctp=s1280x905&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=0roQ1wihifYQ7kNvwGu6m8S&_nc_oc=AdqTtJBfkhZeLooAPpcfyd9fKDZgmy77EKzrscyM3776nIXVOvYbODc1uPMIRut3Dgs&_nc_zt=23&_nc_ht=scontent.fgrx2-1.fna&_nc_gid=rvCzNGbEymfRc0TE-RprVA&_nc_ss=7b389&oh=00_AQVbJlFDR6v7IWMIcFv3LYloQzK_BVcVOb1GqH9mHMng3w&oe=6B17B19C",
+   "imageX": 46.3,
+   "imageY": 37
   },
   {
    "n": 1000,
-   "malId": 41567
+   "malId": 41567,
+   "imageX": 48.1,
+   "imageY": 97.2
   }
  ]
 }
