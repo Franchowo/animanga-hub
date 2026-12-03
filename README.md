@@ -12,8 +12,11 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `yearly-ranks.html` | Year index: overview, timeline, decades, cross-year search |
 | `year.html?y=2024` | One year: banner, stats, top 3, cover grid, search and genre filter |
 | `milestones.html` | Every 50th completed anime, progress to the next one, pace and journey chart |
-| `editor.html`, `editor-milestones.html` | Private editor, Yearly Ranks and Milestones tabs (only works through the local server) |
+| `past-years.html`, `past-year.html?y=2025` | Yearly wrapped (image or live template) and every anime completed that year, by score |
+| `editor.html`, `editor-milestones.html`, `editor-years.html` | Private editor: Yearly Ranks, Milestones and Past Years tabs (only works through the local server) |
 | `data/mal.json` | Snapshot of my MAL list (all completed anime; unscored ones have score 0) |
+| `data/years/AAAA.json`, `data/profile.json` | Past Years: your picks per year and, once closed, its frozen stats |
+| `tools/year_stats.py` | Computes each year's wrapped stats (single source for editor, auto-close and site) |
 | `data/milestones.json` | Milestones: number, MAL id, optional date, image and header |
 | `data/overrides.json` | My manual edits: cover crops, banners, titles, years, hidden entries |
 | `assets/banners/`, `assets/milestones/` | Images uploaded from the editor |
@@ -41,6 +44,14 @@ Requirements: Python 3, and GitHub CLI logged in (`gh auth login`) for Publish.
 A GitHub Action (`.github/workflows/sync-mal.yml`) downloads the MAL list every 3 hours and publishes it if your list changed, so new scores appear on the site without opening the editor. You can also run it now from the repo's **Actions** tab → *Sync MyAnimeList* → **Run workflow**.
 
 The editor pulls those updates when it opens, and **Publish** merges with them before uploading.
+
+## Past Years
+
+- The **Past Years** editor tab shows the current year's template live, in both formats (1920×1080 for MAL, 500×700 for AniList), with buttons to download each as PNG.
+- You choose the Top 10 order, the featured anime of each season and the avatar. Everything else comes from MAL.
+- The current year is not public. On **1 January** the MAL sync closes the previous year (its numbers are frozen) and it appears on the site.
+- Rules: completed = finish date in that year; Top 5 genres/studios = best mean score across all your history up to that year (genres with at least 5% of your scored anime, studios with at least 15); seasonals = premiered that year by month (Winter Jan–Mar, Spring Apr–Jun, Summer Jul–Sep, Fall Oct–Dec) and watched that year.
+- 2025 and earlier are kept as the original images.
 
 ## Rules
 

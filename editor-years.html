@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editor · Past Years</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/ranks.css">
+  <link rel="stylesheet" href="assets/wrapped.css">
+  <link rel="stylesheet" href="assets/editor.css">
+  <style>
+    .py-ed { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+    .py-ed .panel h2 { font-size: 1rem; }
+    .previews { position: sticky; top: 72px; display: grid; grid-template-columns: 1fr 230px; gap: 12px; align-items: start; }
+    .previews h3 { font: 600 .75rem var(--body); color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin: 0 0 6px; }
+    .top-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .top-list li { display: flex; align-items: center; gap: 6px; font-size: .8rem; background: #faf7f8; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 6px; }
+    .top-list li b { font: 800 .9rem var(--round); color: var(--brand); width: 22px; text-align: center; }
+    .top-list li span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-list button { border: 0; background: none; cursor: pointer; font-size: .9rem; padding: 2px 4px; color: var(--ink); border-radius: 4px; }
+    .top-list button:hover { background: #eee; }
+    .top-list button:disabled { opacity: .25; cursor: default; }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--ink); margin-top: 10px; }
+    .field select, .field input { font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: var(--r-sm); width: 100%; }
+    .seas-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .status-box { font-size: .8rem; color: var(--ink); background: #faf7f8; border-radius: var(--r-sm); padding: 8px 10px; margin-top: 8px; }
+    .export-stage { position: fixed; left: -10000px; top: 0; }
+    @media (max-width: 1100px) {
+      .py-ed { grid-template-columns: 1fr; }
+      .previews { position: static; grid-template-columns: 1fr; }
+      .previews .tall-wrap { max-width: 320px; }
+    }
+  </style>
+  <script src="assets/bg.js" defer></script>
+</head>
+<body>
+  <div class="ed-bar">
+    <div class="wrap">
+      <h1>Editor</h1>
+      <a class="tab" href="editor.html">Yearly Ranks</a>
+      <a class="tab" href="editor-milestones.html">Milestones</a>
+      <a class="tab on" href="editor-years.html" aria-current="page">Past Years</a>
+      <select id="year-select" aria-label="Year"></select>
+      <span class="spacer"></span>
+      <span id="status" role="status"></span>
+      <a href="past-years.html" target="_blank">View page</a>
+      <button type="button" class="primary" id="save" disabled>Save changes</button>
+      <button type="button" class="publish" id="publish" title="Upload saved changes to the public website">⇪ Publish</button>
+      <a href="https://franchowo.github.io/animanga-hub/past-years.html" target="_blank" rel="noopener">Live site ↗</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="offline" id="offline" hidden>
+      Read-only view. To edit, double-click <b>Open AniManga Editor</b> on your Desktop.
+    </div>
+
+    <div class="py-ed">
+      <div>
+        <section class="panel">
+          <h2>Year</h2>
+          <div class="status-box" id="year-status"></div>
+          <div class="btns">
+            <button type="button" class="btn" id="dl-wide">⇩ Wide PNG (MAL)</button>
+            <button type="button" class="btn" id="dl-tall">⇩ Tall PNG (AniList)</button>
+          </div>
+          <div class="btns"><button type="button" class="btn danger" id="freeze" hidden>Close year and publish it</button></div>
+        </section>
+
+        <section class="panel">
+          <h2>Profile</h2>
+          <label class="field">Avatar for this year
+            <span class="btns" style="margin:0">
+              <label class="btn">Upload image… <input type="file" id="avatar-file" accept="image/*" hidden></label>
+              <button type="button" class="btn" id="avatar-reset">Use default</button>
+            </span>
+          </label>
+          <label class="field">Years on MAL <input type="number" id="years-on" step="0.1" min="0"></label>
+          <p class="hint">Empty = counted from the day you joined MAL.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Top 10 Watched</h2>
+          <p class="hint" style="margin-top:0">Your own order. Starts sorted by score.</p>
+          <ol class="top-list" id="top-list"></ol>
+          <label class="field">Add anime completed this year <select id="top-add"></select></label>
+        </section>
+
+        <section class="panel">
+          <h2>Seasonals: featured anime</h2>
+          <p class="hint" style="margin-top:0">Premiered this year and watched this year, by premiere month.</p>
+          <div class="seas-grid" id="seas"></div>
+        </section>
+      </div>
+
+      <div class="previews">
+        <div><h3>Wide · 1920 × 1080 (MyAnimeList)</h3><div id="pv-wide"></div></div>
+        <div class="tall-wrap"><h3>Tall · 500 × 700 (AniList)</h3><div id="pv-tall"></div></div>
+      </div>
+    </div>
+    <div class="export-stage" id="stage" aria-hidden="true"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/wrapped.js"></script>
+  <script src="assets/editor-years.js"></script>
+</body>
+</html>

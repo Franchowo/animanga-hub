@@ -1,0 +1,857 @@
+{
+ "year": 2025,
+ "static": true,
+ "images": {
+  "wide": "assets/years/2025-wide.webp",
+  "tall": "assets/years/2025-tall.png"
+ },
+ "picks": {},
+ "stats": {
+  "year": 2025,
+  "asOf": "2026-12-03",
+  "anime": {
+   "completed": 1029,
+   "mean": 6.51,
+   "episodes": 14574
+  },
+  "manga": {
+   "completed": 122,
+   "mean": 6.58,
+   "chapters": 3463
+  },
+  "months": [
+   5,
+   8,
+   15,
+   5,
+   5,
+   18,
+   8,
+   6,
+   9,
+   2,
+   1,
+   5
+  ],
+  "prevMonths": [
+   3,
+   2,
+   6,
+   7,
+   6,
+   13,
+   5,
+   0,
+   6,
+   12,
+   6,
+   6
+  ],
+  "total": 87,
+  "prevTotal": 72,
+  "change": 20.83,
+  "yearMean": 7.14,
+  "genres": [
+   {
+    "name": "Shounen",
+    "count": 141,
+    "mean": 7.38
+   },
+   {
+    "name": "Adventure",
+    "count": 191,
+    "mean": 7.25
+   },
+   {
+    "name": "Suspense",
+    "count": 91,
+    "mean": 7.18
+   },
+   {
+    "name": "Mystery",
+    "count": 80,
+    "mean": 7.03
+   },
+   {
+    "name": "Drama",
+    "count": 236,
+    "mean": 6.94
+   }
+  ],
+  "studios": [
+   {
+    "name": "ufotable",
+    "count": 20,
+    "mean": 8.35
+   },
+   {
+    "name": "Wit Studio",
+    "count": 18,
+    "mean": 8.06
+   },
+   {
+    "name": "White Fox",
+    "count": 19,
+    "mean": 8.0
+   },
+   {
+    "name": "Bones",
+    "count": 20,
+    "mean": 7.55
+   },
+   {
+    "name": "OLM",
+    "count": 31,
+    "mean": 7.45
+   }
+  ],
+  "seasonals": {
+   "Winter": {
+    "count": 7,
+    "featured": {
+     "malId": 58567,
+     "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+     "cover": "https://cdn.myanimelist.net/images/anime/1448/147351l.jpg",
+     "score": 9
+    },
+    "options": [
+     {
+      "malId": 58567,
+      "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+      "cover": "https://cdn.myanimelist.net/images/anime/1448/147351l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 57616,
+      "title": "Kimi no Koto ga Daidaidaidaidaisuki na 100-nin no Kanojo 2nd Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1093/145470l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 55779,
+      "title": "Cocoon: Aru Natsu no Shoujo-tachi yori",
+      "cover": "https://cdn.myanimelist.net/images/anime/1056/151350l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 56701,
+      "title": "Watashi no Shiawase na Kekkon 2nd Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1946/146770l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 58939,
+      "title": "Sakamoto Days",
+      "cover": "https://cdn.myanimelist.net/images/anime/1026/146459l.jpg",
+      "score": 7
+     },
+     {
+      "malId": 60094,
+      "title": "Kankin Kuiki Level X 2nd Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1511/146045l.jpg",
+      "score": 7
+     },
+     {
+      "malId": 59136,
+      "title": "Tasokare Hotel",
+      "cover": "https://cdn.myanimelist.net/images/anime/1974/147269l.jpg",
+      "score": 6
+     }
+    ]
+   },
+   "Spring": {
+    "count": 3,
+    "featured": {
+     "malId": 60489,
+     "title": "Takopii no Genzai",
+     "cover": "https://cdn.myanimelist.net/images/anime/1182/149879l.jpg",
+     "score": 10
+    },
+    "options": [
+     {
+      "malId": 60489,
+      "title": "Takopii no Genzai",
+      "cover": "https://cdn.myanimelist.net/images/anime/1182/149879l.jpg",
+      "score": 10
+     },
+     {
+      "malId": 59675,
+      "title": "Apocalypse Hotel",
+      "cover": "https://cdn.myanimelist.net/images/anime/1511/148642l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 38903,
+      "title": "Moonrise",
+      "cover": "https://cdn.myanimelist.net/images/anime/1181/148693l.jpg",
+      "score": 4
+     }
+    ]
+   },
+   "Summer": {
+    "count": 4,
+    "featured": {
+     "malId": 59192,
+     "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+     "cover": "https://cdn.myanimelist.net/images/anime/1681/148216l.jpg",
+     "score": 10
+    },
+    "options": [
+     {
+      "malId": 59192,
+      "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+      "cover": "https://cdn.myanimelist.net/images/anime/1681/148216l.jpg",
+      "score": 10
+     },
+     {
+      "malId": 58913,
+      "title": "Hikaru ga Shinda Natsu",
+      "cover": "https://cdn.myanimelist.net/images/anime/1104/148614l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 60285,
+      "title": "Sakamoto Days Part 2",
+      "cover": "https://cdn.myanimelist.net/images/anime/1758/148719l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 58749,
+      "title": "Arknights: Rise from Ember",
+      "cover": "https://cdn.myanimelist.net/images/anime/1790/149462l.jpg",
+      "score": 7
+     }
+    ]
+   },
+   "Fall": {
+    "count": 3,
+    "featured": {
+     "malId": 60098,
+     "title": "Boku no Hero Academia: Final Season",
+     "cover": "https://cdn.myanimelist.net/images/anime/1959/151055l.jpg",
+     "score": 10
+    },
+    "options": [
+     {
+      "malId": 60098,
+      "title": "Boku no Hero Academia: Final Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1959/151055l.jpg",
+      "score": 10
+     },
+     {
+      "malId": 59027,
+      "title": "Spy x Family Season 3",
+      "cover": "https://cdn.myanimelist.net/images/anime/1697/151793l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 58772,
+      "title": "Kakuriyo no Yadomeshi Ni",
+      "cover": "https://cdn.myanimelist.net/images/anime/1619/151364l.jpg",
+      "score": 4
+     }
+    ]
+   }
+  },
+  "top10": [
+   60489,
+   60098,
+   59192,
+   49413,
+   54857,
+   49918,
+   54789,
+   54492,
+   55791,
+   58567
+  ],
+  "top10Items": [
+   {
+    "malId": 60489,
+    "title": "Takopii no Genzai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1182/149879l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 60098,
+    "title": "Boku no Hero Academia: Final Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1959/151055l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 59192,
+    "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1681/148216l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 49413,
+    "title": "Shiguang Dailiren II",
+    "cover": "https://cdn.myanimelist.net/images/anime/1897/137108l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54857,
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1706/144725l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 49918,
+    "title": "Boku no Hero Academia 6th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1483/126005l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54789,
+    "title": "Boku no Hero Academia 7th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1573/157212l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54492,
+    "title": "Kusuriya no Hitorigoto",
+    "cover": "https://cdn.myanimelist.net/images/anime/1708/138033l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 55791,
+    "title": "[Oshi no Ko] 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1006/143302l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 58567,
+    "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+    "cover": "https://cdn.myanimelist.net/images/anime/1448/147351l.jpg",
+    "score": 9
+   }
+  ],
+  "completed": [
+   {
+    "malId": 60489,
+    "title": "Takopii no Genzai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1182/149879l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 60098,
+    "title": "Boku no Hero Academia: Final Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1959/151055l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 59192,
+    "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1681/148216l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 49413,
+    "title": "Shiguang Dailiren II",
+    "cover": "https://cdn.myanimelist.net/images/anime/1897/137108l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54857,
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1706/144725l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 49918,
+    "title": "Boku no Hero Academia 6th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1483/126005l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54789,
+    "title": "Boku no Hero Academia 7th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1573/157212l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 54492,
+    "title": "Kusuriya no Hitorigoto",
+    "cover": "https://cdn.myanimelist.net/images/anime/1708/138033l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 55791,
+    "title": "[Oshi no Ko] 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1006/143302l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 58567,
+    "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+    "cover": "https://cdn.myanimelist.net/images/anime/1448/147351l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 38889,
+    "title": "Kono Oto Tomare! Part 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1422/111621l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 53111,
+    "title": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Shin Shou - Yakusai-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1476/128693l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 58913,
+    "title": "Hikaru ga Shinda Natsu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1104/148614l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 59675,
+    "title": "Apocalypse Hotel",
+    "cover": "https://cdn.myanimelist.net/images/anime/1511/148642l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 47164,
+    "title": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka IV: Shin Shou - Meikyuu-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1318/126474l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 44807,
+    "title": "Ryuu to Sobakasu no Hime",
+    "cover": "https://cdn.myanimelist.net/images/anime/1081/115716l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 53128,
+    "title": "Atri: My Dear Moments",
+    "cover": "https://cdn.myanimelist.net/images/anime/1825/143408l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 56752,
+    "title": "Shiguang Dailiren: Yingdu Pian",
+    "cover": "https://cdn.myanimelist.net/images/anime/1496/147189l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 40853,
+    "title": "Stand By Me Doraemon 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1842/109657l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 59027,
+    "title": "Spy x Family Season 3",
+    "cover": "https://cdn.myanimelist.net/images/anime/1697/151793l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 50602,
+    "title": "Spy x Family Part 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1111/127508l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 48736,
+    "title": "Sono Bisque Doll wa Koi wo Suru",
+    "cover": "https://cdn.myanimelist.net/images/anime/1179/119897l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 63130,
+    "title": "Boku no Hero Academia: More",
+    "cover": "https://cdn.myanimelist.net/images/anime/1273/156615l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 53887,
+    "title": "Spy x Family Season 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1506/138982l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 57066,
+    "title": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka V: Houjou no Megami-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1299/144738l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 60285,
+    "title": "Sakamoto Days Part 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1758/148719l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 38408,
+    "title": "Boku no Hero Academia 4th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1412/107914l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 57616,
+    "title": "Kimi no Koto ga Daidaidaidaidaisuki na 100-nin no Kanojo 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1093/145470l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 39355,
+    "title": "Radiant 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1974/108398l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 40454,
+    "title": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka III",
+    "cover": "https://cdn.myanimelist.net/images/anime/1523/108380l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 55779,
+    "title": "Cocoon: Aru Natsu no Shoujo-tachi yori",
+    "cover": "https://cdn.myanimelist.net/images/anime/1056/151350l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 56230,
+    "title": "Jiisan Baasan Wakagaeru",
+    "cover": "https://cdn.myanimelist.net/images/anime/1676/141714l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 52657,
+    "title": "Ousama Ranking: Yuuki no Takarabako",
+    "cover": "https://cdn.myanimelist.net/images/anime/1897/131615l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 56701,
+    "title": "Watashi no Shiawase na Kekkon 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1946/146770l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 41587,
+    "title": "Boku no Hero Academia 5th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1911/113611l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 1534,
+    "title": "Futari wa Precure: Splash☆Star",
+    "cover": "https://cdn.myanimelist.net/images/anime/3/7534l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 8360,
+    "title": "Crayon Shin-chan Movie 06: Dengeki! Buta no Hizume Daisakusen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1422/94856l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 1214,
+    "title": "Binbou Shimai Monogatari",
+    "cover": "https://cdn.myanimelist.net/images/anime/1959/108682l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 53050,
+    "title": "Kanojo, Okarishimasu 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1696/136634l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 572,
+    "title": "Kaze no Tani no Nausicaä",
+    "cover": "https://cdn.myanimelist.net/images/anime/10/75914l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 21557,
+    "title": "Omoide no Marnie",
+    "cover": "https://cdn.myanimelist.net/images/anime/7/64293l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 39783,
+    "title": "5-toubun no Hanayome ∬",
+    "cover": "https://cdn.myanimelist.net/images/anime/1775/109514l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 54915,
+    "title": "5-toubun no Hanayome∽",
+    "cover": "https://cdn.myanimelist.net/images/anime/1567/135752l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 58749,
+    "title": "Arknights: Rise from Ember",
+    "cover": "https://cdn.myanimelist.net/images/anime/1790/149462l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 48548,
+    "title": "5-toubun no Hanayome Movie",
+    "cover": "https://cdn.myanimelist.net/images/anime/1037/122516l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 53526,
+    "title": "Uma Musume: Pretty Derby Season 3",
+    "cover": "https://cdn.myanimelist.net/images/anime/1475/138948l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 58939,
+    "title": "Sakamoto Days",
+    "cover": "https://cdn.myanimelist.net/images/anime/1026/146459l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 58755,
+    "title": "5-toubun no Hanayome*",
+    "cover": "https://cdn.myanimelist.net/images/anime/1915/145336l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 22147,
+    "title": "Amagi Brilliant Park",
+    "cover": "https://cdn.myanimelist.net/images/anime/5/85435l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 58199,
+    "title": "Yoru wa Neko to Issho Season 3",
+    "cover": "https://cdn.myanimelist.net/images/anime/1241/144618l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 30355,
+    "title": "Wakaba*Girl",
+    "cover": "https://cdn.myanimelist.net/images/anime/2/74878l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 42963,
+    "title": "Kanojo, Okarishimasu 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1070/124592l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 60094,
+    "title": "Kankin Kuiki Level X 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1511/146045l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 31994,
+    "title": "Yami Shibai 3",
+    "cover": "https://cdn.myanimelist.net/images/anime/5/78074l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 35714,
+    "title": "Yami Shibai 5",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/86158l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 50599,
+    "title": "Yami Shibai 10",
+    "cover": "https://cdn.myanimelist.net/images/anime/1760/120105l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 49110,
+    "title": "Yami Shibai 9",
+    "cover": "https://cdn.myanimelist.net/images/anime/1880/115566l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 55166,
+    "title": "Yami Shibai 11",
+    "cover": "https://cdn.myanimelist.net/images/anime/1375/135625l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 57647,
+    "title": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
+    "cover": "https://cdn.myanimelist.net/images/anime/1427/142210l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 55102,
+    "title": "Girls Band Cry",
+    "cover": "https://cdn.myanimelist.net/images/anime/1711/140515l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 51761,
+    "title": "Uma Musume: Pretty Derby - Road to the Top",
+    "cover": "https://cdn.myanimelist.net/images/anime/1102/135552l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 59136,
+    "title": "Tasokare Hotel",
+    "cover": "https://cdn.myanimelist.net/images/anime/1974/147269l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 8361,
+    "title": "Crayon Shin-chan Movie 07: Bakuhatsu! Onsen Wakuwaku Daikessen",
+    "cover": "https://cdn.myanimelist.net/images/anime/10/22023l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 4124,
+    "title": "Futari wa Precure: Splash☆Star Movie - Tick Tack Kiki Ippatsu!",
+    "cover": "https://cdn.myanimelist.net/images/anime/1640/98834l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 22537,
+    "title": "Yami Shibai 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/2/74108l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 44208,
+    "title": "Yami Shibai 8",
+    "cover": "https://cdn.myanimelist.net/images/anime/1311/110392l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 44235,
+    "title": "Pui Pui Molcar",
+    "cover": "https://cdn.myanimelist.net/images/anime/1484/119197l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 35120,
+    "title": "Devilman: Crybaby",
+    "cover": "https://cdn.myanimelist.net/images/anime/2/89973l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 42423,
+    "title": "Date A Bullet: Nightmare or Queen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1002/108424l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 40416,
+    "title": "Date A Bullet: Dead or Bullet",
+    "cover": "https://cdn.myanimelist.net/images/anime/1984/108425l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 36699,
+    "title": "Kimitachi wa Dou Ikiru ka",
+    "cover": "https://cdn.myanimelist.net/images/anime/1126/139654l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 1932,
+    "title": "Yes! Precure 5",
+    "cover": "https://cdn.myanimelist.net/images/anime/4/7535l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 1525,
+    "title": "Pokemon Crystal: Raikou Ikazuchi no Densetsu",
+    "cover": "https://cdn.myanimelist.net/images/anime/5/21488l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 1192,
+    "title": "Kakurenbo",
+    "cover": "https://cdn.myanimelist.net/images/anime/1799/112887l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 26053,
+    "title": "Futari wa Precure: Splash☆Star Maji★Doki♥ Theater",
+    "cover": "https://cdn.myanimelist.net/images/anime/4/67529l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 37893,
+    "title": "Yami Shibai 6",
+    "cover": "https://cdn.myanimelist.net/images/anime/1911/95045l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 39836,
+    "title": "Yami Shibai 7",
+    "cover": "https://cdn.myanimelist.net/images/anime/1154/101895l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 1943,
+    "title": "Paprika",
+    "cover": "https://cdn.myanimelist.net/images/anime/1929/93629l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 58772,
+    "title": "Kakuriyo no Yadomeshi Ni",
+    "cover": "https://cdn.myanimelist.net/images/anime/1619/151364l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 38903,
+    "title": "Moonrise",
+    "cover": "https://cdn.myanimelist.net/images/anime/1181/148693l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 34467,
+    "title": "Yami Shibai 4",
+    "cover": "https://cdn.myanimelist.net/images/anime/12/83113l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 514,
+    "title": "Cossette no Shouzou",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/77004l.jpg",
+    "score": 3
+   },
+   {
+    "malId": 57789,
+    "title": "Ateuma Chara no Kuse shite, Super Darling Ouji ni Chouai sareteimasu.",
+    "cover": "https://cdn.myanimelist.net/images/anime/1539/140838l.jpg",
+    "score": 2
+   },
+   {
+    "malId": 30206,
+    "title": "Amagi Brilliant Park: Nonbirishiteiru Hima ga Nai!",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/74772l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 31909,
+    "title": "Wakaba*Girl: Onsen Tsukaritai",
+    "cover": "https://cdn.myanimelist.net/images/anime/12/76819l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 50046,
+    "title": "Yami Shibai: Furuido",
+    "cover": "https://cdn.myanimelist.net/images/anime/1701/118616l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 36718,
+    "title": "Yakan Gakkou no Ura-sensei",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/88780l.jpg",
+    "score": 0
+   }
+  ]
+ },
+ "frozen": true,
+ "frozenAt": "2026-12-03T16:12:55Z"
+}

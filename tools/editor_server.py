@@ -16,15 +16,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import sync_mal  # noqa: E402
+import year_stats  # noqa: E402
+import urllib.parse  # noqa: E402
+import urllib.request  # noqa: E402
 
 OVERRIDES = ROOT / "data" / "overrides.json"
 BANNERS = ROOT / "assets" / "banners"
 IMAGE_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
-PORT = 8765
+PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8765
 URL = f"http://localhost:{PORT}/editor.html"
 MILESTONES = ROOT / "data" / "milestones.json"
-UPLOAD_DIRS = {"banners": ROOT / "assets" / "banners", "milestones": ROOT / "assets" / "milestones"}
-PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones"]
+UPLOAD_DIRS = {"banners": ROOT / "assets" / "banners", "milestones": ROOT / "assets" / "milestones",
+               "years": ROOT / "assets" / "years"}
+PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones", "assets/years"]
+PROFILE = ROOT / "data" / "profile.json"
+IMG_HOSTS = {"cdn.myanimelist.net"}
 
 
 def git(*args):
@@ -90,6 +96,36 @@ class Handler(SimpleHTTPRequestHandler):
         path.write_bytes(self._body())
         return f"assets/{kind}/{path.name}"
 
+    def do_GET(self):
+        if self.path.startswith("/api/year/"):
+            m = re.fullmatch(r"/api/year/(\d{4})", self.path)
+            if not m:
+                return self._json(404, {"ok": False, "error": "Unknown route"})
+            try:
+                return self._json(200, {"ok": True, "data": year_stats.live(int(m.group(1)))})
+            except Exception as e:
+                return self._json(400, {"ok": False, "error": str(e)})
+        if self.path.startswith("/api/img/"):
+            # Proxy de portadas de MAL: así el navegador puede exportar la plantilla a PNG.
+            # La URL original va en la ruta (no en ?u=) porque html-to-image cachea ignorando la query.
+            url = urllib.parse.unquote(self.path[len("/api/img/"):])
+            parts = urllib.parse.urlsplit(url)
+            if parts.scheme != "https" or parts.hostname not in IMG_HOSTS:
+                return self._json(400, {"ok": False, "error": "Image host not allowed"})
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": sync_mal.UA})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    body, ctype = r.read(), r.headers.get("Content-Type", "image/jpeg")
+            except Exception as e:
+                return self._json(502, {"ok": False, "error": str(e)})
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return None
+        return super().do_GET()
+
     def do_POST(self):
         try:
             if self.path == "/api/overrides":
@@ -118,7 +154,29 @@ class Handler(SimpleHTTPRequestHandler):
                 MILESTONES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
                 return self._json(200, {"ok": True})
 
-            m = re.fullmatch(r"/api/upload/(banners|milestones)/([a-z0-9-]{1,40})", self.path)
+            m = re.fullmatch(r"/api/year/(\d{4})(/freeze)?", self.path)
+            if m:
+                year = int(m.group(1))
+                if m.group(2):
+                    return self._json(200, {"ok": True, "data": year_stats.freeze(year)})
+                picks = json.loads(self._body())
+                if not isinstance(picks, dict):
+                    raise ValueError("Invalid format")
+                data = year_stats.load_year(year)
+                data["picks"] = picks
+                if data.get("frozen") and data.get("stats"):   # año cerrado: solo cambian tus elecciones
+                    year_stats.apply_picks(data["stats"], picks)
+                year_stats.save_year(data)
+                return self._json(200, {"ok": True})
+
+            if self.path == "/api/profile":
+                data = json.loads(self._body())
+                if not isinstance(data, dict):
+                    raise ValueError("Invalid format")
+                PROFILE.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+                return self._json(200, {"ok": True})
+
+            m = re.fullmatch(r"/api/upload/(banners|milestones|years)/([a-z0-9-]{1,40})", self.path)
             if m:
                 return self._json(200, {"ok": True, "path": self._save_image(m.group(1), m.group(2))})
 

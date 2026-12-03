@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past Years · Franchowo AniManga Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/ranks.css">
+  <link rel="stylesheet" href="assets/wrapped.css">
+  <link rel="stylesheet" href="assets/past-years.css">
+  <script src="assets/bg.js" defer></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <a href="past-years.html">← Past Years</a>
+      <span class="spacer"></span>
+      <a class="yr-step" id="prev" aria-label="Previous year">‹ <span></span></a>
+      <a class="yr-step" id="next" aria-label="Next year"><span></span> ›</a>
+    </div>
+  </div>
+
+  <main class="wrap py-wrap" id="main">
+    <div class="py-head"><h1 id="title"></h1></div>
+    <div id="wrapped"></div>
+    <div class="py-actions" id="actions"></div>
+    <section class="tier" id="tier" aria-labelledby="tier-title"></section>
+  </main>
+
+  <footer class="footer">Click a cover to open it on <a href="https://myanimelist.net/animelist/Franchowo" target="_blank" rel="noopener">MyAnimeList</a></footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/wrapped.js"></script>
+  <script src="assets/past-year.js"></script>
+</body>
+</html>

@@ -24,10 +24,10 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnimangaHub/1.0"
 COMPLETED = 2
 
 
-def fetch_all(user):
+def fetch_all(user, kind="anime"):
     items, offset = [], 0
     while True:
-        url = f"https://myanimelist.net/animelist/{user}/load.json?status=7&offset={offset}"
+        url = f"https://myanimelist.net/{kind}list/{user}/load.json?status=7&offset={offset}"
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=30) as r:
             page = json.load(r)
@@ -114,12 +114,28 @@ def main():
             "malScore": e.get("anime_score_val") or None,
             "type": e.get("anime_media_type_string"),
             "episodes": e.get("anime_num_episodes") or None,
-            "genres": [g["name"] for g in e.get("genres") or []],
+            "genres": [g["name"] for g in (e.get("genres") or []) + (e.get("demographics") or [])],
             "studios": [s["name"] for s in e.get("anime_studios") or []],
             "cover": big_cover(e.get("anime_image_path")),
             "finished": iso_date(e.get("finish_date_string")),
+            "aired": iso_date(e.get("anime_start_date_string")),
         })
     entries.sort(key=lambda x: (-(x["year"] or 0), x["title"].lower()))
+
+    # Totales del perfil (como los muestra MAL): completados, nota media de todo lo puntuado y episodios vistos
+    scored = [e["score"] for e in raw if e.get("score")]
+    totals = {
+        "completed": len(entries),
+        "mean": round(sum(scored) / len(scored), 2) if scored else 0,
+        "episodes": sum(e.get("num_watched_episodes") or 0 for e in raw),
+    }
+    manga_raw = fetch_all(USER, "manga")
+    m_scored = [e["score"] for e in manga_raw if e.get("score")]
+    manga = {
+        "completed": sum(1 for e in manga_raw if e.get("status") == COMPLETED),
+        "mean": round(sum(m_scored) / len(m_scored), 2) if m_scored else 0,
+        "chapters": sum(e.get("num_read_chapters") or 0 for e in manga_raw),
+    }
 
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     added = detect_milestones(raw, {x["malId"] for x in old.get("entries", [])}, len(entries))
@@ -134,19 +150,35 @@ def main():
             age_days = (time.time() - time.mktime(time.strptime(old["syncedAt"][:19], "%Y-%m-%dT%H:%M:%S"))) / 86400
         except (KeyError, ValueError):
             age_days = 999
-        if mine(old.get("entries", [])) == mine(entries) and age_days < 7:
+        same_counts = old.get("totals", {}).get("completed") == totals["completed"] and old.get("manga", {}).get("completed") == manga["completed"]
+        if mine(old.get("entries", [])) == mine(entries) and same_counts and age_days < 7:
             print(f"No changes in your list ({len(entries)} anime); nothing written.")
+            close_years()
             return False
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "user": USER,
         "syncedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "totals": totals,
+        "manga": manga,
         "entries": entries,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     no_year = sum(1 for x in entries if not x["year"])
     print(f"{len(raw)} in list, {len(entries)} completed ({sum(1 for x in entries if x['score'])} scored) -> {OUT}  (no year: {no_year})")
+    close_years()
     return True
+
+
+def close_years():
+    """El 1 de enero congela el año que acaba de terminar (Past Years)."""
+    try:
+        import year_stats
+        closed = year_stats.auto_close()
+        if closed:
+            print(f"Closed year {closed} for Past Years.")
+    except Exception as e:  # nunca debe romper la sincronización
+        print(f"Could not close the year: {e}")
 
 
 if __name__ == "__main__":

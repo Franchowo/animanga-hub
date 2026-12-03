@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past Years · Franchowo AniManga Hub</title>
+  <meta name="description" content="My yearly anime wrapped: stats, top 10 and every anime I completed each year.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/ranks.css">
+  <link rel="stylesheet" href="assets/past-years.css">
+  <script src="assets/bg.js" defer></script>
+</head>
+<body>
+  <div class="topbar"><div class="wrap"><a href="index.html">← AniManga Hub</a></div></div>
+
+  <main class="wrap">
+    <header class="title-box py-title"><h1>Past Years</h1></header>
+    <p class="py-lead">My yearly anime wrapped, and every anime I completed between 1 January and 31 December.</p>
+    <nav class="py-cards" id="cards" aria-label="Years"></nav>
+  </main>
+
+  <footer class="footer">Data from <a href="https://myanimelist.net/animelist/Franchowo" target="_blank" rel="noopener">MyAnimeList</a></footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    (async () => {
+      const { esc, colorFor } = Hub;
+      let idx;
+      try { idx = await Hub.getJson("data/years/index.json"); } catch {
+        document.getElementById("cards").outerHTML = '<p class="error">Could not load the data.</p>'; return;
+      }
+      document.getElementById("cards").innerHTML = idx.years.map((y, i) => {
+        if (!y.published) return `<div class="py-card coming"><b>${y.year}</b><span>Coming 1 January ${y.year + 1}</span></div>`;
+        const covers = y.covers.slice(0, 6);
+        return `<a class="ycard n${covers.length >= 6 ? 6 : covers.length >= 3 ? 3 : 1}" href="past-year.html?y=${y.year}" style="--yc:${Hub.YEAR_COLORS[i % 4]}">
+          <span class="mosaic">${covers.slice(0, covers.length >= 6 ? 6 : covers.length >= 3 ? 3 : 1).map(c => Hub.coverImg({ cover: c }, "140px")).join("")}</span>
+          <span class="ycard-body">
+            <b class="ycard-year">${y.year}</b>
+            <span class="ycard-meta">${y.count} anime completed · mean <b style="color:${colorFor(Math.round(y.mean))}">${y.mean.toFixed(2)}</b></span>
+            <span class="ycard-top">My wrapped and full list</span>
+          </span>
+        </a>`;
+      }).join("");
+    })();
+  </script>
+</body>
+</html>
