@@ -1,6 +1,6 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-03T16:12:35Z",
+ "syncedAt": "2026-12-03T18:46:39Z",
  "totals": {
   "completed": 1029,
   "mean": 6.51,
@@ -18659,7 +18659,7 @@
    "year": 2008,
    "season": "Spring",
    "score": 0,
-   "malScore": 7.95,
+   "malScore": 7.94,
    "type": "Special",
    "episodes": 1,
    "genres": [
@@ -19152,7 +19152,7 @@
     "Studio Pierrot"
    ],
    "cover": "https://cdn.myanimelist.net/images/anime/2/20597l.jpg",
-   "finished": null,
+   "finished": "2010-04-09",
    "aired": "2007-04-07"
   },
   {
