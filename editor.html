@@ -8,33 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/ranks.css">
+  <link rel="stylesheet" href="assets/editor.css">
   <style>
-    .ed-bar { position: sticky; top: 0; z-index: 30; background: #1d1d1d; color: #fff; }
-    .ed-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 56px; }
-    .ed-bar h1 { font: 800 1.2rem var(--round); margin: 0 8px 0 0; }
-    .ed-bar select, .ed-bar button, .ed-bar a {
-      font: 600 .85rem var(--body); border-radius: 8px; padding: 7px 12px; border: 1px solid #444;
-      background: #2b2b2b; color: #fff; cursor: pointer; text-decoration: none;
-    }
-    .ed-bar .primary { background: var(--blue); border-color: var(--blue); color: #08263a; }
-    .ed-bar .primary:disabled, .ed-bar .publish:disabled { opacity: .45; cursor: default; }
-    .ed-bar .publish { background: #7ed957; border-color: #7ed957; color: #173a08; }
-    .ed-bar .spacer { flex: 1; }
-    .ed-bar .tab { background: transparent; border-color: transparent; color: #bbb; }
-    .ed-bar .tab.on { background: #fff; color: #1d1d1d; }
-    #status { font-size: .82rem; color: #bbb; }
-    .panel { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-top: 16px; }
-    .panel h2 { font: 800 1.1rem var(--round); margin: 0 0 10px; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 10px; }
-    .row label { font-size: .82rem; color: var(--ink); display: flex; align-items: center; gap: 8px; }
-    .row input[type=text], .row input[type=url], .row input[type=number] {
-      font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; min-width: 0;
-    }
-    .row input[type=url] { width: min(520px, 100%); }
-    .btn { font: 600 .82rem var(--body); padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
-    .btn.danger { color: #b42318; border-color: #f1b8b2; }
-    .hint { color: var(--muted); font-size: .78rem; margin: 6px 0 0; }
     .cover-card.is-hidden { opacity: .3; }
     .cover-card.is-edited::before {
       content: "✎"; position: absolute; top: 2px; right: 4px; z-index: 2; color: #fff; font-size: .8rem;
@@ -55,15 +32,14 @@
                   linear-gradient(90deg, transparent 33.2%, rgba(255,255,255,.5) 33.3%, transparent 33.4%, transparent 66.6%, rgba(255,255,255,.5) 66.7%, transparent 66.8%); }
     .fields { display: flex; flex-direction: column; gap: 10px; font-size: .84rem; }
     .fields label { display: flex; flex-direction: column; gap: 4px; color: var(--ink); }
-    .fields input[type=text], .fields input[type=url], .fields input[type=number] { font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; }
     .fields .inline { flex-direction: row; align-items: center; gap: 8px; }
     .dlg-actions { grid-column: 1 / -1; display: flex; gap: 8px; justify-content: space-between; }
-    .offline { background: #fff3c4; color: #6b5200; border: 1px solid #f0d978; padding: 10px 14px; border-radius: 8px; margin-top: 16px; font-size: .88rem; }
     @media (max-width: 680px) {
       .dlg { grid-template-columns: 1fr; }
       .crop-box { width: 100%; }
     }
   </style>
+  <script src="assets/bg.js" defer></script>
 </head>
 <body>
   <div class="ed-bar">

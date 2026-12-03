@@ -1,0 +1,31 @@
+/* Estilos comunes de las dos páginas del editor (Yearly Ranks y Milestones) */
+.ed-bar { position: sticky; top: 0; z-index: 30; background: var(--dark); color: #fff; }
+.ed-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 56px; }
+.ed-bar h1 { font: 400 1.3rem var(--display); margin: 0 8px 0 0; }
+.ed-bar select, .ed-bar button, .ed-bar a {
+  font: 600 .85rem var(--body); border-radius: var(--r-sm); padding: 7px 12px; border: 1px solid #444;
+  background: #2b2b2b; color: #fff; cursor: pointer; text-decoration: none;
+}
+.ed-bar .tab { background: transparent; border-color: transparent; color: #bbb; }
+.ed-bar .tab.on { background: #fff; color: var(--dark); }
+.ed-bar .primary { background: var(--blue); border-color: var(--blue); color: #08263a; }
+.ed-bar .publish { background: var(--green); border-color: var(--green); color: #173a08; }
+.ed-bar button:disabled { opacity: .45; cursor: default; }
+.ed-bar .spacer { flex: 1; }
+#status { font-size: .82rem; color: #bbb; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; margin-top: 16px; }
+.panel h2 { font: 800 1.1rem var(--round); color: var(--ink); margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 10px; }
+.row label { font-size: .8rem; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.panel input[type=text], .panel input[type=url], .panel input[type=number], .panel input[type=date],
+dialog input[type=text], dialog input[type=url], dialog input[type=number] {
+  font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: var(--r-sm); min-width: 0;
+}
+.row input[type=url] { width: min(520px, 100%); }
+input.bad { border-color: #e33131; background: #fff4f4; }
+.btn { font: 600 .8rem var(--body); padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid #ccc; background: #fff; cursor: pointer; }
+.btn.danger { color: #b42318; border-color: #f1b8b2; }
+.hint { color: var(--muted); font-size: .78rem; margin: 6px 0 0; }
+.tag { font: 600 .7rem var(--body); background: #e8f6ff; color: #0b6aa2; padding: 2px 8px; border-radius: var(--r-pill); }
+.offline { background: #fff3c4; color: #6b5200; border: 1px solid #f0d978; padding: 10px 14px; border-radius: var(--r-md); margin-top: 16px; font-size: .88rem; }
