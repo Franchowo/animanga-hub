@@ -11,7 +11,8 @@ import time
 import urllib.request
 from pathlib import Path
 
-USER = sys.argv[1] if len(sys.argv) > 1 else "Franchowo"
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+USER = _args[0] if _args else "Franchowo"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "mal.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnimangaHub/1.0"
@@ -74,14 +75,29 @@ def main():
             "finished": e.get("finish_date_string"),
         })
     entries.sort(key=lambda x: (-(x["year"] or 0), x["title"].lower()))
+
+    # Evita commits inútiles: solo reescribe si cambia tu lista (no la nota media de MAL),
+    # o una vez por semana para refrescar las notas de la comunidad.
+    if OUT.exists() and "--force" not in sys.argv:
+        old = json.loads(OUT.read_text(encoding="utf-8"))
+        mine = lambda lst: [{k: v for k, v in x.items() if k != "malScore"} for x in lst]
+        try:
+            age_days = (time.time() - time.mktime(time.strptime(old["syncedAt"][:19], "%Y-%m-%dT%H:%M:%S"))) / 86400
+        except (KeyError, ValueError):
+            age_days = 999
+        if mine(old.get("entries", [])) == mine(entries) and age_days < 7:
+            print(f"No changes in your list ({len(entries)} anime); nothing written.")
+            return False
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "user": USER,
-        "syncedAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "syncedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "entries": entries,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     no_year = sum(1 for x in entries if not x["year"])
-    print(f"{len(raw)} in list, {len(entries)} completed -> {OUT}  (no year: {no_year})")
+    print(f"{len(raw)} in list, {len(entries)} completed and scored -> {OUT}  (no year: {no_year})")
+    return True
 
 
 if __name__ == "__main__":
