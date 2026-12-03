@@ -12,7 +12,11 @@
    48411,
    58854,
    52701
-  ]
+  ],
+  "avatar": "assets/years/avatar-2024.jpg?v=1796335630661",
+  "seasonals": {
+   "Spring": 49458
+  }
  },
  "stats": {
   "year": 2024,
@@ -170,9 +174,9 @@
    "Spring": {
     "count": 5,
     "featured": {
-     "malId": 55888,
-     "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
-     "cover": "https://cdn.myanimelist.net/images/anime/1876/141251l.jpg",
+     "malId": 49458,
+     "title": "Kono Subarashii Sekai ni Shukufuku wo! 3",
+     "cover": "https://cdn.myanimelist.net/images/anime/1758/141268l.jpg",
      "score": 8
     },
     "options": [
