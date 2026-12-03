@@ -1,24 +1,31 @@
 {
  "year": 2024,
- "static": true,
- "images": {
-  "wide": "assets/years/2024-wide.webp"
+ "picks": {
+  "top10": [
+   44074,
+   22535,
+   52991,
+   52299,
+   3297,
+   6460,
+   50594,
+   48411,
+   58854,
+   52701
+  ]
  },
- "picks": {},
- "frozen": true,
- "frozenAt": "2025-01-01T00:00:00Z",
  "stats": {
   "year": 2024,
   "asOf": "2025-01-01",
   "anime": {
-   "completed": 1029,
-   "mean": 6.51,
-   "episodes": 14574
+   "completed": 866,
+   "mean": 6.42,
+   "episodes": 12927
   },
   "manga": {
-   "completed": 122,
-   "mean": 6.58,
-   "chapters": 3463
+   "completed": 80,
+   "mean": 6.54,
+   "chapters": 2520
   },
   "months": [
    3,
@@ -714,15 +721,15 @@
   ],
   "top10": [
    44074,
-   52991,
-   3297,
    22535,
-   50594,
+   52991,
    52299,
-   48411,
+   3297,
    6460,
-   52701,
-   55888
+   50594,
+   48411,
+   58854,
+   52701
   ],
   "top10Items": [
    {
@@ -732,27 +739,15 @@
     "score": 10
    },
    {
-    "malId": 52991,
-    "title": "Sousou no Frieren",
-    "cover": "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
-    "score": 9
-   },
-   {
-    "malId": 3297,
-    "title": "Aria the Origination",
-    "cover": "https://cdn.myanimelist.net/images/anime/1431/132867l.jpg",
-    "score": 9
-   },
-   {
     "malId": 22535,
     "title": "Kiseijuu: Sei no Kakuritsu",
     "cover": "https://cdn.myanimelist.net/images/anime/3/73178l.jpg",
     "score": 9
    },
    {
-    "malId": 50594,
-    "title": "Suzume no Tojimari",
-    "cover": "https://cdn.myanimelist.net/images/anime/1598/128450l.jpg",
+    "malId": 52991,
+    "title": "Sousou no Frieren",
+    "cover": "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
     "score": 9
    },
    {
@@ -762,9 +757,9 @@
     "score": 9
    },
    {
-    "malId": 48411,
-    "title": "Aria the Benedizione",
-    "cover": "https://cdn.myanimelist.net/images/anime/1707/117069l.jpg",
+    "malId": 3297,
+    "title": "Aria the Origination",
+    "cover": "https://cdn.myanimelist.net/images/anime/1431/132867l.jpg",
     "score": 9
    },
    {
@@ -774,17 +769,31 @@
     "score": 9
    },
    {
+    "malId": 50594,
+    "title": "Suzume no Tojimari",
+    "cover": "https://cdn.myanimelist.net/images/anime/1598/128450l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 48411,
+    "title": "Aria the Benedizione",
+    "cover": "https://cdn.myanimelist.net/images/anime/1707/117069l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 58854,
+    "title": "Kinoko Inu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1954/144622l.jpg",
+    "score": 8
+   },
+   {
     "malId": 52701,
     "title": "Dungeon Meshi",
     "cover": "https://cdn.myanimelist.net/images/anime/1711/142478l.jpg",
     "score": 8
-   },
-   {
-    "malId": 55888,
-    "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
-    "cover": "https://cdn.myanimelist.net/images/anime/1876/141251l.jpg",
-    "score": 8
    }
   ]
- }
+ },
+ "frozen": true,
+ "frozenAt": "2026-12-03T22:02:14Z"
 }

@@ -26,16 +26,16 @@
   {
    "year": 2024,
    "published": true,
-   "static": true,
+   "static": false,
    "count": 72,
    "mean": 6.99,
    "covers": [
     "https://cdn.myanimelist.net/images/anime/1135/114867l.jpg",
-    "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
-    "https://cdn.myanimelist.net/images/anime/1431/132867l.jpg",
     "https://cdn.myanimelist.net/images/anime/3/73178l.jpg",
-    "https://cdn.myanimelist.net/images/anime/1598/128450l.jpg",
-    "https://cdn.myanimelist.net/images/anime/1801/142390l.jpg"
+    "https://cdn.myanimelist.net/images/anime/1015/138006l.jpg",
+    "https://cdn.myanimelist.net/images/anime/1801/142390l.jpg",
+    "https://cdn.myanimelist.net/images/anime/1431/132867l.jpg",
+    "https://cdn.myanimelist.net/images/anime/3/22021l.jpg"
    ]
   }
  ]
