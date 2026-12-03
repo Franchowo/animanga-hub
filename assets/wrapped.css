@@ -74,7 +74,9 @@
 .wr-gs .wr-h { font-size: calc(var(--u) * 50); margin-bottom: calc(var(--u) * 18); }
 .wr-rank { list-style: none; margin: 0; padding: 0 0 0 calc(var(--u) * 6); border-left: calc(var(--u) * 3) solid var(--dark); display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
 .wr-rank li { display: flex; align-items: center; gap: calc(var(--u) * 14); }
-.wr-rank .bar { background: var(--c1); color: #fff; height: calc(var(--u) * 38); display: flex; align-items: center; justify-content: flex-end; padding: 0 calc(var(--u) * 12); font: 400 calc(var(--u) * 22) var(--display); text-transform: uppercase; white-space: nowrap; border-radius: 0 calc(var(--u) * 6) calc(var(--u) * 6) 0; }
+.wr-rank .bar { background: var(--c1); color: #fff; height: calc(var(--u) * 38); display: flex; align-items: center; justify-content: flex-end; padding: 0 calc(var(--u) * 12); font: 400 calc(var(--u) * 22) var(--display); text-transform: uppercase; white-space: nowrap; border-radius: 0 calc(var(--u) * 6) calc(var(--u) * 6) 0;
+  box-sizing: border-box; min-width: max-content; } /* el nombre nunca se sale: la barra crece si hace falta */
+.wr-rank .wr-num { flex-shrink: 0; }
 .wr-rank li:nth-child(even) .bar { background: var(--c2); color: var(--dark); }
 .wr-rank .wr-num { font-size: calc(var(--u) * 28); }
 .wr-rank li:nth-child(even) .wr-num { color: var(--dark); }
