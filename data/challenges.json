@@ -10,7 +10,7 @@
     {
      "year": 2026,
      "status": "participant",
-     "done": 11,
+     "done": 74,
      "total": 75,
      "level": "Connoisseur Level",
      "color": "#2e9e47",
@@ -69,10 +69,10 @@
     {
      "year": 2026,
      "status": "participant",
-     "done": 2,
-     "total": 36,
-     "level": "Scholar Level",
-     "color": "#2e9e47",
+     "done": 17,
+     "total": 18,
+     "level": "Seer Level",
+     "color": "#5a90e8",
      "badge": "assets/challenges/mrc-2026.png",
      "url": "https://myanimelist.net/forum/?topicid=2248536&show=50&msgid=73747590"
     },
