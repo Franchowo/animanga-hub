@@ -66,7 +66,7 @@
         const e = top[k];
         return `<a class="podium-item p${k + 1}" href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener" style="--c:${colorFor(e.score)}">
           <span class="medal">${medals[k]}</span>
-          <span class="frame"><img src="${esc(e.cover)}" alt="" style="${Hub.cropStyle(e.crop)}"></span>
+          <span class="frame">${Hub.coverImg(e, k === 0 ? "210px" : "170px", { lazy: false })}</span>
           <span class="p-name">${esc(e.title)}</span>
           <span class="p-score">${e.score}<small>/10</small></span>
         </a>`;

@@ -73,11 +73,18 @@ window.Hub = (function () {
     return map;
   }
 
-  // Estilo del recorte de portada: {x, y} en %, zoom >= 1.
+  // Estilo del recorte de portada: {x, y} en %, zoom >= 1. El marco es cuadrado.
+  // El zoom se hace agrandando la imagen y desplazándola con márgenes, no con transform:
+  // transform la pasa a una capa de GPU que reduce peor la imagen y la deja granulada.
   function cropStyle(crop) {
     const c = crop || {};
-    const x = c.x ?? 50, y = c.y ?? 50, z = c.zoom ?? 1;
-    return `object-position:${x}% ${y}%;transform-origin:${x}% ${y}%;transform:scale(${z})`;
+    const x = c.x ?? 50, y = c.y ?? 50, z = Number(c.zoom ?? 1);
+    let s = `object-position:${x}% ${y}%`;
+    if (z > 1) {
+      const size = (z * 100).toFixed(2);
+      s += `;width:${size}%;height:${size}%;max-width:none;margin-left:${(-(z - 1) * x).toFixed(2)}%;margin-top:${(-(z - 1) * y).toFixed(2)}%`;
+    }
+    return s;
   }
 
   function scoreBar(score) {
@@ -85,6 +92,16 @@ window.Hub = (function () {
     let html = "";
     for (let i = 1; i <= 10; i++) html += `<i style="background:${i <= score ? col : "#111"}"></i>`;
     return `<span class="bar" aria-hidden="true">${html}</span>`;
+  }
+
+  // MAL sirve cada portada en ~225 px (normal) y ~425 px (sufijo "l"). Con srcset el navegador
+  // elige la que encaja con el tamaño en pantalla; reducir mucho una imagen grande la deja granulada.
+  const GRID_SIZES = "(max-width: 600px) 31vw, (max-width: 900px) 16vw, (max-width: 1200px) 12vw, 150px";
+  function coverImg(e, sizes, { lazy = true } = {}) {
+    const m = /^(https:\/\/cdn\.myanimelist\.net\/images\/.+?)l(\.(?:jpg|webp))$/.exec(e.cover || "");
+    const zoomed = Number(e.crop?.zoom ?? 1) > 1;
+    const srcset = m && !zoomed ? ` srcset="${esc(m[1] + m[2])} 225w, ${esc(e.cover)} 425w" sizes="${sizes}"` : "";
+    return `<img src="${esc(e.cover)}"${srcset} alt=""${lazy ? ' loading="lazy"' : ""} decoding="async" style="${cropStyle(e.crop)}">`;
   }
 
   function cardHtml(e, { link = true, extraClass = "", showYear = false } = {}) {
@@ -96,11 +113,11 @@ window.Hub = (function () {
       : `type="button" data-id="${e.malId}"`;
     return `<${tag} class="cover-card ${extraClass}" ${attrs} style="--c:${col}" aria-label="${esc(label)}">
       ${showYear ? `<span class="year-badge">${e.year}</span>` : ""}
-      <span class="frame"><img src="${esc(e.cover)}" alt="" loading="lazy" style="${cropStyle(e.crop)}"></span>
+      <span class="frame">${coverImg(e, GRID_SIZES)}</span>
       ${scoreBar(e.score)}
       <span class="tip"><b>${esc(e.title)}</b>${e.score ? `My score: ${e.score}` : "Not scored"}${e.malScore ? ` · MAL: ${e.malScore}` : ""}</span>
     </${tag}>`;
   }
 
-  return { SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, scoreBar, cardHtml };
+  return { SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
 })();

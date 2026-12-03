@@ -55,7 +55,7 @@
     const dist = counts.map((c, k) => c ? `<i style="flex:${c};background:${colorFor(10 - k)}"></i>` : "").join("");
     const m = mean(list);
     return `<a class="ycard n${covers.length}" href="year.html?y=${y}" style="--yc:${yearColor(y)}">
-      <span class="mosaic">${covers.map(e => `<img src="${esc(e.cover)}" alt="" loading="lazy" style="${Hub.cropStyle(e.crop)}">`).join("")}</span>
+      <span class="mosaic">${covers.map(e => Hub.coverImg(e, "(max-width: 600px) 25vw, 140px")).join("")}</span>
       <span class="ycard-body">
         <b class="ycard-year">${y}</b>
         <span class="ycard-meta">${list.length} anime · mean <b style="color:${colorFor(Math.round(m))}">${m.toFixed(2)}</b></span>
