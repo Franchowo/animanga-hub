@@ -29,8 +29,12 @@
     .rk-tools input { flex: 1; min-width: 180px; font: .85rem var(--body); padding: 7px 10px; border: 1px solid #ccc; border-radius: var(--r-sm); }
     .rk-list { list-style: none; margin: 0; padding: 0; }
     .rk-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-bottom: 1px solid var(--line); background: #fff; font-size: .82rem; }
-    .rk-row.dragging { opacity: .35; }
-    .rk-row .grip { cursor: grab; color: #bbb; font-size: 1rem; user-select: none; padding: 0 2px; }
+    .rk-row .grip { cursor: grab; color: #bbb; font-size: 1.1rem; user-select: none; padding: 4px 4px; touch-action: none; }
+    .rk-row .grip, .rk-row .cv, .rk-row .nm { cursor: grab; touch-action: none; user-select: none; }
+    .rk-row.lifted { cursor: grabbing; box-shadow: 0 12px 30px rgba(0,0,0,.25); border-radius: var(--r-sm); background: #fff; outline: 2px solid var(--brand); pointer-events: auto; }
+    .rk-row.lifted * { cursor: grabbing; }
+    .rk-ph { list-style: none; background: repeating-linear-gradient(45deg, #fdeef3, #fdeef3 8px, #fff 8px, #fff 16px); border: 2px dashed var(--brand-soft); border-radius: var(--r-sm); box-sizing: border-box; }
+    .drag-pos { position: absolute; right: 8px; top: -12px; font: 800 .8rem var(--round); color: #fff; background: var(--brand); border-radius: var(--r-pill); padding: 1px 9px; }
     .rk-row input.pos { width: 52px; font: 800 .9rem var(--round); text-align: center; color: var(--brand); border: 1px solid transparent; border-radius: 5px; padding: 2px; background: transparent; }
     .rk-row input.pos:hover, .rk-row input.pos:focus { border-color: #ccc; background: #fff; }
     .rk-row .nm { flex: 1; min-width: 0; }

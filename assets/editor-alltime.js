@@ -165,33 +165,60 @@
   });
   $("list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input.pos")) e.target.blur(); });
 
-  // Arrastrar desde el asa ⠿
-  let dragEl = null;
-  $("list").addEventListener("mousedown", e => {
-    const li = e.target.closest(".rk-row");
-    if (li) li.draggable = !!e.target.closest(".grip") && !$("q").value;
-  });
-  $("list").addEventListener("dragstart", e => {
-    dragEl = e.target.closest(".rk-row"); if (!dragEl) return;
-    dragEl.classList.add("dragging");
-    e.dataTransfer.effectAllowed = "move";
-    e.dataTransfer.setData("text/plain", dragEl.dataset.key);
-  });
-  $("list").addEventListener("dragover", e => {
-    if (!dragEl) return;
+  // Arrastrar: mantén pulsado el asa ⠿, la portada o el nombre y desliza. La fila va pegada al puntero,
+  // la página se desplaza sola cerca de los bordes (más rápido cuanto más cerca) y la rueda también funciona.
+  let drag = null;
+  const EDGE = 90, MAX_SPEED = 28;
+  $("list").addEventListener("pointerdown", e => {
+    const row = e.target.closest(".rk-row");
+    if (!row || e.button !== 0 || $("q").value) return;
+    if (!e.target.closest(".grip, .cv, .nm") || e.target.closest("button, input")) return;
     e.preventDefault();
-    const over = e.target.closest(".rk-row");
-    if (!over || over === dragEl) return;
-    const r = over.getBoundingClientRect();
-    $("list").insertBefore(dragEl, e.clientY > r.top + r.height / 2 ? over.nextSibling : over);
+    const r = row.getBoundingClientRect();
+    const ph = document.createElement("li");
+    ph.className = "rk-ph"; ph.style.height = r.height + "px";
+    row.after(ph);
+    row.classList.add("lifted");
+    Object.assign(row.style, { position: "fixed", left: r.left + "px", top: r.top + "px", width: r.width + "px", zIndex: 50 });
+    const tag = document.createElement("span"); tag.className = "drag-pos"; row.append(tag);
+    drag = { row, ph, tag, dy: e.clientY - r.top, y: e.clientY, id: e.pointerId, timer: 0 };
+    row.setPointerCapture(e.pointerId);
+    place();
+    drag.timer = setInterval(autoScroll, 16);
   });
-  $("list").addEventListener("drop", e => e.preventDefault());
-  $("list").addEventListener("dragend", () => {
-    if (!dragEl) return;
-    dragEl.classList.remove("dragging"); dragEl.draggable = false; dragEl = null;
-    data.order = [...$("list").querySelectorAll(".rk-row")].map(li => li.dataset.key);
-    changed();
-  });
+  function place() {
+    const { row, ph, tag, y, dy } = drag;
+    row.style.top = (y - dy) + "px";
+    // El hueco va antes de la primera fila cuya mitad queda por debajo del puntero
+    const rows = [...$("list").querySelectorAll(".rk-row:not(.lifted)")];
+    const next = rows.find(li => { const b = li.getBoundingClientRect(); return y < b.top + b.height / 2; });
+    if (next) { if (ph.nextElementSibling !== next) $("list").insertBefore(ph, next); }
+    else if (ph !== $("list").lastElementChild) $("list").append(ph);
+    const pos = [...$("list").querySelectorAll(".rk-row:not(.lifted), .rk-ph")].indexOf(ph) + 1;
+    tag.textContent = "#" + pos;
+  }
+  function autoScroll() {
+    if (!drag) return;
+    const y = drag.y, h = innerHeight;
+    let v = 0;
+    if (y < EDGE) v = -MAX_SPEED * Math.min(1, (EDGE - y) / EDGE);
+    else if (y > h - EDGE) v = MAX_SPEED * Math.min(1, (y - (h - EDGE)) / EDGE);
+    if (v) { scrollBy({ top: v, behavior: "instant" }); place(); }
+  }
+  $("list").addEventListener("pointermove", e => { if (drag && e.pointerId === drag.id) { drag.y = e.clientY; place(); } });
+  addEventListener("scroll", () => { if (drag) place(); }, { passive: true });
+  function endDrag(commit) {
+    if (!drag) return;
+    const { row, ph, tag, timer } = drag;
+    clearInterval(timer);
+    tag.remove(); row.classList.remove("lifted"); row.removeAttribute("style");
+    if (commit) ph.replaceWith(row); else ph.remove();
+    drag = null;
+    if (commit) { data.order = [...$("list").querySelectorAll(".rk-row")].map(li => li.dataset.key); changed(); }
+  }
+  $("list").addEventListener("pointerup", e => { if (drag && e.pointerId === drag.id) endDrag(true); });
+  $("list").addEventListener("pointercancel", () => endDrag(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && drag) endDrag(false); });
 
   // ---------- pendientes ----------
   $("queue").addEventListener("click", e => {
