@@ -35,7 +35,7 @@
   // Las notas que se ven no son las mías: en las franquicias pesan más las mejores temporadas
   $("about").innerHTML = `<b>About the scores:</b> for franchises, the numbers shown are <b>not a plain average of the scores I gave</b>.
     A plain average would let one weaker season drag down a franchise that was great everywhere else, while a single-season anime
-    has no such risk. So each franchise's counted seasons (TV seasons, plus the odd movie or OVA I chose to count, like a final chapter;
+    has no such risk. So each franchise's counted seasons (TV seasons, plus the odd movie or OVA I chose to count, like a final chapter, minus spin-offs I chose to leave out;
     if it has no TV season, all its entries count) are sorted from best to worst: the best weighs <i>n</i>, the next <i>n − 1</i>… and the weakest 1.
     A single anime keeps exactly my score, and a franchise where every season got the same score keeps that score too:
     there is no bonus for having more seasons. Open any entry to see my real scores.`;
@@ -45,7 +45,7 @@
   const sub = g => g.count > 1 ? `${g.count} entries` : esc(g.members[0]?.type || "");
   const scoreTip = g => g.counted > 1 ? `Score ${fmt(g.score)} (best seasons weigh more) · my plain mean ${fmt(g.mean)} over ${g.counted} counted` : `My score: ${fmt(g.score)}`;
   const scoreHtml = g => `<span class="at-score" style="background:${colorFor(g.score)}" title="${scoreTip(g)}">${fmt(g.score)}</span>`;
-  const membersHtml = g => `<ul class="at-members"><li class="at-real">My mean: <b>${fmt(g.mean)}</b> over ${g.counted} counted ${g.counted === 1 ? "entry" : "entries"} → score shown <b>${fmt(g.score)}</b></li>${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the mean: only TV seasons count"' : ""}>
+  const membersHtml = g => `<ul class="at-members"><li class="at-real">My mean: <b>${fmt(g.mean)}</b> over ${g.counted} counted ${g.counted === 1 ? "entry" : "entries"} → score shown <b>${fmt(g.score)}</b></li>${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the franchise score"' : ""}>
       <span class="sc" style="background:${colorFor(e.score)}">${e.score}</span>
       <a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a>
       <small>${e.counted === false ? "not counted · " : e.exception ? "counted · " : ""}${esc(e.type || "")}${e.year ? " · " + e.year : ""}</small></li>`).join("")}</ul>`;

@@ -18,6 +18,7 @@
 
   ({ entries, relations, data } = await AllTime.load());
   data.include = data.include || {};
+  data.exclude = data.exclude || {};
   delete data.k;   // ya no se usa: la nota es la media ponderada hacia las mejores temporadas
   const firstSeen = !data.seen;
   data.seen = data.seen || {};
@@ -221,11 +222,13 @@
       const btn = split ? `<button type="button" class="btn" data-unsplit="${e.malId}">Undo split</button>`
         : g.count > 1 ? `<button type="button" class="btn" data-split="${e.malId}" title="Make it its own entry in the ranking">Split off</button>` : "";
       // Excepción: una película, OVA, special… que sí cuenta para la nota (solo en franquicias con TV)
-      const cnt = !g.hasTV || e.type === "TV" ? ""
-        : e.exception ? `<button type="button" class="btn" data-uncount="${e.malId}" title="Stop counting it in the score">✓ Counts</button>`
-        : `<button type="button" class="btn" data-count="${e.malId}" title="Count it in the franchise score (exception)">+ Count it</button>`;
+      // Contar / no contar cualquier entry en la nota de la franquicia (no se puede quitar la última que cuenta)
+      const last = e.counted && g.members.filter(m => m.counted).length === 1;
+      const cnt = g.count < 2 || last ? ""
+        : e.counted ? `<button type="button" class="btn" data-toggle="${e.malId}" title="Leave it out of the franchise score">− Don't count</button>`
+        : `<button type="button" class="btn" data-toggle="${e.malId}" title="Count it in the franchise score">+ Count it</button>`;
       return `<li${e.counted ? "" : ' class="off"'}><span class="sc" style="background:${e.counted ? colorFor(e.score) : "#b9b4b6"}">${e.score}</span>
-        <span><a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a> <small class="hint">${e.exception ? "counted (exception) · " : e.counted ? "" : "not counted · "}${esc(e.type || "")} ${e.year || ""}</small></span>${cnt}${btn}</li>`;
+        <span><a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a> <small class="hint">${e.exception ? (e.counted ? "counted (your exception) · " : "left out by you · ") : e.counted ? "" : "not counted · "}${esc(e.type || "")} ${e.year || ""}</small></span>${cnt}${btn}</li>`;
     }).join("");
     const merged = Object.keys(data.merges).filter(k => data.merges[k] === key);
     $("gd-merged").innerHTML = merged.length ? `<p class="hint">Merged into this one: ${merged.map(k =>
@@ -251,9 +254,16 @@
   });
   $("gd-members").addEventListener("click", e => {
     const s = e.target.dataset.split, u = e.target.dataset.unsplit;
-    const inc = e.target.dataset.count, exc = e.target.dataset.uncount;
-    if (inc) { data.include = { ...(data.include || {}), [inc]: true }; changedBy(cur); openGroup(cur); return; }
-    if (exc) { delete data.include[exc]; changedBy(cur); openGroup(cur); return; }
+    const t = e.target.dataset.toggle;
+    if (t) {
+      const m = groups.get(cur).members.find(x => x.malId === Number(t));
+      // Si estaba cambiada a mano, se vuelve a lo normal; si no, se crea la excepción contraria
+      if (data.include[t]) delete data.include[t];
+      else if (data.exclude[t]) delete data.exclude[t];
+      else if (m.counted) data.exclude[t] = true;
+      else data.include[t] = true;
+      changedBy(cur); openGroup(cur); return;
+    }
     if (s) { data.pins[s] = "s" + s; changedBy(cur); openGroup(cur); }
     if (u) { delete data.pins[u]; changedBy(cur); groups.has(cur) ? openGroup(cur) : $("gd").close(); }
   });

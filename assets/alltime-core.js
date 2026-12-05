@@ -8,6 +8,7 @@
 //   pins     {malId: clave}       anime movido o separado a mano (sus relaciones de AniList se ignoran)
 //   merges   {claveA: claveB}     grupo A unido a mano dentro de B
 //   include  {malId: true}        excepciones: películas, OVA, specials… que sí cuentan en la nota de su franquicia
+//   exclude  {malId: true}        al revés: entries que no cuentan aunque les tocara (spin-offs, temporadas sueltas…)
 //   versions [{n, closedAt, items: [{key, name, malId, cover, crop, mean, score, members: [[malId, nota(, 0 = no cuenta en la media)], …]}]}]  ediciones cerradas
 window.AllTime = (function () {
   const COUNTED = new Set(["TV"]);
@@ -20,7 +21,7 @@ window.AllTime = (function () {
     s.forEach((x, i) => { num += x * (n - i); den += n - i; });
     return den ? num / den : 0;
   }
-  const EMPTY = () => ({ order: [], known: {}, groups: {}, pins: {}, merges: {}, include: {}, versions: [] });
+  const EMPTY = () => ({ order: [], known: {}, groups: {}, pins: {}, merges: {}, include: {}, exclude: {}, versions: [] });
 
   async function load() {
     const [hub, rel, data] = await Promise.all([
@@ -78,13 +79,13 @@ window.AllTime = (function () {
       if (!groups.has(key)) groups.set(key, { key, members: [] });
       groups.get(key).members.push(e);
     }
-    for (const g of groups.values()) finish(g, data.groups?.[g.key], data.include || {});
+    for (const g of groups.values()) finish(g, data.groups?.[g.key], data.include || {}, data.exclude || {});
     for (const g of groups.values()) g.score = weighted(g.members.filter(e => e.counted).map(e => e.score));
     return { groups, known: keyOf };
   }
 
   // Nombre, portada y media de un grupo
-  function finish(g, custom = {}, include = {}) {
+  function finish(g, custom = {}, include = {}, exclude = {}) {
     g.members.sort((a, b) => airKey(a).localeCompare(airKey(b)) || a.malId - b.malId);
     const main = g.members.find(e => e.type === "TV") || g.members[0];
     const coverE = g.members.find(e => e.malId === custom?.cover) || main;
@@ -97,8 +98,15 @@ window.AllTime = (function () {
     // Si la franquicia tiene temporadas TV, la media solo usa las temporadas TV: películas, OVA, ONA, Specials…
     // son extras que alterarían la nota, salvo las excepciones que actives a mano. Sin ninguna TV, cuentan todas.
     g.hasTV = g.members.some(e => e.type === "TV");
-    const counted = g.hasTV ? g.members.filter(e => COUNTED.has(e.type) || include[e.malId]) : g.members;
-    for (const e of g.members) { e.counted = counted.includes(e); e.exception = g.hasTV && !COUNTED.has(e.type) && !!include[e.malId]; }
+    const base = g.hasTV ? g.members.filter(e => COUNTED.has(e.type) || include[e.malId]) : g.members;
+    // Lo que quitas a mano (un spin-off que no es secuela directa…). Siempre queda al menos una entry contando.
+    let counted = base.filter(e => !exclude[e.malId]);
+    if (!counted.length) counted = base;
+    for (const e of g.members) {
+      e.counted = counted.includes(e);
+      e.byDefault = g.hasTV ? COUNTED.has(e.type) : true;   // si contaría sin excepciones
+      e.exception = e.counted !== e.byDefault;               // lo cambiaste tú (contar o no contar)
+    }
     g.mean = counted.reduce((s, e) => s + e.score, 0) / counted.length;
     g.counted = counted.length;
     g.count = g.members.length;
