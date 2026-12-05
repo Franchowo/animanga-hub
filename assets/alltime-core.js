@@ -9,7 +9,7 @@
 //   merges   {claveA: claveB}     grupo A unido a mano dentro de B
 //   versions [{n, closedAt, items: [{key, name, malId, cover, crop, mean, members: [[malId, nota(, 0 = no cuenta en la media)], …]}]}]  ediciones cerradas
 window.AllTime = (function () {
-  const COUNTED = new Set(["TV", "Movie"]);
+  const COUNTED = new Set(["TV"]);
   const EMPTY = () => ({ order: [], known: {}, groups: {}, pins: {}, merges: {}, versions: [] });
 
   async function load() {
@@ -83,7 +83,7 @@ window.AllTime = (function () {
     g.cover = coverE.cover;
     g.crop = coverE.crop;
     g.coverId = coverE.malId;
-    // Si la franquicia tiene temporadas TV, la media solo usa TV y películas: OVA, ONA, Specials…
+    // Si la franquicia tiene temporadas TV, la media solo usa las temporadas TV: películas, OVA, ONA, Specials…
     // son extras que alterarían la nota. Sin ninguna TV, cuentan todas.
     const counted = g.members.some(e => e.type === "TV") ? g.members.filter(e => COUNTED.has(e.type)) : g.members;
     for (const e of g.members) e.counted = counted.includes(e);

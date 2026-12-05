@@ -34,7 +34,7 @@
   const fmt = n => Number(n).toFixed(2);
   const cover = (g, sizes) => Hub.coverImg({ cover: g.cover, crop: g.crop }, sizes);
   const sub = g => g.count > 1 ? `${g.count} entries` : esc(g.members[0]?.type || "");
-  const membersHtml = g => `<ul class="at-members">${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the mean: only TV seasons and movies count"' : ""}>
+  const membersHtml = g => `<ul class="at-members">${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the mean: only TV seasons count"' : ""}>
       <span class="sc" style="background:${colorFor(e.score)}">${e.score}</span>
       <a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a>
       <small>${e.counted === false ? "not counted · " : ""}${esc(e.type || "")}${e.year ? " · " + e.year : ""}</small></li>`).join("")}</ul>`;
