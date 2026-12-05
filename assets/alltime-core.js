@@ -7,15 +7,19 @@
 //   groups   {clave: {name, cover}}  nombre y portada (malId) elegidos a mano
 //   pins     {malId: clave}       anime movido o separado a mano (sus relaciones de AniList se ignoran)
 //   merges   {claveA: claveB}     grupo A unido a mano dentro de B
-//   k        peso de la media ponderada (por defecto 0.5)
 //   include  {malId: true}        excepciones: películas, OVA, specials… que sí cuentan en la nota de su franquicia
 //   versions [{n, closedAt, items: [{key, name, malId, cover, crop, mean, score, members: [[malId, nota(, 0 = no cuenta en la media)], …]}]}]  ediciones cerradas
 window.AllTime = (function () {
   const COUNTED = new Set(["TV"]);
-  const DEFAULT_K = 0.5;
-  // Nota ponderada (media bayesiana): una sola nota es poca prueba, así que se acerca a tu media global M;
-  // cuantas más temporadas, más pesa la media propia. score = (n·media + k·M) / (n + k)
-  const weighted = (mean, n, M, k) => (n * mean + k * M) / (n + k);
+  // Nota publicada: media ponderada hacia las mejores temporadas. Se ordenan de mejor a peor y la mejor pesa n,
+  // la siguiente n-1… y la peor 1. Un anime suelto queda igual; una franquicia con todas las temporadas iguales,
+  // también (no hay premio por tener muchas). Solo sube la franquicia irregular: sus temporadas flojas pesan menos.
+  function weighted(scores) {
+    const s = [...scores].sort((a, b) => b - a), n = s.length;
+    let num = 0, den = 0;
+    s.forEach((x, i) => { num += x * (n - i); den += n - i; });
+    return den ? num / den : 0;
+  }
   const EMPTY = () => ({ order: [], known: {}, groups: {}, pins: {}, merges: {}, include: {}, versions: [] });
 
   async function load() {
@@ -75,12 +79,8 @@ window.AllTime = (function () {
       groups.get(key).members.push(e);
     }
     for (const g of groups.values()) finish(g, data.groups?.[g.key], data.include || {});
-    // M = tu media de todos los anime TV con nota
-    const tv = entries.filter(e => e.type === "TV");
-    const M = tv.length ? tv.reduce((s, e) => s + e.score, 0) / tv.length : 7;
-    const k = Number.isFinite(Number(data.k)) && data.k !== "" && data.k !== null ? Number(data.k) : DEFAULT_K;
-    for (const g of groups.values()) g.score = weighted(g.mean, g.counted, M, k);
-    return { groups, known: keyOf, M, k };
+    for (const g of groups.values()) g.score = weighted(g.members.filter(e => e.counted).map(e => e.score));
+    return { groups, known: keyOf };
   }
 
   // Nombre, portada y media de un grupo
@@ -158,5 +158,5 @@ window.AllTime = (function () {
     return '<span class="mv same" title="Same position">=</span>';
   }
 
-  return { load, build, rank, suggest, snapshot, movement, moveHtml, finish, weighted, DEFAULT_K, EMPTY };
+  return { load, build, rank, suggest, snapshot, movement, moveHtml, finish, weighted, EMPTY };
 })();

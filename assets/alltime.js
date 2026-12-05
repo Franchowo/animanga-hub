@@ -4,16 +4,16 @@
   const { esc, colorFor } = Hub;
   const { entries, relations, data } = await AllTime.load();
   const byId = new Map(entries.map(e => [e.malId, e]));
-  const { groups, M, k } = AllTime.build(entries, relations, data);
+  const { groups } = AllTime.build(entries, relations, data);
   const { ranked } = AllTime.rank(groups, data.order);
   const versions = data.versions;
 
   // Ediciones: la que está en curso (tu orden actual) y las cerradas (fotos guardadas)
   const eds = [];
-  if (ranked.length) eds.push({ id: "now", label: versions.length ? `Edition ${versions.length + 1} · current` : "Current", items: ranked, prev: versions.at(-1), M, k });
+  if (ranked.length) eds.push({ id: "now", label: versions.length ? `Edition ${versions.length + 1} · current` : "Current", items: ranked, prev: versions.at(-1) });
   for (let i = versions.length - 1; i >= 0; i--) {
     const v = versions[i];
-    eds.push({ id: String(v.n), label: `Edition ${v.n} · ${v.closedAt.slice(0, 4)}`, prev: versions[i - 1], closedAt: v.closedAt, M: v.M, k: v.k,
+    eds.push({ id: String(v.n), label: `Edition ${v.n} · ${v.closedAt.slice(0, 4)}`, prev: versions[i - 1], closedAt: v.closedAt,
       items: v.items.map(it => ({ ...it, score: it.score ?? it.mean, counted: it.members.filter(m => m[2] !== 0).length, count: it.members.length, members: it.members.map(([id, score, c]) => ({ ...(byId.get(id) || { title: `MAL #${id}` }), malId: id, score, counted: c !== 0 })) })) });
   }
   if (!eds.length) {
@@ -32,20 +32,20 @@
     : `${total} ranked · ${ed.items.reduce((s, g) => s + g.count, 0)} anime`) +
     (ed.prev ? ` · ▲ ▼ = compared with edition ${ed.prev.n}` : "");
 
-  // Las notas que se ven no son las mías: son una media ponderada
-  $("about").innerHTML = `<b>About the scores:</b> the numbers shown are <b>not the scores I gave</b>. They are a weighted score,
-    so that a single season with one high score doesn't jump above franchises that kept it up for many seasons.
-    Each franchise starts from the mean of my scores for its TV seasons (plus the odd movie or OVA I chose to count, like a final chapter; if it has no TV season, all its entries count) and is pulled
-    towards my overall TV mean${ed.M ? ` (${fmt(ed.M)})` : ""}: the fewer seasons, the stronger the pull.
-    <code>score = (n × mean + k × M) ÷ (n + k)</code>, with n = seasons counted, M = my overall mean${ed.k != null ? ` and k = ${ed.k}` : ""}.
-    Open any entry to see my real scores.`;
+  // Las notas que se ven no son las mías: en las franquicias pesan más las mejores temporadas
+  $("about").innerHTML = `<b>About the scores:</b> for franchises, the numbers shown are <b>not a plain average of the scores I gave</b>.
+    A plain average would let one weaker season drag down a franchise that was great everywhere else, while a single-season anime
+    has no such risk. So each franchise's counted seasons (TV seasons, plus the odd movie or OVA I chose to count, like a final chapter;
+    if it has no TV season, all its entries count) are sorted from best to worst: the best weighs <i>n</i>, the next <i>n − 1</i>… and the weakest 1.
+    A single anime keeps exactly my score, and a franchise where every season got the same score keeps that score too:
+    there is no bonus for having more seasons. Open any entry to see my real scores.`;
 
 
   const cover = (g, sizes) => Hub.coverImg({ cover: g.cover, crop: g.crop }, sizes);
   const sub = g => g.count > 1 ? `${g.count} entries` : esc(g.members[0]?.type || "");
-  const scoreTip = g => `Weighted score ${fmt(g.score)} · my mean ${fmt(g.mean)} over ${g.counted} counted`;
+  const scoreTip = g => g.counted > 1 ? `Score ${fmt(g.score)} (best seasons weigh more) · my plain mean ${fmt(g.mean)} over ${g.counted} counted` : `My score: ${fmt(g.score)}`;
   const scoreHtml = g => `<span class="at-score" style="background:${colorFor(g.score)}" title="${scoreTip(g)}">${fmt(g.score)}</span>`;
-  const membersHtml = g => `<ul class="at-members"><li class="at-real">My mean: <b>${fmt(g.mean)}</b> over ${g.counted} counted ${g.counted === 1 ? "entry" : "entries"} → weighted score <b>${fmt(g.score)}</b></li>${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the mean: only TV seasons count"' : ""}>
+  const membersHtml = g => `<ul class="at-members"><li class="at-real">My mean: <b>${fmt(g.mean)}</b> over ${g.counted} counted ${g.counted === 1 ? "entry" : "entries"} → score shown <b>${fmt(g.score)}</b></li>${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the mean: only TV seasons count"' : ""}>
       <span class="sc" style="background:${colorFor(e.score)}">${e.score}</span>
       <a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a>
       <small>${e.counted === false ? "not counted · " : e.exception ? "counted · " : ""}${esc(e.type || "")}${e.year ? " · " + e.year : ""}</small></li>`).join("")}</ul>`;

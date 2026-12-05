@@ -1,7 +1,7 @@
 (async function () {
   const $ = id => document.getElementById(id);
   const { esc, colorFor } = Hub;
-  let entries, relations, data, groups, M = 0, K = 0.5, ranked = [], unranked = [], moves = new Map(), updates = [], dirty = false;
+  let entries, relations, data, groups, ranked = [], unranked = [], moves = new Map(), updates = [], dirty = false;
 
   const serverOk = await fetch("/api/ping", { method: "POST" }).then(r => r.ok).catch(() => false);
   if (!serverOk) {
@@ -18,6 +18,7 @@
 
   ({ entries, relations, data } = await AllTime.load());
   data.include = data.include || {};
+  delete data.k;   // ya no se usa: la nota es la media ponderada hacia las mejores temporadas
   const firstSeen = !data.seen;
   data.seen = data.seen || {};
   const byId = new Map(entries.map(e => [e.malId, e]));
@@ -25,7 +26,6 @@
   // ---------- cálculo ----------
   function rebuild() {
     const b = AllTime.build(entries, relations, data);
-    M = b.M; K = b.k;
     groups = b.groups;
     data.known = b.known;
     ({ ranked, unranked } = AllTime.rank(groups, data.order));
@@ -68,7 +68,7 @@
   // ---------- pintar ----------
   const fmt = n => n.toFixed(2);
   // Nota ponderada (la que se publica) y, al lado, tu media real
-  const scoreTag = g => `<span class="real" title="My real mean over ${g.counted} counted">${fmt(g.mean)}</span><span class="at-score" style="background:${colorFor(g.score)}" title="Weighted score (shown on the website)">${fmt(g.score)}</span>`;
+  const scoreTag = g => `<span class="real" title="My real mean over ${g.counted} counted">${fmt(g.mean)}</span><span class="at-score" style="background:${colorFor(g.score)}" title="Score shown on the website (best seasons weigh more)">${fmt(g.score)}</span>`;
   const img = g => `<span class="cv"><img src="${esc(g.cover)}" alt="" loading="lazy" style="${Hub.cropStyle(g.crop)}"></span>`;
   const sub = g => g.count > 1 ? `${g.count} entries` : esc(g.members[0].type || "");
 
@@ -97,9 +97,6 @@
     $("ed-status").innerHTML = last
       ? `<b>Edition ${n} in progress</b> since ${esc(last.closedAt)}. Compared with edition ${last.n}: NEW!, ▲ ▼ and =.`
       : `<b>Edition 1 in progress</b>. Build your first ranking, then close it: it becomes the history the next editions compare against.`;
-    $("k").value = data.k ?? "";
-    $("k").placeholder = String(AllTime.DEFAULT_K);
-    $("k-info").textContent = `Your overall TV mean M = ${fmt(M)}. A single 10 shows as ${fmt(AllTime.weighted(10, 1, M, K))}; five seasons of 9 as ${fmt(AllTime.weighted(9, 5, M, K))}.`;
     $("close-ed").textContent = `Close edition ${n} and save it to history`;
     $("close-ed").disabled = !serverOk || !ranked.length;
     $("vers").innerHTML = data.versions.slice().reverse().map(v =>
@@ -126,7 +123,7 @@
         <button type="button" data-a="up" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
         <button type="button" data-a="down" ${i === ranked.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
         <button type="button" data-a="edit" aria-label="Edit ${esc(g.name)}">✎</button>
-      </li>`).join("") : '<li class="empty-note">Nothing ranked yet. Use <b>Place all at the suggested spot</b> to start from the weighted scores, then reorder.</li>';
+      </li>`).join("") : '<li class="empty-note">Nothing ranked yet. Use <b>Place all at the suggested spot</b> to start from the scores shown, then reorder.</li>';
     filter();
   }
 
@@ -278,11 +275,6 @@
     changedBy(dst); openGroup(dst);
   });
 
-  $("k").addEventListener("change", e => {
-    const v = parseFloat(e.target.value);
-    if (Number.isFinite(v) && v >= 0) data.k = v; else delete data.k;
-    changed();
-  });
 
   // ---------- edición, guardar, publicar ----------
   $("close-ed").addEventListener("click", async () => {
@@ -290,7 +282,7 @@
     let msg = `Close edition ${n} with ${ranked.length} ranked? It is saved as history and edition ${n + 1} starts, comparing against it.`;
     if (unranked.length) msg += `\n\n${unranked.length} not ranked yet will be left out of edition ${n}.`;
     if (!confirm(msg)) return;
-    data.versions.push({ n, closedAt: new Date().toISOString().slice(0, 10), M: Math.round(M * 100) / 100, k: K, items: AllTime.snapshot(ranked) });
+    data.versions.push({ n, closedAt: new Date().toISOString().slice(0, 10), items: AllTime.snapshot(ranked) });
     changed();
     if (await save()) $("status").textContent = `Edition ${n} saved to history ✓ · press Publish to put it online`;
   });

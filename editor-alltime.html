@@ -94,7 +94,7 @@
       <div class="at-side">
         <section class="panel upd-panel" id="upd-panel" hidden>
           <h2>Franchise updates <span class="tag" id="upd-count">0</span></h2>
-          <p class="hint" style="margin-top:0">A franchise you already ranked got a new entry, a score changed or an entry left it. Check whether it should move. The suggested spot comes from its new weighted score.</p>
+          <p class="hint" style="margin-top:0">A franchise you already ranked got a new entry, a score changed or an entry left it. Check whether it should move. The suggested spot comes from its new score.</p>
           <ul class="queue upd" id="upd"></ul>
           <div class="btns"><button type="button" class="btn" id="upd-all">Mark all as reviewed</button></div>
         </section>
@@ -107,15 +107,14 @@
         </section>
 
         <section class="panel">
-          <h2>Weighted score</h2>
-          <p class="hint" style="margin-top:0">The website shows <code>(n × mean + k × M) ÷ (n + k)</code>, not your real mean (n = TV seasons counted). Bigger k = single seasons pulled harder towards your mean. Empty = 0.5. Your real mean is the grey number next to each score.</p>
-          <label class="field" style="display:flex;gap:8px;align-items:center;font-size:.8rem">k <input type="number" id="k" step="0.1" min="0" style="width:80px;font:.85rem var(--body);padding:5px 8px;border:1px solid #ccc;border-radius:var(--r-sm)"></label>
-          <p class="hint" id="k-info"></p>
+          <h2>Score shown</h2>
+          <p class="hint" style="margin-top:0">For franchises, the counted seasons are sorted best to worst: the best weighs n, the next n − 1… the weakest 1. A single anime keeps your score; a franchise with every season equal keeps that score too. Only uneven franchises rise, because their weaker seasons weigh less. Your plain mean is the grey number next to each score.</p>
+          <p class="hint">Example: 10 · 10 · 9 · 9 · 8 · 8 → plain mean 9.00, score 9.38.</p>
         </section>
 
         <section class="panel">
           <h2>To rank <span class="tag" id="q-count">0</span></h2>
-          <p class="hint" style="margin-top:0">Anime or franchises not placed yet. They stay hidden on the website until you place them. The suggested place comes from their weighted score.</p>
+          <p class="hint" style="margin-top:0">Anime or franchises not placed yet. They stay hidden on the website until you place them. The suggested place comes from their score.</p>
           <div class="btns" style="margin-top:0"><button type="button" class="btn" id="place-all">Place all at the suggested spot</button></div>
           <ul class="queue" id="queue"></ul>
         </section>
