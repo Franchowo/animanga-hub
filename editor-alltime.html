@@ -37,6 +37,7 @@
     .rk-row .nm b { display: block; font-weight: 600; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .rk-row .nm small { color: var(--muted); }
     .rk-row .mv { min-width: 44px; text-align: center; }
+    .real { font: 600 .72rem var(--body); color: var(--muted); margin-right: 4px; }
     .rk-row button { border: 0; background: none; cursor: pointer; font-size: .9rem; padding: 3px 5px; color: var(--ink); border-radius: 4px; }
     .rk-row button:hover { background: #eee; }
     .rk-row.top10 { background: #fff8fb; }
@@ -91,8 +92,15 @@
         </section>
 
         <section class="panel">
+          <h2>Weighted score</h2>
+          <p class="hint" style="margin-top:0">The website shows <code>(n × mean + k × M) ÷ (n + k)</code>, not your real mean (n = TV seasons counted). Bigger k = single seasons pulled harder towards your mean. Empty = 0.5. Your real mean is the grey number next to each score.</p>
+          <label class="field" style="display:flex;gap:8px;align-items:center;font-size:.8rem">k <input type="number" id="k" step="0.1" min="0" style="width:80px;font:.85rem var(--body);padding:5px 8px;border:1px solid #ccc;border-radius:var(--r-sm)"></label>
+          <p class="hint" id="k-info"></p>
+        </section>
+
+        <section class="panel">
           <h2>To rank <span class="tag" id="q-count">0</span></h2>
-          <p class="hint" style="margin-top:0">Anime or franchises not placed yet. They stay hidden on the website until you place them. The suggested place comes from their mean score.</p>
+          <p class="hint" style="margin-top:0">Anime or franchises not placed yet. They stay hidden on the website until you place them. The suggested place comes from their weighted score.</p>
           <div class="btns" style="margin-top:0"><button type="button" class="btn" id="place-all">Place all at the suggested spot</button></div>
           <ul class="queue" id="queue"></ul>
         </section>

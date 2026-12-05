@@ -7,9 +7,14 @@
 //   groups   {clave: {name, cover}}  nombre y portada (malId) elegidos a mano
 //   pins     {malId: clave}       anime movido o separado a mano (sus relaciones de AniList se ignoran)
 //   merges   {claveA: claveB}     grupo A unido a mano dentro de B
-//   versions [{n, closedAt, items: [{key, name, malId, cover, crop, mean, members: [[malId, nota(, 0 = no cuenta en la media)], …]}]}]  ediciones cerradas
+//   k        peso de la media ponderada (por defecto 0.5)
+//   versions [{n, closedAt, items: [{key, name, malId, cover, crop, mean, score, members: [[malId, nota(, 0 = no cuenta en la media)], …]}]}]  ediciones cerradas
 window.AllTime = (function () {
   const COUNTED = new Set(["TV"]);
+  const DEFAULT_K = 0.5;
+  // Nota ponderada (media bayesiana): una sola nota es poca prueba, así que se acerca a tu media global M;
+  // cuantas más temporadas, más pesa la media propia. score = (n·media + k·M) / (n + k)
+  const weighted = (mean, n, M, k) => (n * mean + k * M) / (n + k);
   const EMPTY = () => ({ order: [], known: {}, groups: {}, pins: {}, merges: {}, versions: [] });
 
   async function load() {
@@ -69,7 +74,12 @@ window.AllTime = (function () {
       groups.get(key).members.push(e);
     }
     for (const g of groups.values()) finish(g, data.groups?.[g.key]);
-    return { groups, known: keyOf };
+    // M = tu media de todos los anime TV con nota
+    const tv = entries.filter(e => e.type === "TV");
+    const M = tv.length ? tv.reduce((s, e) => s + e.score, 0) / tv.length : 7;
+    const k = Number.isFinite(Number(data.k)) && data.k !== "" && data.k !== null ? Number(data.k) : DEFAULT_K;
+    for (const g of groups.values()) g.score = weighted(g.mean, g.counted, M, k);
+    return { groups, known: keyOf, M, k };
   }
 
   // Nombre, portada y media de un grupo
@@ -88,6 +98,7 @@ window.AllTime = (function () {
     const counted = g.members.some(e => e.type === "TV") ? g.members.filter(e => COUNTED.has(e.type)) : g.members;
     for (const e of g.members) e.counted = counted.includes(e);
     g.mean = counted.reduce((s, e) => s + e.score, 0) / counted.length;
+    g.counted = counted.length;
     g.count = g.members.length;
   }
 
@@ -96,13 +107,13 @@ window.AllTime = (function () {
     const seen = new Set();
     const ranked = [];
     for (const k of order || []) if (groups.has(k) && !seen.has(k)) { seen.add(k); ranked.push(groups.get(k)); }
-    const unranked = [...groups.values()].filter(g => !seen.has(g.key)).sort((a, b) => b.mean - a.mean || a.name.localeCompare(b.name));
+    const unranked = [...groups.values()].filter(g => !seen.has(g.key)).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
     return { ranked, unranked };
   }
 
-  // Puesto sugerido (índice 0) para un grupo nuevo según su media: justo después de los que tienen igual o más
+  // Puesto sugerido (índice 0) para un grupo nuevo según su nota ponderada: justo después de los que tienen igual o más
   function suggest(ranked, g) {
-    const i = ranked.findIndex(r => r.mean < g.mean);
+    const i = ranked.findIndex(r => r.score < g.score);
     return i < 0 ? ranked.length : i;
   }
 
@@ -110,7 +121,7 @@ window.AllTime = (function () {
   function snapshot(ranked) {
     return ranked.map(g => ({
       key: g.key, name: g.name, malId: g.malId, cover: g.cover, crop: g.crop || undefined,
-      mean: Math.round(g.mean * 100) / 100, members: g.members.map(e => e.counted ? [e.malId, e.score] : [e.malId, e.score, 0])
+      mean: Math.round(g.mean * 100) / 100, score: Math.round(g.score * 100) / 100, members: g.members.map(e => e.counted ? [e.malId, e.score] : [e.malId, e.score, 0])
     }));
   }
 
@@ -145,5 +156,5 @@ window.AllTime = (function () {
     return '<span class="mv same" title="Same position">=</span>';
   }
 
-  return { load, build, rank, suggest, snapshot, movement, moveHtml, finish, EMPTY };
+  return { load, build, rank, suggest, snapshot, movement, moveHtml, finish, weighted, DEFAULT_K, EMPTY };
 })();

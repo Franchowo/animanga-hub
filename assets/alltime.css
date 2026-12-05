@@ -23,6 +23,14 @@
 .at-eds a:hover { border-color: var(--brand-soft); color: var(--brand); }
 .at-eds a[aria-current] { background: var(--brand); border-color: var(--brand); color: #fff; }
 .at-edinfo { color: var(--muted); font-size: .82rem; margin: 10px 0 0; }
+.at-about {
+  max-width: 720px; margin: 14px auto 0; padding: 10px 14px; text-align: left; font-size: .8rem; line-height: 1.5; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--r-sm);
+}
+.at-about b { color: var(--dark); }
+.at-about code { font-size: .78rem; background: #f6f1f3; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+.at-members li.at-real { color: var(--muted); font-size: .75rem; border-bottom: 1px dashed #e4dde0; padding-bottom: 5px; margin-bottom: 2px; display: block; }
+.at-members li.at-real b { color: var(--dark); }
 
 /* Podio */
 .podium { margin: 10px 0 30px; }

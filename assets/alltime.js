@@ -1,19 +1,20 @@
 (async function () {
   const $ = id => document.getElementById(id);
+  const fmt = n => Number(n).toFixed(2);
   const { esc, colorFor } = Hub;
   const { entries, relations, data } = await AllTime.load();
   const byId = new Map(entries.map(e => [e.malId, e]));
-  const { groups } = AllTime.build(entries, relations, data);
+  const { groups, M, k } = AllTime.build(entries, relations, data);
   const { ranked } = AllTime.rank(groups, data.order);
   const versions = data.versions;
 
   // Ediciones: la que está en curso (tu orden actual) y las cerradas (fotos guardadas)
   const eds = [];
-  if (ranked.length) eds.push({ id: "now", label: versions.length ? `Edition ${versions.length + 1} · current` : "Current", items: ranked, prev: versions.at(-1) });
+  if (ranked.length) eds.push({ id: "now", label: versions.length ? `Edition ${versions.length + 1} · current` : "Current", items: ranked, prev: versions.at(-1), M, k });
   for (let i = versions.length - 1; i >= 0; i--) {
     const v = versions[i];
-    eds.push({ id: String(v.n), label: `Edition ${v.n} · ${v.closedAt.slice(0, 4)}`, prev: versions[i - 1], closedAt: v.closedAt,
-      items: v.items.map(it => ({ ...it, count: it.members.length, members: it.members.map(([id, score, c]) => ({ ...(byId.get(id) || { title: `MAL #${id}` }), malId: id, score, counted: c !== 0 })) })) });
+    eds.push({ id: String(v.n), label: `Edition ${v.n} · ${v.closedAt.slice(0, 4)}`, prev: versions[i - 1], closedAt: v.closedAt, M: v.M, k: v.k,
+      items: v.items.map(it => ({ ...it, score: it.score ?? it.mean, counted: it.members.filter(m => m[2] !== 0).length, count: it.members.length, members: it.members.map(([id, score, c]) => ({ ...(byId.get(id) || { title: `MAL #${id}` }), malId: id, score, counted: c !== 0 })) })) });
   }
   if (!eds.length) {
     $("main").innerHTML = '<p class="error">My All-Time Top is coming soon.</p>';
@@ -31,10 +32,20 @@
     : `${total} ranked · ${ed.items.reduce((s, g) => s + g.count, 0)} anime`) +
     (ed.prev ? ` · ▲ ▼ = compared with edition ${ed.prev.n}` : "");
 
-  const fmt = n => Number(n).toFixed(2);
+  // Las notas que se ven no son las mías: son una media ponderada
+  $("about").innerHTML = `<b>About the scores:</b> the numbers shown are <b>not the scores I gave</b>. They are a weighted score,
+    so that a single season with one high score doesn't jump above franchises that kept it up for many seasons.
+    Each franchise starts from the mean of my scores for its TV seasons (if it has none, all its entries count) and is pulled
+    towards my overall TV mean${ed.M ? ` (${fmt(ed.M)})` : ""}: the fewer seasons, the stronger the pull.
+    <code>score = (n × mean + k × M) ÷ (n + k)</code>, with n = seasons counted, M = my overall mean${ed.k != null ? ` and k = ${ed.k}` : ""}.
+    Open any entry to see my real scores.`;
+
+
   const cover = (g, sizes) => Hub.coverImg({ cover: g.cover, crop: g.crop }, sizes);
   const sub = g => g.count > 1 ? `${g.count} entries` : esc(g.members[0]?.type || "");
-  const membersHtml = g => `<ul class="at-members">${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the mean: only TV seasons count"' : ""}>
+  const scoreTip = g => `Weighted score ${fmt(g.score)} · my mean ${fmt(g.mean)} over ${g.counted} counted`;
+  const scoreHtml = g => `<span class="at-score" style="background:${colorFor(g.score)}" title="${scoreTip(g)}">${fmt(g.score)}</span>`;
+  const membersHtml = g => `<ul class="at-members"><li class="at-real">My mean: <b>${fmt(g.mean)}</b> over ${g.counted} counted ${g.counted === 1 ? "entry" : "entries"} → weighted score <b>${fmt(g.score)}</b></li>${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the mean: only TV seasons count"' : ""}>
       <span class="sc" style="background:${colorFor(e.score)}">${e.score}</span>
       <a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a>
       <small>${e.counted === false ? "not counted · " : ""}${esc(e.type || "")}${e.year ? " · " + e.year : ""}</small></li>`).join("")}</ul>`;
@@ -44,7 +55,7 @@
       <summary>
         <span class="pd-cover">${cover(g, i < 3 ? "220px" : "140px")}<span class="pd-rank">${i + 1}</span></span>
         <span class="pd-info"><b title="${esc(g.name)}">${esc(g.name)}</b>
-          <span class="pd-meta"><span class="at-score" style="background:${colorFor(g.mean)}">${fmt(g.mean)}</span> ${sub(g)} ${AllTime.moveHtml(moves.get(g.key))}</span></span>
+          <span class="pd-meta">${scoreHtml(g)} ${sub(g)} ${AllTime.moveHtml(moves.get(g.key))}</span></span>
       </summary>${membersHtml(g)}</details>`;
   const top = ed.items.slice(0, 10);
   $("podium").innerHTML = `<div class="pd-top">${[1, 0, 2].filter(i => top[i]).map(i => card(top[i], i)).join("")}</div>
@@ -56,7 +67,7 @@
         <span class="at-mv">${AllTime.moveHtml(moves.get(g.key))}</span>
         <span class="at-cv">${cover(g, "48px")}</span>
         <span class="at-nm"><b>${esc(g.name)}</b><small>${sub(g)}</small></span>
-        <span class="at-score" style="background:${colorFor(g.mean)}">${fmt(g.mean)}</span>
+        ${scoreHtml(g)}
       </summary>${membersHtml(g)}</details></li>`;
   function draw() {
     const q = $("q").value;
