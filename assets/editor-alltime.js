@@ -67,7 +67,7 @@
   }
 
   // ---------- pintar ----------
-  const fmt = n => n.toFixed(2);
+  const fmt = n => Number(n) >= 9.995 ? "10" : Number(n).toFixed(2);   // 10 es la nota máxima: sin decimales
   // Nota ponderada (la que se publica) y, al lado, tu media real
   const scoreTag = g => `<span class="real" title="My real mean over ${g.counted} counted">${fmt(g.mean)}</span><span class="at-score" style="background:${colorFor(g.score)}" title="Score shown on the website (best seasons weigh more)">${fmt(g.score)}</span>`;
   const img = g => `<span class="cv"><img src="${esc(g.cover)}" alt="" loading="lazy" style="${Hub.cropStyle(g.crop)}"></span>`;

@@ -1,6 +1,6 @@
 (async function () {
   const $ = id => document.getElementById(id);
-  const fmt = n => Number(n).toFixed(2);
+  const fmt = n => Number(n) >= 9.995 ? "10" : Number(n).toFixed(2);   // 10 es la nota máxima: sin decimales
   const { esc, colorFor } = Hub;
   const { entries, relations, data } = await AllTime.load();
   const byId = new Map(entries.map(e => [e.malId, e]));
