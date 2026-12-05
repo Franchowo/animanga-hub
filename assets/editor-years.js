@@ -94,6 +94,18 @@
         ${s.options.length ? s.options.map(o => `<option value="${o.malId}" ${(picks.seasonals?.[name] ?? s.options[0].malId) === o.malId ? "selected" : ""}>${esc(o.title)} (${o.score || "–"})</option>`).join("") : "<option>Nothing yet</option>"}
       </select></label>`).join("");
 
+    // Orden dentro de cada nota
+    const rank = new Map((picks.tierOrder || []).map((id, i) => [id, i]));
+    let rowsHtml = "";
+    for (let s = 10; s >= 1; s--) {
+      const list = st.completed.filter(c => c.score === s)
+        .sort((a, b) => (rank.get(a.malId) ?? Infinity) - (rank.get(b.malId) ?? Infinity));
+      if (!list.length) continue;
+      rowsHtml += `<div class="te-row"><b style="background:${Hub.colorFor(s)}">${s}</b><div class="te-covers">${list.map(c =>
+        `<span draggable="true" tabindex="0" data-id="${c.malId}" title="${esc(c.title)}" aria-label="${esc(c.title)}, score ${s}"><img src="${esc(c.cover)}" alt="" loading="lazy"></span>`).join("")}</div></div>`;
+    }
+    $("tier-ed").innerHTML = rowsHtml || '<p class="hint">No scored anime yet.</p>';
+
     $("years-on").value = picks.yearsOnMal ?? "";
     $("years-on").placeholder = profile.joined ? `Auto (${((new Date() - new Date(profile.joined)) / 31557600000).toFixed(1)})` : "";
   }
@@ -112,6 +124,45 @@
     const id = Number(e.target.value); if (!id) return;
     picks.top10.push(id); changed();
   });
+  // Arrastrar portadas dentro de su nota (no entre notas)
+  const commitTierOrder = () => {
+    picks.tierOrder = [...$("tier-ed").querySelectorAll(".te-covers span")].map(el => Number(el.dataset.id));
+    setDirty(true);
+  };
+  let dragEl = null;
+  $("tier-ed").addEventListener("dragstart", e => {
+    dragEl = e.target.closest(".te-covers span"); if (!dragEl) return;
+    dragEl.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", dragEl.dataset.id);
+  });
+  $("tier-ed").addEventListener("dragover", e => {
+    if (!dragEl) return;
+    const box = e.target.closest(".te-covers");
+    if (box !== dragEl.parentElement) return;   // solo dentro de la misma nota
+    e.preventDefault();
+    const over = e.target.closest(".te-covers span");
+    if (!over || over === dragEl) return;
+    const r = over.getBoundingClientRect();
+    box.insertBefore(dragEl, e.clientX > r.left + r.width / 2 ? over.nextSibling : over);
+  });
+  $("tier-ed").addEventListener("drop", e => e.preventDefault());
+  $("tier-ed").addEventListener("dragend", () => {
+    if (!dragEl) return;
+    dragEl.classList.remove("dragging"); dragEl = null;
+    commitTierOrder();
+  });
+  $("tier-ed").addEventListener("keydown", e => {
+    const el = e.target.closest(".te-covers span");
+    if (!el || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+    e.preventDefault();
+    if (e.key === "ArrowLeft" && el.previousElementSibling) el.parentElement.insertBefore(el, el.previousElementSibling);
+    else if (e.key === "ArrowRight" && el.nextElementSibling) el.parentElement.insertBefore(el.nextElementSibling, el);
+    else return;
+    el.focus();
+    commitTierOrder();
+  });
+
   $("seas").addEventListener("change", e => {
     const s = e.target.dataset.season; if (!s) return;
     picks.seasonals = { ...(picks.seasonals || {}), [s]: Number(e.target.value) }; changed();

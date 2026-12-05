@@ -29,6 +29,14 @@
     .seas-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
     .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .status-box { font-size: .8rem; color: var(--ink); background: #faf7f8; border-radius: var(--r-sm); padding: 8px 10px; margin-top: 8px; }
+    .te-row { display: flex; gap: 6px; align-items: flex-start; border-top: 1px solid var(--line); padding: 6px 0; }
+    .te-row:first-child { border-top: 0; }
+    .te-row > b { flex: 0 0 26px; height: 40px; border-radius: 6px; color: #fff; font: 800 .9rem var(--round); display: grid; place-items: center; }
+    .te-covers { flex: 1; display: flex; flex-wrap: wrap; gap: 4px; min-height: 40px; }
+    .te-covers span { width: 40px; height: 40px; border-radius: 6px; overflow: hidden; background: #eee; cursor: grab; outline-offset: 1px; }
+    .te-covers span:focus-visible { outline: 2px solid var(--brand); }
+    .te-covers span.dragging { opacity: .35; }
+    .te-covers img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
     .export-stage { position: fixed; left: -10000px; top: 0; }
     @media (max-width: 1100px) {
       .py-ed { grid-template-columns: 1fr; }
@@ -90,6 +98,12 @@
           <p class="hint" style="margin-top:0">Your own order. Starts sorted by score.</p>
           <ol class="top-list" id="top-list"></ol>
           <label class="field">Add anime completed this year <select id="top-add"></select></label>
+        </section>
+
+        <section class="panel">
+          <h2>Order inside each score</h2>
+          <p class="hint" style="margin-top:0">Drag the covers (or focus one and use ← →): best on the left, worst on the right. Shown on the public “Completed anime” chart.</p>
+          <div id="tier-ed"></div>
         </section>
 
         <section class="panel">

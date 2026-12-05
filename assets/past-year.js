@@ -50,9 +50,12 @@
     .filter(([k]) => imgs[k]).map(([k, label]) => `<a href="${esc(imgs[k])}" download>⇩ ${label}</a>`).join("");
 
   // Completados en el año, por nota
+  // Dentro de cada nota: tu orden del editor (picks.tierOrder), mejor a la izquierda
+  const rank = new Map((data.picks?.tierOrder || []).map((id, i) => [id, i]));
+  const byRank = (a, b) => (rank.get(a.malId) ?? Infinity) - (rank.get(b.malId) ?? Infinity);
   const rows = [];
   for (let s = 10; s >= 1; s--) {
-    const list = st.completed.filter(e => e.score === s);
+    const list = st.completed.filter(e => e.score === s).sort(byRank);
     rows.push(`<div class="tier-row">
       <div class="tier-label" style="background:${colorFor(s)}">${s}<small>${list.length}</small></div>
       <div class="tier-covers">${list.length ? list.map(e => `<a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener" title="${esc(e.title)}" aria-label="${esc(e.title)}, score ${s}">${Hub.coverImg(e, "64px")}</a>`).join("") : '<span class="tier-empty">—</span>'}</div>
