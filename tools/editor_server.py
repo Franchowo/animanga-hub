@@ -32,6 +32,7 @@ UPLOAD_DIRS = {"banners": ROOT / "assets" / "banners", "milestones": ROOT / "ass
 PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones", "assets/years", "assets/challenges"]
 CHALLENGES = ROOT / "data" / "challenges.json"
 PROFILE = ROOT / "data" / "profile.json"
+ALLTIME = ROOT / "data" / "alltime.json"
 IMG_HOSTS = {"cdn.myanimelist.net"}
 
 
@@ -183,6 +184,13 @@ class Handler(SimpleHTTPRequestHandler):
                 for g in data["groups"]:
                     g["entries"].sort(key=lambda e: -int(e.get("year") or 0))
                 CHALLENGES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+                return self._json(200, {"ok": True})
+
+            if self.path == "/api/alltime":
+                data = json.loads(self._body())
+                if not isinstance(data, dict) or not isinstance(data.get("order"), list):
+                    raise ValueError("Invalid format")
+                ALLTIME.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
                 return self._json(200, {"ok": True})
 
             if self.path == "/api/profile":

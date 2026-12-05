@@ -1,6 +1,6 @@
 # Franchowo AniManga Hub
 
-A static, read-only website that collects my anime resources: challenges, yearly ranks, milestones, past-year recaps and my YouTube channel. Anime data comes from my public [MyAnimeList](https://myanimelist.net/animelist/Franchowo) list.
+A static, read-only website that collects my anime resources: challenges, yearly ranks, milestones, past-year recaps, my all-time top and my YouTube channel. Anime data comes from my public [MyAnimeList](https://myanimelist.net/animelist/Franchowo) list.
 
 No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 
@@ -8,14 +8,15 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Hub home with the five sections |
+| `index.html` | Hub home with the six sections |
 | `yearly-ranks.html` | Year index: overview, timeline, decades, cross-year search |
 | `year.html?y=2024` | One year: banner, stats, top 3, cover grid, search and genre filter |
 | `milestones.html` | Every 50th completed anime, progress to the next one, pace and journey chart |
 | `youtube.html` | Latest videos from the YouTube channel, playable on the page, filtered by series |
 | `challenges.html` | Anime Watching and Manga Reading challenges: badge, status, progress and level |
 | `past-years.html`, `past-year.html?y=2025` | Yearly wrapped (image or live template) and every anime completed that year, by score |
-| `editor.html`, `editor-milestones.html`, `editor-years.html` | Private editor: Yearly Ranks, Milestones, Past Years and Challenges tabs (only works through the local server) |
+| `alltime.html` | All-Time Top: every scored anime, franchises merged (mean score), top 10 podium, editions with NEW!/▲/▼/= |
+| `editor.html`, `editor-milestones.html`, `editor-years.html`, `editor-alltime.html` | Private editor: Yearly Ranks, Milestones, Past Years, Challenges and All-Time Top tabs (only works through the local server) |
 | `data/mal.json` | Snapshot of my MAL list (all completed anime; unscored ones have score 0) |
 | `data/years/AAAA.json`, `data/profile.json` | Past Years: your picks per year and, once closed, its frozen stats |
 | `tools/year_stats.py` | Computes each year's wrapped stats (single source for editor, auto-close and site) |
@@ -23,6 +24,9 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `data/milestones.json` | Milestones: number, MAL id, optional date, image and header |
 | `data/overrides.json` | My manual edits: cover crops, banners, titles, years, hidden entries |
 | `assets/banners/`, `assets/milestones/` | Images uploaded from the editor |
+| `data/alltime.json` | All-Time Top: your order, franchise edits and closed editions (history) |
+| `data/relations.json`, `tools/anilist_relations.py` | AniList relations (sequel, movie, side story…) used to group franchises; fetched on every MAL sync |
+| `assets/alltime-core.js` | Franchise grouping and ranking, shared by the page and the editor |
 | `tools/sync_mal.py` | Downloads my MAL list into `data/mal.json` |
 | `tools/editor_server.py` | Local server for the editor |
 

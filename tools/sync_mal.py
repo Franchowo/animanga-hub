@@ -173,12 +173,17 @@ def main():
 
 
 def fetch_banners():
-    """Banners anchos de AniList para los animes nuevos (no debe romper nunca la sincronización)."""
+    """Banners y relaciones de AniList para los animes nuevos (no debe romper nunca la sincronización)."""
     try:
         import anilist_banners
         anilist_banners.main()
     except Exception as e:
         print(f"Could not fetch AniList banners: {e}")
+    try:  # relaciones entre animes para agrupar franquicias en All-Time Top
+        import anilist_relations
+        anilist_relations.main()
+    except Exception as e:
+        print(f"Could not fetch AniList relations: {e}")
 
 
 def close_years():

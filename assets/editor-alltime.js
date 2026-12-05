@@ -1,0 +1,247 @@
+(async function () {
+  const $ = id => document.getElementById(id);
+  const { esc, colorFor } = Hub;
+  let entries, relations, data, groups, ranked = [], unranked = [], moves = new Map(), dirty = false;
+
+  const serverOk = await fetch("/api/ping", { method: "POST" }).then(r => r.ok).catch(() => false);
+  if (!serverOk) {
+    $("offline").hidden = false;
+    document.querySelectorAll("#publish, #close-ed, #place-all").forEach(b => b.disabled = true);
+  }
+
+  function setDirty(v) {
+    dirty = v;
+    $("save").disabled = !v || !serverOk;
+    $("status").textContent = v ? "Unsaved changes" : "";
+  }
+  window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+  ({ entries, relations, data } = await AllTime.load());
+
+  // ---------- cálculo ----------
+  function rebuild() {
+    const b = AllTime.build(entries, relations, data);
+    groups = b.groups;
+    data.known = b.known;
+    ({ ranked, unranked } = AllTime.rank(groups, data.order));
+    data.order = ranked.map(g => g.key);
+    moves = AllTime.movement(ranked, data.versions.at(-1));
+  }
+  const changed = () => { setDirty(true); rebuild(); render(); };
+
+  function moveTo(key, i) {
+    const o = data.order.filter(k => k !== key);
+    o.splice(Math.max(0, Math.min(i, o.length)), 0, key);
+    data.order = o;
+    changed();
+  }
+
+  // ---------- pintar ----------
+  const fmt = n => n.toFixed(2);
+  const scoreTag = m => `<span class="at-score" style="background:${colorFor(m)}">${fmt(m)}</span>`;
+  const img = g => `<span class="cv"><img src="${esc(g.cover)}" alt="" loading="lazy" style="${Hub.cropStyle(g.crop)}"></span>`;
+  const sub = g => g.count > 1 ? `${g.count} entries` : esc(g.members[0].type || "");
+
+  function render() {
+    const last = data.versions.at(-1);
+    const n = data.versions.length + 1;
+    $("ed-status").innerHTML = last
+      ? `<b>Edition ${n} in progress</b> since ${esc(last.closedAt)}. Compared with edition ${last.n}: NEW!, ▲ ▼ and =.`
+      : `<b>Edition 1 in progress</b>. Build your first ranking, then close it: it becomes the history the next editions compare against.`;
+    $("close-ed").textContent = `Close edition ${n} and save it to history`;
+    $("close-ed").disabled = !serverOk || !ranked.length;
+    $("vers").innerHTML = data.versions.slice().reverse().map(v =>
+      `<li>Edition ${v.n} · closed ${esc(v.closedAt)} · ${v.items.length} ranked</li>`).join("");
+
+    $("q-count").textContent = unranked.length;
+    $("place-all").disabled = !serverOk || !unranked.length;
+    $("queue").innerHTML = unranked.length ? unranked.map(g => {
+      const s = AllTime.suggest(ranked, g) + 1;
+      return `<li data-key="${esc(g.key)}">${img(g)}<span class="nm" title="${esc(g.name)}">${esc(g.name)}<br><small>${sub(g)}</small></span>
+        ${scoreTag(g.mean)}<button type="button" class="btn" data-a="place" data-pos="${s}" title="Place at #${s}" aria-label="Place ${esc(g.name)} at #${s}">→ #${s}</button>
+        <button type="button" class="btn" data-a="edit" aria-label="Edit ${esc(g.name)}">✎</button></li>`;
+    }).join("") : '<li style="background:#effaf1;border-color:#cfe9d4">Everything is ranked ✓</li>';
+
+    $("rk-count").textContent = `${ranked.length} ranked`;
+    $("list").innerHTML = ranked.length ? ranked.map((g, i) => `${i === 10 ? '<li class="rk-cut">Podium ends here · rest of the ranking</li>' : ""}
+      <li class="rk-row${i < 10 ? " top10" : ""}" data-key="${esc(g.key)}">
+        <span class="grip" title="Drag">⠿</span>
+        <input class="pos" type="number" min="1" max="${ranked.length}" value="${i + 1}" aria-label="Position of ${esc(g.name)}">
+        ${img(g)}
+        <span class="nm"><b title="${esc(g.name)}">${esc(g.name)}</b><small>${sub(g)}</small></span>
+        <span class="mv-wrap">${AllTime.moveHtml(moves.get(g.key))}</span>
+        ${scoreTag(g.mean)}
+        <button type="button" data-a="up" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+        <button type="button" data-a="down" ${i === ranked.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+        <button type="button" data-a="edit" aria-label="Edit ${esc(g.name)}">✎</button>
+      </li>`).join("") : '<li class="empty-note">Nothing ranked yet. Use <b>Place all at the suggested spot</b> to start from your mean scores, then reorder.</li>';
+    filter();
+  }
+
+  function filter() {
+    const q = $("q").value;
+    let shown = 0;
+    for (const li of $("list").querySelectorAll(".rk-row")) {
+      const g = groups.get(li.dataset.key);
+      const ok = !q || Hub.matches({ title: g.name, malTitle: g.members.map(e => e.title).join(" "), titleEn: g.members.map(e => e.titleEn || "").join(" ") }, q);
+      li.hidden = !ok; if (ok) shown++;
+    }
+    const cut = $("list").querySelector(".rk-cut"); if (cut) cut.hidden = !!q;
+    $("rk-count").textContent = q ? `${shown} of ${ranked.length}` : `${ranked.length} ranked`;
+  }
+  $("q").addEventListener("input", filter);
+
+  // ---------- acciones de la lista ----------
+  $("list").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const key = b.closest("li").dataset.key, i = data.order.indexOf(key);
+    if (b.dataset.a === "up") moveTo(key, i - 1);
+    if (b.dataset.a === "down") moveTo(key, i + 1);
+    if (b.dataset.a === "edit") openGroup(key);
+  });
+  $("list").addEventListener("change", e => {
+    if (!e.target.matches("input.pos")) return;
+    const n = parseInt(e.target.value, 10);
+    if (Number.isFinite(n)) moveTo(e.target.closest("li").dataset.key, n - 1);
+  });
+  $("list").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input.pos")) e.target.blur(); });
+
+  // Arrastrar desde el asa ⠿
+  let dragEl = null;
+  $("list").addEventListener("mousedown", e => {
+    const li = e.target.closest(".rk-row");
+    if (li) li.draggable = !!e.target.closest(".grip") && !$("q").value;
+  });
+  $("list").addEventListener("dragstart", e => {
+    dragEl = e.target.closest(".rk-row"); if (!dragEl) return;
+    dragEl.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", dragEl.dataset.key);
+  });
+  $("list").addEventListener("dragover", e => {
+    if (!dragEl) return;
+    e.preventDefault();
+    const over = e.target.closest(".rk-row");
+    if (!over || over === dragEl) return;
+    const r = over.getBoundingClientRect();
+    $("list").insertBefore(dragEl, e.clientY > r.top + r.height / 2 ? over.nextSibling : over);
+  });
+  $("list").addEventListener("drop", e => e.preventDefault());
+  $("list").addEventListener("dragend", () => {
+    if (!dragEl) return;
+    dragEl.classList.remove("dragging"); dragEl.draggable = false; dragEl = null;
+    data.order = [...$("list").querySelectorAll(".rk-row")].map(li => li.dataset.key);
+    changed();
+  });
+
+  // ---------- pendientes ----------
+  $("queue").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const key = b.closest("li").dataset.key;
+    if (b.dataset.a === "place") moveTo(key, Number(b.dataset.pos) - 1);
+    if (b.dataset.a === "edit") openGroup(key);
+  });
+  $("place-all").addEventListener("click", () => {
+    const list = ranked.slice();
+    for (const g of unranked) list.splice(AllTime.suggest(list, g), 0, g);   // unranked ya va de mayor a menor media
+    data.order = list.map(g => g.key);
+    changed();
+  });
+
+  // ---------- editar una franquicia ----------
+  let cur = null;
+  function openGroup(key) {
+    cur = key;
+    const g = groups.get(key);
+    const pos = data.order.indexOf(key);
+    $("gd-title").textContent = (pos >= 0 ? `#${pos + 1} · ` : "Not ranked · ") + g.name;
+    $("gd-name").value = data.groups[key]?.name || "";
+    $("gd-name").placeholder = g.autoName;
+    $("gd-cover").innerHTML = g.members.map(e => `<option value="${e.malId}" ${e.malId === g.coverId ? "selected" : ""}>${esc(e.title)}</option>`).join("");
+    $("gd-members").innerHTML = g.members.map(e => {
+      const split = data.pins[e.malId];
+      const btn = split ? `<button type="button" class="btn" data-unsplit="${e.malId}">Undo split</button>`
+        : g.count > 1 ? `<button type="button" class="btn" data-split="${e.malId}" title="Make it its own entry in the ranking">Split off</button>` : "";
+      return `<li${e.counted ? "" : ' class="off"'}><span class="sc" style="background:${e.counted ? colorFor(e.score) : "#b9b4b6"}">${e.score}</span>
+        <span><a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a> <small class="hint">${e.counted ? "" : "not counted · "}${esc(e.type || "")} ${e.year || ""}</small></span>${btn}</li>`;
+    }).join("");
+    const merged = Object.keys(data.merges).filter(k => data.merges[k] === key);
+    $("gd-merged").innerHTML = merged.length ? `<p class="hint">Merged into this one: ${merged.map(k =>
+      `<button type="button" class="btn" data-unmerge="${esc(k)}">Undo merge of ${esc(k)}</button>`).join(" ")}</p>` : "";
+    const opts = new Map();
+    ranked.concat(unranked).forEach(o => { if (o.key !== key) opts.set(`${o.name} (${o.key})`, o.key); });
+    $("gd-groups").innerHTML = [...opts.keys()].map(l => `<option value="${esc(l)}">`).join("");
+    $("gd-merge").value = "";
+    $("gd").dataset.opts = JSON.stringify([...opts]);
+    if (!$("gd").open) $("gd").showModal();
+  }
+  function custom(key) { return (data.groups[key] = data.groups[key] || {}); }
+  function cleanCustom(key) { const c = data.groups[key]; if (c && !c.name && !c.cover) delete data.groups[key]; }
+
+  $("gd-name").addEventListener("change", e => {
+    const c = custom(cur); c.name = e.target.value.trim() || undefined; if (!c.name) delete c.name;
+    cleanCustom(cur); changed(); openGroup(cur);
+  });
+  $("gd-cover").addEventListener("change", e => {
+    const g = groups.get(cur), id = Number(e.target.value), c = custom(cur);
+    if (id === (g.members.find(m => m.type === "TV") || g.members[0]).malId) delete c.cover; else c.cover = id;
+    cleanCustom(cur); changed(); openGroup(cur);
+  });
+  $("gd-members").addEventListener("click", e => {
+    const s = e.target.dataset.split, u = e.target.dataset.unsplit;
+    if (s) { data.pins[s] = "s" + s; changed(); openGroup(cur); }
+    if (u) { delete data.pins[u]; changed(); groups.has(cur) ? openGroup(cur) : $("gd").close(); }
+  });
+  $("gd-merged").addEventListener("click", e => {
+    const k = e.target.dataset.unmerge; if (!k) return;
+    delete data.merges[k];
+    const i = data.order.indexOf(cur);
+    if (i >= 0) data.order.splice(i + 1, 0, k);   // vuelve justo debajo
+    changed(); openGroup(cur);
+  });
+  $("gd-merge-go").addEventListener("click", () => {
+    const opts = new Map(JSON.parse($("gd").dataset.opts || "[]"));
+    const dst = opts.get($("gd-merge").value);
+    if (!dst) { alert("Choose a franchise from the list."); return; }
+    const from = groups.get(cur).name, to = groups.get(dst).name;
+    if (!confirm(`Merge "${from}" into "${to}"? It keeps the position of "${to}".`)) return;
+    data.merges[cur] = dst;
+    for (const k of Object.keys(data.merges)) if (data.merges[k] === cur) data.merges[k] = dst;
+    changed(); openGroup(dst);
+  });
+
+  // ---------- edición, guardar, publicar ----------
+  $("close-ed").addEventListener("click", async () => {
+    const n = data.versions.length + 1;
+    let msg = `Close edition ${n} with ${ranked.length} ranked? It is saved as history and edition ${n + 1} starts, comparing against it.`;
+    if (unranked.length) msg += `\n\n${unranked.length} not ranked yet will be left out of edition ${n}.`;
+    if (!confirm(msg)) return;
+    data.versions.push({ n, closedAt: new Date().toISOString().slice(0, 10), items: AllTime.snapshot(ranked) });
+    changed();
+    if (await save()) $("status").textContent = `Edition ${n} saved to history ✓ · press Publish to put it online`;
+  });
+
+  async function save() {
+    $("status").textContent = "Saving…";
+    const body = { ...data };
+    const r = await fetch("/api/alltime", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(r => r.json()).catch(err => ({ ok: false, error: String(err) }));
+    if (!r.ok) { $("status").textContent = "Error: " + r.error; return false; }
+    setDirty(false); $("status").textContent = "Saved ✓";
+    return true;
+  }
+  $("save").addEventListener("click", save);
+
+  $("publish").addEventListener("click", async () => {
+    if (!confirm("Publish your saved changes to the public website?")) return;
+    if (dirty && !(await save())) return;
+    $("publish").disabled = true; $("status").textContent = "Publishing…";
+    const r = await fetch("/api/publish", { method: "POST" }).then(r => r.json()).catch(err => ({ ok: false, error: String(err) }));
+    $("publish").disabled = false;
+    if (!r.ok) { $("status").textContent = "Publish failed: " + r.error; alert("Publish failed:\n\n" + r.error); return; }
+    $("status").textContent = r.message === "Published" ? "Published ✓ · live in 1–2 min" : r.message;
+  });
+
+  rebuild();
+  render();
+})();

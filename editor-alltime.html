@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editor · All-Time Top</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/editor.css">
+  <link rel="stylesheet" href="assets/alltime.css">
+  <style>
+    .at-ed { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .at-side { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto; }
+    .panel h2 { font-size: 1rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .status-box { font-size: .8rem; color: var(--ink); background: #faf7f8; border-radius: var(--r-sm); padding: 8px 10px; }
+    .queue { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .queue li { display: flex; align-items: center; gap: 6px; font-size: .78rem; background: #fff7e8; border: 1px solid #f3dfb8; border-radius: var(--r-sm); padding: 4px 6px; }
+    .queue li .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cv { width: 34px; height: 34px; border-radius: 5px; overflow: hidden; flex: none; background: #eee; }
+    .cv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vers { list-style: none; margin: 8px 0 0; padding: 0; font-size: .8rem; }
+    .vers li { padding: 3px 0; border-top: 1px solid var(--line); }
+    .vers li:first-child { border-top: 0; }
+    .rk-tools { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+    .rk-tools input { flex: 1; min-width: 180px; font: .85rem var(--body); padding: 7px 10px; border: 1px solid #ccc; border-radius: var(--r-sm); }
+    .rk-list { list-style: none; margin: 0; padding: 0; }
+    .rk-row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-bottom: 1px solid var(--line); background: #fff; font-size: .82rem; }
+    .rk-row.dragging { opacity: .35; }
+    .rk-row .grip { cursor: grab; color: #bbb; font-size: 1rem; user-select: none; padding: 0 2px; }
+    .rk-row input.pos { width: 52px; font: 800 .9rem var(--round); text-align: center; color: var(--brand); border: 1px solid transparent; border-radius: 5px; padding: 2px; background: transparent; }
+    .rk-row input.pos:hover, .rk-row input.pos:focus { border-color: #ccc; background: #fff; }
+    .rk-row .nm { flex: 1; min-width: 0; }
+    .rk-row .nm b { display: block; font-weight: 600; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rk-row .nm small { color: var(--muted); }
+    .rk-row .mv { min-width: 44px; text-align: center; }
+    .rk-row button { border: 0; background: none; cursor: pointer; font-size: .9rem; padding: 3px 5px; color: var(--ink); border-radius: 4px; }
+    .rk-row button:hover { background: #eee; }
+    .rk-row.top10 { background: #fff8fb; }
+    .rk-cut { font: 600 .7rem var(--body); color: var(--brand); text-transform: uppercase; letter-spacing: .6px; padding: 6px; background: #fdeef3; }
+    .empty-note { padding: 20px; text-align: center; color: var(--muted); font-size: .9rem; }
+    dialog.gd { border: 0; border-radius: var(--r-md); padding: 18px; width: min(560px, 94vw); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+    dialog.gd::backdrop { background: rgba(0,0,0,.35); }
+    dialog.gd h3 { margin: 0 0 10px; font: 400 1.2rem var(--display); }
+    .gd label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; margin-top: 10px; }
+    .gd input, .gd select { font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: var(--r-sm); }
+    .gd-members { list-style: none; margin: 6px 0 0; padding: 0; max-height: 280px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-sm); }
+    .gd-members li { display: flex; align-items: center; gap: 8px; padding: 4px 8px; font-size: .8rem; border-top: 1px solid var(--line); }
+    .gd-members li:first-child { border-top: 0; }
+    .gd-members li span { flex: 1; min-width: 0; }
+    .gd-members .sc { flex: none; min-width: 24px; text-align: center; font: 800 .85rem var(--round); color: #fff; border-radius: 4px; padding: 0 6px; }
+    .gd-members button { font-size: .72rem; }
+    .gd-members li.off span { opacity: .6; }
+    @media (max-width: 1000px) { .at-ed { grid-template-columns: minmax(0, 1fr); } .at-side { position: static; max-height: none; } }
+  </style>
+  <script src="assets/bg.js" defer></script>
+</head>
+<body>
+  <div class="ed-bar">
+    <div class="wrap">
+      <h1>Editor</h1>
+      <a class="tab" href="editor.html">Yearly Ranks</a>
+      <a class="tab" href="editor-milestones.html">Milestones</a>
+      <a class="tab" href="editor-years.html">Past Years</a>
+      <a class="tab" href="editor-challenges.html">Challenges</a>
+      <a class="tab on" href="editor-alltime.html" aria-current="page">All-Time Top</a>
+      <span class="spacer"></span>
+      <span id="status" role="status"></span>
+      <a href="alltime.html" target="_blank">View page</a>
+      <button type="button" class="primary" id="save" disabled>Save changes</button>
+      <button type="button" class="publish" id="publish" title="Upload saved changes to the public website">⇪ Publish</button>
+      <a href="https://franchowo.github.io/animanga-hub/alltime.html" target="_blank" rel="noopener">Live site ↗</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="offline" id="offline" hidden>
+      Read-only view. To edit, double-click <b>Open AniManga Editor</b> on your Desktop.
+    </div>
+
+    <div class="at-ed">
+      <div class="at-side">
+        <section class="panel">
+          <h2>Edition</h2>
+          <div class="status-box" id="ed-status"></div>
+          <div class="btns"><button type="button" class="btn danger" id="close-ed">Close edition and save it to history</button></div>
+          <ul class="vers" id="vers"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>To rank <span class="tag" id="q-count">0</span></h2>
+          <p class="hint" style="margin-top:0">Anime or franchises not placed yet. They stay hidden on the website until you place them. The suggested place comes from their mean score.</p>
+          <div class="btns" style="margin-top:0"><button type="button" class="btn" id="place-all">Place all at the suggested spot</button></div>
+          <ul class="queue" id="queue"></ul>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>My ranking</h2>
+        <div class="rk-tools">
+          <input type="search" id="q" placeholder="Find an anime or franchise…" aria-label="Find">
+          <span class="hint" id="rk-count"></span>
+        </div>
+        <p class="hint" style="margin-top:0">Drag ⠿, use ↑ ↓, or type a new number in the position box. ✎ renames a franchise, changes its cover, splits entries off or merges it into another. Arrows show the change since the last closed edition.</p>
+        <ol class="rk-list" id="list"></ol>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="gd" id="gd">
+    <form method="dialog">
+      <h3 id="gd-title"></h3>
+      <label>Name <input type="text" id="gd-name"></label>
+      <label>Cover <select id="gd-cover"></select></label>
+      <label>Entries · the mean uses TV seasons and movies only (if the franchise has a TV season)</label>
+      <ul class="gd-members" id="gd-members"></ul>
+      <div id="gd-merged"></div>
+      <label>Merge this franchise into… <input type="text" id="gd-merge" list="gd-groups" placeholder="Type a franchise name"></label>
+      <datalist id="gd-groups"></datalist>
+      <div class="btns" style="justify-content:flex-end">
+        <button type="button" class="btn" id="gd-merge-go">Merge</button>
+        <button type="submit" class="btn primary" value="ok">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/alltime-core.js"></script>
+  <script src="assets/editor-alltime.js"></script>
+  <script src="assets/editor-tabs.js"></script>
+</body>
+</html>

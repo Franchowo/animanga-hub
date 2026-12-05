@@ -20,7 +20,7 @@ html.has-bg body.hub { background-image: none; }
 .hub-title span { color: var(--brand); }
 .hub-sub { font: 400 1.25rem var(--display); color: var(--brand); margin: 22px 0 18px; letter-spacing: .5px; }
 
-.hub-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; padding-bottom: 40px; }
+.hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 40px; }
 .hub-btn {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
   aspect-ratio: 1.55 / 1; border-radius: var(--r-sm); text-decoration: none; color: #fff;
@@ -43,6 +43,5 @@ html.has-bg body.hub { background-image: none; }
 
 @media (max-width: 760px) {
   .hub-grid { grid-template-columns: repeat(2, 1fr); }
-  .hub-grid .hub-btn:last-child { grid-column: 1 / -1; aspect-ratio: 3.2 / 1; }
   .hub-btn { font-size: 1.25rem; }
 }
