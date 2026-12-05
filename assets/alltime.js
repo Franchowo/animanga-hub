@@ -35,7 +35,7 @@
   // Las notas que se ven no son las mías: son una media ponderada
   $("about").innerHTML = `<b>About the scores:</b> the numbers shown are <b>not the scores I gave</b>. They are a weighted score,
     so that a single season with one high score doesn't jump above franchises that kept it up for many seasons.
-    Each franchise starts from the mean of my scores for its TV seasons (if it has none, all its entries count) and is pulled
+    Each franchise starts from the mean of my scores for its TV seasons (plus the odd movie or OVA I chose to count, like a final chapter; if it has no TV season, all its entries count) and is pulled
     towards my overall TV mean${ed.M ? ` (${fmt(ed.M)})` : ""}: the fewer seasons, the stronger the pull.
     <code>score = (n × mean + k × M) ÷ (n + k)</code>, with n = seasons counted, M = my overall mean${ed.k != null ? ` and k = ${ed.k}` : ""}.
     Open any entry to see my real scores.`;
@@ -48,7 +48,7 @@
   const membersHtml = g => `<ul class="at-members"><li class="at-real">My mean: <b>${fmt(g.mean)}</b> over ${g.counted} counted ${g.counted === 1 ? "entry" : "entries"} → weighted score <b>${fmt(g.score)}</b></li>${g.members.map(e => `<li${e.counted === false ? ' class="off" title="Not counted in the mean: only TV seasons count"' : ""}>
       <span class="sc" style="background:${colorFor(e.score)}">${e.score}</span>
       <a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a>
-      <small>${e.counted === false ? "not counted · " : ""}${esc(e.type || "")}${e.year ? " · " + e.year : ""}</small></li>`).join("")}</ul>`;
+      <small>${e.counted === false ? "not counted · " : e.exception ? "counted · " : ""}${esc(e.type || "")}${e.year ? " · " + e.year : ""}</small></li>`).join("")}</ul>`;
 
   // Podio: 1-3 grandes (2·1·3) y 4-10 debajo
   const card = (g, i) => `<details class="pd pd-${i + 1}">

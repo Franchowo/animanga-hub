@@ -17,6 +17,7 @@
   window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
 
   ({ entries, relations, data } = await AllTime.load());
+  data.include = data.include || {};
 
   // ---------- cálculo ----------
   function rebuild() {
@@ -167,8 +168,12 @@
       const split = data.pins[e.malId];
       const btn = split ? `<button type="button" class="btn" data-unsplit="${e.malId}">Undo split</button>`
         : g.count > 1 ? `<button type="button" class="btn" data-split="${e.malId}" title="Make it its own entry in the ranking">Split off</button>` : "";
+      // Excepción: una película, OVA, special… que sí cuenta para la nota (solo en franquicias con TV)
+      const cnt = !g.hasTV || e.type === "TV" ? ""
+        : e.exception ? `<button type="button" class="btn" data-uncount="${e.malId}" title="Stop counting it in the score">✓ Counts</button>`
+        : `<button type="button" class="btn" data-count="${e.malId}" title="Count it in the franchise score (exception)">+ Count it</button>`;
       return `<li${e.counted ? "" : ' class="off"'}><span class="sc" style="background:${e.counted ? colorFor(e.score) : "#b9b4b6"}">${e.score}</span>
-        <span><a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a> <small class="hint">${e.counted ? "" : "not counted · "}${esc(e.type || "")} ${e.year || ""}</small></span>${btn}</li>`;
+        <span><a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener">${esc(e.title)}</a> <small class="hint">${e.exception ? "counted (exception) · " : e.counted ? "" : "not counted · "}${esc(e.type || "")} ${e.year || ""}</small></span>${cnt}${btn}</li>`;
     }).join("");
     const merged = Object.keys(data.merges).filter(k => data.merges[k] === key);
     $("gd-merged").innerHTML = merged.length ? `<p class="hint">Merged into this one: ${merged.map(k =>
@@ -194,6 +199,9 @@
   });
   $("gd-members").addEventListener("click", e => {
     const s = e.target.dataset.split, u = e.target.dataset.unsplit;
+    const inc = e.target.dataset.count, exc = e.target.dataset.uncount;
+    if (inc) { data.include = { ...(data.include || {}), [inc]: true }; changed(); openGroup(cur); return; }
+    if (exc) { delete data.include[exc]; changed(); openGroup(cur); return; }
     if (s) { data.pins[s] = "s" + s; changed(); openGroup(cur); }
     if (u) { delete data.pins[u]; changed(); groups.has(cur) ? openGroup(cur) : $("gd").close(); }
   });
