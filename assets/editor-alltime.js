@@ -1,7 +1,7 @@
 (async function () {
   const $ = id => document.getElementById(id);
   const { esc, colorFor } = Hub;
-  let entries, relations, data, groups, M = 0, K = 0.5, ranked = [], unranked = [], moves = new Map(), dirty = false;
+  let entries, relations, data, groups, M = 0, K = 0.5, ranked = [], unranked = [], moves = new Map(), updates = [], dirty = false;
 
   const serverOk = await fetch("/api/ping", { method: "POST" }).then(r => r.ok).catch(() => false);
   if (!serverOk) {
@@ -18,6 +18,9 @@
 
   ({ entries, relations, data } = await AllTime.load());
   data.include = data.include || {};
+  const firstSeen = !data.seen;
+  data.seen = data.seen || {};
+  const byId = new Map(entries.map(e => [e.malId, e]));
 
   // ---------- cálculo ----------
   function rebuild() {
@@ -28,8 +31,32 @@
     ({ ranked, unranked } = AllTime.rank(groups, data.order));
     data.order = ranked.map(g => g.key);
     moves = AllTime.movement(ranked, data.versions.at(-1));
+    trackUpdates();
   }
   const changed = () => { setDirty(true); rebuild(); render(); };
+
+  // ---------- cambios en franquicias ya colocadas ----------
+  // data.seen guarda cada franquicia tal y como la revisaste: {clave: {m: {malId: nota}, s: nota ponderada}}.
+  // Si entra un anime nuevo, cambia una nota o sale una entry, aparece en "Franchise updates" hasta que la revisas.
+  const sig = g => ({ m: Object.fromEntries(g.members.map(e => [e.malId, e.score])), s: Math.round(g.score * 100) / 100 });
+  let baselined = false;
+  function trackUpdates() {
+    for (const k of Object.keys(data.seen)) if (!groups.has(k)) delete data.seen[k];
+    updates = [];
+    for (const g of ranked) {
+      const old = data.seen[g.key];
+      if (!old) { data.seen[g.key] = sig(g); baselined = true; continue; }   // recién colocada: punto de partida
+      const added = g.members.filter(e => !(e.malId in old.m));
+      const removed = Object.keys(old.m).map(Number).filter(id => !g.members.some(e => e.malId === id));
+      const rescored = g.members.filter(e => e.malId in old.m && old.m[e.malId] !== e.score);
+      if (!added.length && !removed.length && !rescored.length) continue;
+      const others = ranked.filter(r => r !== g);
+      updates.push({ g, old, added, removed, rescored, pos: ranked.indexOf(g) + 1, suggest: AllTime.suggest(others, g) + 1 });
+    }
+  }
+  function accept(...keys) { for (const k of keys) if (groups.has(k)) data.seen[k] = sig(groups.get(k)); }
+  // Cambios hechos por ti en la ventana de una franquicia: no hace falta avisar de ellos
+  function changedBy(...keys) { setDirty(true); rebuild(); accept(...keys); trackUpdates(); render(); }
 
   function moveTo(key, i) {
     const o = data.order.filter(k => k !== key);
@@ -45,7 +72,26 @@
   const img = g => `<span class="cv"><img src="${esc(g.cover)}" alt="" loading="lazy" style="${Hub.cropStyle(g.crop)}"></span>`;
   const sub = g => g.count > 1 ? `${g.count} entries` : esc(g.members[0].type || "");
 
+  function renderUpdates() {
+    $("upd-panel").hidden = !updates.length;
+    $("upd-count").textContent = updates.length;
+    $("upd").innerHTML = updates.map(u => {
+      const g = u.g, d = g.score - u.old.s;
+      const arrow = Math.abs(d) < 0.005 ? '<span class="mv same">score =</span>' : d > 0 ? `<span class="mv up">▲ ${fmt(d)}</span>` : `<span class="mv down">▼ ${fmt(-d)}</span>`;
+      const line = (sign, e, extra = "") => `<li>${sign} ${esc(e.title)} <small>${esc(e.type || "")} · ${e.score}${extra}${e.counted ? "" : " · not counted"}</small></li>`;
+      return `<li data-key="${esc(g.key)}">
+        <div class="upd-head">${img(g)}<span class="nm"><b title="${esc(g.name)}">${esc(g.name)}</b><small>#${u.pos} · ${fmt(u.old.s)} → ${fmt(g.score)}</small></span>${arrow}</div>
+        <ul class="upd-what">${u.added.map(e => line("＋", e)).join("")}${u.rescored.map(e => line("✎", e, ` (was ${u.old.m[e.malId]})`)).join("")}${u.removed.map(id => `<li>− ${esc(byId.get(id)?.title || "MAL #" + id)} <small>left the franchise</small></li>`).join("")}</ul>
+        <div class="btns" style="margin-top:6px">
+          ${u.suggest !== u.pos ? `<button type="button" class="btn" data-a="move" data-pos="${u.suggest}">Move to #${u.suggest}</button>` : ""}
+          <button type="button" class="btn" data-a="keep">Keep at #${u.pos}</button>
+          <button type="button" class="btn" data-a="edit" aria-label="Edit ${esc(g.name)}">✎</button>
+        </div></li>`;
+    }).join("");
+  }
+
   function render() {
+    renderUpdates();
     const last = data.versions.at(-1);
     const n = data.versions.length + 1;
     $("ed-status").innerHTML = last
@@ -70,7 +116,7 @@
 
     $("rk-count").textContent = `${ranked.length} ranked`;
     $("list").innerHTML = ranked.length ? ranked.map((g, i) => `${i === 10 ? '<li class="rk-cut">Podium ends here · rest of the ranking</li>' : ""}
-      <li class="rk-row${i < 10 ? " top10" : ""}" data-key="${esc(g.key)}">
+      <li class="rk-row${i < 10 ? " top10" : ""}${updates.some(u => u.g === g) ? " upd" : ""}" data-key="${esc(g.key)}">
         <span class="grip" title="Drag">⠿</span>
         <input class="pos" type="number" min="1" max="${ranked.length}" value="${i + 1}" aria-label="Position of ${esc(g.name)}">
         ${img(g)}
@@ -96,6 +142,15 @@
     $("rk-count").textContent = q ? `${shown} of ${ranked.length}` : `${ranked.length} ranked`;
   }
   $("q").addEventListener("input", filter);
+
+  $("upd").addEventListener("click", e => {
+    const b = e.target.closest("button[data-a]"); if (!b) return;
+    const key = b.closest("li[data-key]").dataset.key;
+    if (b.dataset.a === "edit") return openGroup(key);
+    accept(key);
+    if (b.dataset.a === "move") moveTo(key, Number(b.dataset.pos) - 1); else changed();
+  });
+  $("upd-all").addEventListener("click", () => { accept(...updates.map(u => u.g.key)); changed(); });
 
   // ---------- acciones de la lista ----------
   $("list").addEventListener("click", e => {
@@ -200,17 +255,17 @@
   $("gd-members").addEventListener("click", e => {
     const s = e.target.dataset.split, u = e.target.dataset.unsplit;
     const inc = e.target.dataset.count, exc = e.target.dataset.uncount;
-    if (inc) { data.include = { ...(data.include || {}), [inc]: true }; changed(); openGroup(cur); return; }
-    if (exc) { delete data.include[exc]; changed(); openGroup(cur); return; }
-    if (s) { data.pins[s] = "s" + s; changed(); openGroup(cur); }
-    if (u) { delete data.pins[u]; changed(); groups.has(cur) ? openGroup(cur) : $("gd").close(); }
+    if (inc) { data.include = { ...(data.include || {}), [inc]: true }; changedBy(cur); openGroup(cur); return; }
+    if (exc) { delete data.include[exc]; changedBy(cur); openGroup(cur); return; }
+    if (s) { data.pins[s] = "s" + s; changedBy(cur); openGroup(cur); }
+    if (u) { delete data.pins[u]; changedBy(cur); groups.has(cur) ? openGroup(cur) : $("gd").close(); }
   });
   $("gd-merged").addEventListener("click", e => {
     const k = e.target.dataset.unmerge; if (!k) return;
     delete data.merges[k];
     const i = data.order.indexOf(cur);
     if (i >= 0) data.order.splice(i + 1, 0, k);   // vuelve justo debajo
-    changed(); openGroup(cur);
+    changedBy(cur, k); openGroup(cur);
   });
   $("gd-merge-go").addEventListener("click", () => {
     const opts = new Map(JSON.parse($("gd").dataset.opts || "[]"));
@@ -220,7 +275,7 @@
     if (!confirm(`Merge "${from}" into "${to}"? It keeps the position of "${to}".`)) return;
     data.merges[cur] = dst;
     for (const k of Object.keys(data.merges)) if (data.merges[k] === cur) data.merges[k] = dst;
-    changed(); openGroup(dst);
+    changedBy(dst); openGroup(dst);
   });
 
   $("k").addEventListener("change", e => {
@@ -263,4 +318,6 @@
 
   rebuild();
   render();
+  // Primera vez (o franquicias recién colocadas): se guarda el punto de partida para poder avisar de cambios
+  if (baselined && serverOk) { setDirty(true); if (firstSeen) $("status").textContent = "Franchise tracking started · save to keep it"; }
 })();

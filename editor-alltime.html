@@ -41,6 +41,14 @@
     .rk-row button { border: 0; background: none; cursor: pointer; font-size: .9rem; padding: 3px 5px; color: var(--ink); border-radius: 4px; }
     .rk-row button:hover { background: #eee; }
     .rk-row.top10 { background: #fff8fb; }
+    .rk-row.upd { box-shadow: inset 4px 0 0 #f0a020; background: #fff7e8; }
+    .upd-panel { border: 2px solid #f0a020; }
+    .queue.upd > li { display: block; background: #fffaf0; }
+    .upd-head { display: flex; align-items: center; gap: 6px; }
+    .upd-head .nm small { display: block; color: var(--muted); }
+    .upd-what { list-style: none; margin: 6px 0 0; padding: 0 0 0 4px; font-size: .76rem; }
+    .upd-what li { padding: 1px 0; }
+    .upd-what small { color: var(--muted); }
     .rk-cut { font: 600 .7rem var(--body); color: var(--brand); text-transform: uppercase; letter-spacing: .6px; padding: 6px; background: #fdeef3; }
     .empty-note { padding: 20px; text-align: center; color: var(--muted); font-size: .9rem; }
     dialog.gd { border: 0; border-radius: var(--r-md); padding: 18px; width: min(560px, 94vw); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
@@ -84,6 +92,13 @@
 
     <div class="at-ed">
       <div class="at-side">
+        <section class="panel upd-panel" id="upd-panel" hidden>
+          <h2>Franchise updates <span class="tag" id="upd-count">0</span></h2>
+          <p class="hint" style="margin-top:0">A franchise you already ranked got a new entry, a score changed or an entry left it. Check whether it should move. The suggested spot comes from its new weighted score.</p>
+          <ul class="queue upd" id="upd"></ul>
+          <div class="btns"><button type="button" class="btn" id="upd-all">Mark all as reviewed</button></div>
+        </section>
+
         <section class="panel">
           <h2>Edition</h2>
           <div class="status-box" id="ed-status"></div>
