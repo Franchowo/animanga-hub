@@ -1,15 +1,15 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-03T18:46:39Z",
+ "syncedAt": "2026-12-05T01:48:42Z",
  "totals": {
-  "completed": 1029,
+  "completed": 1030,
   "mean": 6.51,
-  "episodes": 14574
+  "episodes": 14577
  },
  "manga": {
   "completed": 122,
   "mean": 6.58,
-  "chapters": 3463
+  "chapters": 3467
  },
  "entries": [
   {
@@ -19,7 +19,7 @@
    "year": 2026,
    "season": "Winter",
    "score": 9,
-   "malScore": 8.67,
+   "malScore": 8.66,
    "type": "TV",
    "episodes": 11,
    "genres": [
@@ -72,7 +72,7 @@
     "Bones Film"
    ],
    "cover": "https://cdn.myanimelist.net/images/anime/1273/156615l.jpg",
-   "finished": "2025-05-02",
+   "finished": "2026-05-02",
    "aired": "2026-05-02"
   },
   {
@@ -82,7 +82,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.22,
+   "malScore": 7.25,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -2145,7 +2145,7 @@
    "year": 2023,
    "season": "Fall",
    "score": 8,
-   "malScore": 7.05,
+   "malScore": 7.06,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -5046,7 +5046,7 @@
    "year": 2020,
    "season": "Fall",
    "score": 9,
-   "malScore": 7.95,
+   "malScore": 7.94,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -7585,7 +7585,7 @@
    "year": 2018,
    "season": "Summer",
    "score": 8,
-   "malScore": 6.74,
+   "malScore": 6.75,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -8539,7 +8539,7 @@
    "year": 2018,
    "season": "Summer",
    "score": 5,
-   "malScore": 6.7,
+   "malScore": 6.69,
    "type": "ONA",
    "episodes": 1,
    "genres": [
@@ -14161,7 +14161,7 @@
    "year": 2015,
    "season": "Fall",
    "score": 4,
-   "malScore": 5.49,
+   "malScore": 5.5,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -17076,6 +17076,28 @@
    "aired": "2012-05-26"
   },
   {
+   "malId": 8475,
+   "title": "Asura",
+   "titleEn": null,
+   "year": 2012,
+   "season": "Summer",
+   "score": 6,
+   "malScore": 6.97,
+   "type": "Movie",
+   "episodes": 1,
+   "genres": [
+    "Award Winning",
+    "Drama",
+    "Shounen"
+   ],
+   "studios": [
+    "Toei Animation"
+   ],
+   "cover": "https://cdn.myanimelist.net/images/anime/7/44289l.jpg",
+   "finished": "2026-12-05",
+   "aired": "2012-09-29"
+  },
+  {
    "malId": 11285,
    "title": "Black★Rock Shooter (TV)",
    "titleEn": "Black Rock Shooter",
@@ -18463,7 +18485,7 @@
    "year": 2009,
    "season": "Fall",
    "score": 7,
-   "malScore": 6.64,
+   "malScore": 6.63,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -19642,7 +19664,7 @@
    "year": 2006,
    "season": "Winter",
    "score": 8,
-   "malScore": 7.69,
+   "malScore": 7.68,
    "type": "Movie",
    "episodes": 1,
    "genres": [

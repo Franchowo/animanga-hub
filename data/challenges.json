@@ -9,12 +9,12 @@
    "entries": [
     {
      "year": 2026,
-     "status": "participant",
-     "done": 74,
+     "status": "completed",
+     "done": 75,
      "total": 75,
      "level": "Connoisseur Level",
      "color": "#2e9e47",
-     "badge": "assets/challenges/awc-2026.png",
+     "badge": "assets/challenges/awc-2026.png?v=1796435487714",
      "url": "https://myanimelist.net/forum/?topicid=2245806&msgid=73630362"
     },
     {
