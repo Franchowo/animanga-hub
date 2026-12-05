@@ -80,5 +80,17 @@
     $("list").innerHTML = list.length ? list.map(([g, i]) => row(g, i)).join("") : `<li class="at-none">${searching ? "Nothing found." : ""}</li>`;
   }
   $("q").addEventListener("input", draw);
+  // Solo un detalle abierto a la vez (los del podio flotan y se solaparían). "toggle" no burbujea: se escucha en captura.
+  document.addEventListener("toggle", e => {
+    if (!e.target.open) return;
+    for (const d of document.querySelectorAll("#podium details[open], #list details[open]")) if (d !== e.target) d.open = false;
+  }, true);
+  // Clic fuera o Escape cierran el detalle abierto del podio
+  document.addEventListener("click", e => {
+    for (const d of document.querySelectorAll("#podium details[open]")) if (!d.contains(e.target)) d.open = false;
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll("#podium details[open], #list details[open]").forEach(d => d.open = false);
+  });
   draw();
 })();
