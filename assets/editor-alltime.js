@@ -19,6 +19,7 @@
   ({ entries, relations, data } = await AllTime.load());
   data.include = data.include || {};
   data.exclude = data.exclude || {};
+  data.log = data.log || [];
   delete data.k;   // ya no se usa: la nota es la media ponderada hacia las mejores temporadas
   const firstSeen = !data.seen;
   data.seen = data.seen || {};
@@ -33,8 +34,27 @@
     data.order = ranked.map(g => g.key);
     moves = AllTime.movement(ranked, data.versions.at(-1));
     trackUpdates();
+    // Los cambios apuntados en esta sesión siguen su puesto hasta que guardas (por si lo recolocas después)
+    for (const it of sessionLog) { const p = data.order.indexOf(it.key); if (p >= 0) it.to = p + 1; }
   }
   const changed = () => { setDirty(true); rebuild(); render(); };
+
+  // ---------- últimos cambios (se muestran en la web) ----------
+  // data.log: [{d, t: "new"|"franchise", key, name, cover, crop, to, from?, added?: [títulos], s, s0?}], el más reciente primero
+  const sessionLog = [];
+  const LOG_MAX = 30;
+  function logChange(g, extra) {
+    const it = { d: new Date().toISOString().slice(0, 10), key: g.key, name: g.name, cover: g.cover, crop: g.crop || undefined,
+      s: Math.round(g.score * 100) / 100, ...extra };
+    // Un mismo anime solo aparece una vez por sesión: el último cambio sustituye al anterior
+    const old = sessionLog.findIndex(x => x.key === g.key);
+    if (old >= 0) { data.log.splice(data.log.indexOf(sessionLog[old]), 1); sessionLog.splice(old, 1); }
+    data.log.unshift(it); sessionLog.push(it);
+    data.log.length = Math.min(data.log.length, LOG_MAX);
+  }
+  function logUpdate(u, to) {
+    logChange(u.g, { t: "franchise", from: u.pos, to, s0: u.old.s, added: u.added.map(e => e.title) });
+  }
 
   // ---------- cambios en franquicias ya colocadas ----------
   // data.seen guarda cada franquicia tal y como la revisaste: {clave: {m: {malId: nota}, s: nota ponderada}}.
@@ -148,10 +168,15 @@
     const b = e.target.closest("button[data-a]"); if (!b) return;
     const key = b.closest("li[data-key]").dataset.key;
     if (b.dataset.a === "edit") return openGroup(key);
+    const u = updates.find(x => x.g.key === key);
     accept(key);
+    if (u) logUpdate(u, b.dataset.a === "move" ? Number(b.dataset.pos) : u.pos);
     if (b.dataset.a === "move") moveTo(key, Number(b.dataset.pos) - 1); else changed();
   });
-  $("upd-all").addEventListener("click", () => { accept(...updates.map(u => u.g.key)); changed(); });
+  $("upd-all").addEventListener("click", () => {
+    for (const u of updates) logUpdate(u, u.pos);
+    accept(...updates.map(u => u.g.key)); changed();
+  });
 
   // ---------- acciones de la lista ----------
   $("list").addEventListener("click", e => {
@@ -227,12 +252,16 @@
   $("queue").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     const key = b.closest("li").dataset.key;
-    if (b.dataset.a === "place") moveTo(key, Number(b.dataset.pos) - 1);
+    if (b.dataset.a === "place") {
+      if (ranked.length) logChange(groups.get(key), { t: "new", to: Number(b.dataset.pos) });   // no al montar el ranking desde cero
+      moveTo(key, Number(b.dataset.pos) - 1);
+    }
     if (b.dataset.a === "edit") openGroup(key);
   });
   $("place-all").addEventListener("click", () => {
-    const list = ranked.slice();
+    const list = ranked.slice(), fresh = ranked.length > 0;
     for (const g of unranked) list.splice(AllTime.suggest(list, g), 0, g);   // unranked ya va de mayor a menor media
+    if (fresh) for (const g of unranked) logChange(g, { t: "new", to: list.indexOf(g) + 1 });
     data.order = list.map(g => g.key);
     changed();
   });

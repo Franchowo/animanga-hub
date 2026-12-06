@@ -51,7 +51,7 @@
       <small>${e.counted === false ? "not counted · " : e.exception ? "counted · " : ""}${esc(e.type || "")}${e.year ? " · " + e.year : ""}</small></li>`).join("")}</ul>`;
 
   // Podio: 1-3 grandes (2·1·3) y 4-10 debajo
-  const card = (g, i) => `<details class="pd pd-${i + 1}">
+  const card = (g, i) => `<details class="pd pd-${i + 1}" data-key="${esc(g.key)}">
       <summary>
         <span class="pd-cover">${cover(g, i < 3 ? "220px" : "140px")}<span class="pd-rank">${i + 1}</span></span>
         <span class="pd-info"><b title="${esc(g.name)}">${esc(g.name)}</b>
@@ -75,7 +75,7 @@
   $("jump").innerHTML = total > 10 ? shown.map(t => `<a href="#tier-${t.id}" data-t="${t.id}">${t.chip}</a>`).join("") : "";
   const tierHead = t => `<li class="at-tier ${t.cls}" id="tier-${t.id}"><b>${t.name}</b><small>#${t.from}–${Math.min(t.to, total)}</small></li>`;
 
-  const row = (g, i) => `<li class="at-row ${tierOf(i).cls || ""}" data-i="${i}"><details>
+  const row = (g, i) => `<li class="at-row ${tierOf(i).cls || ""}" data-i="${i}" data-key="${esc(g.key)}"><details>
       <summary>
         <span class="at-pos">${i + 1}</span>
         <span class="at-mv">${AllTime.moveHtml(moves.get(g.key))}</span>
@@ -138,6 +138,39 @@
     scrollTo({ top: y, behavior: "smooth" });
   });
   $("q").addEventListener("input", draw);
+
+  // Últimos cambios: anime nuevos y franquicias con títulos nuevos (solo en la edición en curso)
+  const log = !ed.closedAt ? (data.log || []).filter(it => groups.has(it.key)).slice(0, 5) : [];
+  if (log.length) {
+    const day = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    const what = it => {
+      if (it.t === "new") return `<span class="mv new">NEW!</span> <span>entered at <b>#${it.to}</b></span>`;
+      const d = (it.from || it.to) - it.to;
+      const mv = d > 0 ? `<span class="mv up">▲${d}</span>` : d < 0 ? `<span class="mv down">▼${-d}</span>` : '<span class="mv same">=</span>';
+      const add = it.added?.length ? `+ ${esc(it.added[0])}${it.added.length > 1 ? ` and ${it.added.length - 1} more` : ""}` : "updated";
+      return `${mv} <span>${d ? `#${it.from} → <b>#${it.to}</b>` : `stays at <b>#${it.to}</b>`}</span><small class="lg-add">${add}</small>`;
+    };
+    const sc = it => it.s0 != null && Math.abs(it.s0 - it.s) >= 0.005
+      ? `<span class="lg-scores"><span class="lg-sc">${fmt(it.s0)} →</span>${scoreHtml({ score: it.s, mean: it.s, counted: 1 })}</span>` : scoreHtml({ score: it.s, mean: it.s, counted: 1 });
+    $("log").hidden = false;
+    $("log").innerHTML = `<h2 id="log-title">Latest changes</h2><ol class="lg-list">${log.map(it => `<li>
+        <button type="button" class="lg-item" data-key="${esc(it.key)}" title="Show it in the ranking">
+          <span class="at-cv">${cover(it, "48px")}</span>
+          <span class="lg-main"><b>${esc(groups.get(it.key)?.name || it.name)}</b><span class="lg-what">${what(it)}</span></span>
+          <span class="lg-side">${sc(it)}<small>${day(it.d)}</small></span>
+        </button></li>`).join("")}</ol>`;
+    $("log").addEventListener("click", e => {
+      const b = e.target.closest(".lg-item"); if (!b) return;
+      if ($("q").value) { $("q").value = ""; draw(); }
+      const el = document.querySelector(`#podium [data-key="${CSS.escape(b.dataset.key)}"], #list [data-key="${CSS.escape(b.dataset.key)}"]`);
+      if (!el) return;
+      const bars = (document.querySelector(".topbar")?.offsetHeight || 0) + $("jump").offsetHeight;
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY - bars - 60, behavior: "smooth" });
+      const d = el.matches("details") ? el : el.querySelector("details");
+      if (d) d.open = true;
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    });
+  }
   // Solo un detalle abierto a la vez (los del podio flotan y se solaparían). "toggle" no burbujea: se escucha en captura.
   document.addEventListener("toggle", e => {
     if (!e.target.open) return;
