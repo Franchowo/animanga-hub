@@ -91,6 +91,9 @@
     }).join("");
   }
 
+  // Dónde empieza cada tramo de la web pública (índice 0 de la primera fila del tramo)
+  const CUTS = { 10: "Podium ends · Elite #11–25", 25: "Top 50 · #26–50", 50: "Top 100 · #51–100", 100: "Top 200 · #101–200", 200: "The rest · #201+" };
+
   function render() {
     renderUpdates();
     const last = data.versions.at(-1);
@@ -113,7 +116,7 @@
     }).join("") : '<li style="background:#effaf1;border-color:#cfe9d4">Everything is ranked ✓</li>';
 
     $("rk-count").textContent = `${ranked.length} ranked`;
-    $("list").innerHTML = ranked.length ? ranked.map((g, i) => `${i === 10 ? '<li class="rk-cut">Podium ends here · rest of the ranking</li>' : ""}
+    $("list").innerHTML = ranked.length ? ranked.map((g, i) => `${CUTS[i] ? `<li class="rk-cut">${CUTS[i]}</li>` : ""}
       <li class="rk-row${i < 10 ? " top10" : ""}${updates.some(u => u.g === g) ? " upd" : ""}" data-key="${esc(g.key)}">
         <span class="grip" title="Drag">⠿</span>
         <input class="pos" type="number" min="1" max="${ranked.length}" value="${i + 1}" aria-label="Position of ${esc(g.name)}">
@@ -136,7 +139,7 @@
       const ok = !q || Hub.matches({ title: g.name, malTitle: g.members.map(e => e.title).join(" "), titleEn: g.members.map(e => e.titleEn || "").join(" ") }, q);
       li.hidden = !ok; if (ok) shown++;
     }
-    const cut = $("list").querySelector(".rk-cut"); if (cut) cut.hidden = !!q;
+    for (const cut of $("list").querySelectorAll(".rk-cut")) cut.hidden = !!q;
     $("rk-count").textContent = q ? `${shown} of ${ranked.length}` : `${ranked.length} ranked`;
   }
   $("q").addEventListener("input", filter);

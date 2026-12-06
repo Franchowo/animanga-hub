@@ -61,7 +61,21 @@
   $("podium").innerHTML = `<div class="pd-top">${[1, 0, 2].filter(i => top[i]).map(i => card(top[i], i)).join("")}</div>
     <div class="pd-next">${top.slice(3).map((g, k) => card(g, k + 3)).join("")}</div>`;
 
-  const row = (g, i) => `<li class="at-row" data-i="${i}"><details>
+  // Tramos del ranking: cabecera fija mientras recorres cada uno, número de puesto con su estilo y chips para saltar
+  const TIERS = [
+    { id: "top10", from: 1, to: 10, name: "Top 10", chip: "Top 10" },
+    { id: "elite", from: 11, to: 25, name: "Elite", chip: "11–25", cls: "t25" },
+    { id: "top50", from: 26, to: 50, name: "Top 50", chip: "26–50", cls: "t50" },
+    { id: "top100", from: 51, to: 100, name: "Top 100", chip: "Top 100", cls: "t100" },
+    { id: "top200", from: 101, to: 200, name: "Top 200", chip: "Top 200", cls: "t200" },
+    { id: "rest", from: 201, to: Infinity, name: "The rest", chip: "201+", cls: "trest" }
+  ];
+  const tierOf = i => TIERS.find(t => i + 1 >= t.from && i + 1 <= t.to);
+  const shown = TIERS.filter(t => t.from <= total);
+  $("jump").innerHTML = total > 10 ? shown.map(t => `<a href="#tier-${t.id}" data-t="${t.id}">${t.chip}</a>`).join("") : "";
+  const tierHead = t => `<li class="at-tier ${t.cls}" id="tier-${t.id}"><b>${t.name}</b><small>#${t.from}–${Math.min(t.to, total)}</small></li>`;
+
+  const row = (g, i) => `<li class="at-row ${tierOf(i).cls || ""}" data-i="${i}"><details>
       <summary>
         <span class="at-pos">${i + 1}</span>
         <span class="at-mv">${AllTime.moveHtml(moves.get(g.key))}</span>
@@ -77,8 +91,52 @@
     const list = ed.items.map((g, i) => [g, i]).filter(([g, i]) => searching
       ? Hub.matches({ title: g.name, malTitle: g.members.map(e => e.title).join(" "), titleEn: g.members.map(e => e.titleEn || "").join(" ") }, q)
       : i >= 10);
-    $("list").innerHTML = list.length ? list.map(([g, i]) => row(g, i)).join("") : `<li class="at-none">${searching ? "Nothing found." : ""}</li>`;
+    let html = "", last = null;
+    for (const [g, i] of list) {
+      const t = tierOf(i);
+      if (!searching && t !== last) { html += tierHead(t); last = t; }
+      html += row(g, i);
+    }
+    $("list").innerHTML = html || `<li class="at-none">${searching ? "Nothing found." : ""}</li>`;
+    $("jump").hidden = searching;
+    sticky();
   }
+
+  // Altura de las barras fijas (cambia si los chips ocupan dos líneas en el móvil)
+  function sticky() {
+    const top = document.querySelector(".topbar")?.offsetHeight || 0;
+    document.documentElement.style.setProperty("--at-top", top + "px");
+    document.documentElement.style.setProperty("--at-jump", ($("jump").hidden ? 0 : $("jump").offsetHeight) + "px");
+    activeChip();
+  }
+  addEventListener("resize", sticky);
+  // Chip del tramo que estás viendo
+  function activeChip() {
+    const line = ($("jump").getBoundingClientRect().bottom || 0) + 8;
+    let cur = "top10";
+    for (const h of document.querySelectorAll(".at-tier")) if (h.getBoundingClientRect().top <= line) cur = h.id.slice(5);
+    if ($("podium").getBoundingClientRect().bottom > line + 40) cur = "top10";
+    for (const a of $("jump").querySelectorAll("a")) {
+      const on = a.dataset.t === cur, was = a.classList.contains("on");
+      a.classList.toggle("on", on);
+      // En el móvil los chips van en una fila deslizable: mantener visible el activo (sin mover la página)
+      if (on && !was) { const j = $("jump"); j.scrollLeft = a.offsetLeft - (j.clientWidth - a.offsetWidth) / 2; }
+    }
+  }
+  addEventListener("scroll", activeChip, { passive: true });
+  $("jump").addEventListener("click", e => {
+    const a = e.target.closest("a[data-t]"); if (!a) return;
+    e.preventDefault();
+    const bars = (document.querySelector(".topbar")?.offsetHeight || 0) + $("jump").offsetHeight;
+    let y;
+    if (a.dataset.t === "top10") y = $("podium").getBoundingClientRect().top + scrollY - bars - 6;
+    else {
+      // Una cabecera fija informa de su posición pegada, no de la real: se mide desde la primera fila del tramo
+      const head = document.getElementById("tier-" + a.dataset.t), first = head.nextElementSibling;
+      y = first.getBoundingClientRect().top + scrollY - head.offsetHeight - bars;
+    }
+    scrollTo({ top: y, behavior: "smooth" });
+  });
   $("q").addEventListener("input", draw);
   // Solo un detalle abierto a la vez (los del podio flotan y se solaparían). "toggle" no burbujea: se escucha en captura.
   document.addEventListener("toggle", e => {
