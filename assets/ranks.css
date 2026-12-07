@@ -59,8 +59,10 @@
 }
 .cover-card .frame { display: block; aspect-ratio: 1; overflow: hidden; background: #ddd; }
 .cover-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter .15s ease; }
-.cover-card .bar { display: flex; gap: 1px; justify-content: center; padding: 4px 0 2px; }
-.cover-card .bar i { width: 8%; max-width: 9px; aspect-ratio: 1; }
+/* Hueco de 2px: con 1px, a zoom del navegador o escala de Windows distintos de 100 % el hueco
+   queda en menos de un píxel, no se dibuja y los cuadritos se funden en una barra. */
+.cover-card .bar { display: flex; gap: 2px; justify-content: center; padding: 4px 0 2px; }
+.cover-card .bar i { width: 7.5%; max-width: 8px; aspect-ratio: 1; flex-shrink: 0; }
 .cover-card .tip {
   position: absolute; left: 10px; right: 10px; bottom: 22px; padding: 6px 8px;
   background: rgba(0,0,0,.82); color: #fff; font-size: .72rem; line-height: 1.3;
