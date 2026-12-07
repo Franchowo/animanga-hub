@@ -78,6 +78,7 @@
     <div class="offline" id="offline" hidden>
       Read-only view. To edit, double-click <b>Open AniManga Editor</b> on your Desktop.
     </div>
+    <div id="kind" style="margin-bottom:16px"></div>
 
     <section class="panel">
       <h2>Year banner</h2>
@@ -89,7 +90,7 @@
         <label>Vertical <input type="range" id="banner-y" min="0" max="100"></label>
         <button type="button" class="btn" id="banner-center">Reset framing</button>
       </div>
-      <h3 class="sub-h">Pick a banner from this year's anime <small id="pick-count"></small></h3>
+      <h3 class="sub-h" id="pick-head">Pick a banner from this year's anime <small id="pick-count"></small></h3>
       <div class="banner-pick" id="banner-pick"></div>
       <div class="row">
         <label>Or your own image URL <input type="url" id="banner-url" placeholder="https://…"></label>
@@ -122,7 +123,7 @@
       <div class="fields">
         <label>Zoom <input type="range" id="crop-zoom" min="1" max="3" step="0.01"></label>
         <label>Displayed title <input type="text" id="f-title"></label>
-        <label>Year (airing) <input type="number" id="f-year" min="1900" max="2100"></label>
+        <label><span id="f-year-label">Year (airing)</span> <input type="number" id="f-year" min="1900" max="2100"></label>
         <label>Alternative cover (URL) <input type="url" id="f-cover" placeholder="empty = MAL cover"></label>
         <label class="inline"><input type="checkbox" id="f-hidden"> Hide on the website</label>
         <a id="f-mal" target="_blank" rel="noopener">View on MyAnimeList ↗</a>

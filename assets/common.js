@@ -63,7 +63,7 @@ window.Hub = (function () {
   }
 
   // Une la lista de MAL con tus ajustes manuales (overrides.json).
-  // Con kind "manga" usa la lista de manga; los ajustes del editor (por id de anime) no se le aplican.
+  // Con kind "manga" usa la lista de manga y sus propios ajustes del editor.
   async function load(kind = "anime") {
     const [mal, ov] = await Promise.all([
       getJson("data/mal.json"),
@@ -72,12 +72,22 @@ window.Hub = (function () {
     ov.years = ov.years || {};
     ov.entries = ov.entries || {};
     if (kind === "manga") {
-      const overrides = { years: ov.mangaYears || {}, entries: {} };
-      const entries = merge({ entries: mal.mangaEntries || [] }, overrides).map(e => ({ ...e, kind: "manga" }));
-      return { mal, overrides, entries };
+      const overrides = kindOverrides(ov, "manga");
+      return { mal, overrides, entries: mergeKind(mal, overrides, "manga") };
     }
     return { mal, overrides: ov, entries: merge(mal, ov) };
   }
+  // Ajustes del editor de un tipo: los de manga van en overrides.json → mangaYears / mangaEntries
+  // (los ids de manga y de anime coinciden a veces). Devuelve los mismos objetos: editarlos edita el archivo.
+  function kindOverrides(ov, kind) {
+    if (kind !== "manga") return ov;
+    ov.mangaYears = ov.mangaYears || {};
+    ov.mangaEntries = ov.mangaEntries || {};
+    return { years: ov.mangaYears, entries: ov.mangaEntries };
+  }
+  const mergeKind = (mal, kov, kind) => kind === "manga"
+    ? merge({ entries: mal.mangaEntries || [] }, kov).map(e => ({ ...e, kind: "manga" }))
+    : merge(mal, kov);
 
   function merge(mal, ov) {
     return mal.entries.filter(e => e.score > 0).map(e => {
@@ -226,5 +236,5 @@ window.Hub = (function () {
     return { mal, ms, list, entries, total: entries.length };
   }
 
-  return { KINDS, kind, K, withKind, kindSwitch, msImage, loadBanners, frameStyle, yearTop3, yearBanner, MS_COLORS, msColor, loadMilestones, SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
+  return { kindOverrides, mergeKind, KINDS, kind, K, withKind, kindSwitch, msImage, loadBanners, frameStyle, yearTop3, yearBanner, MS_COLORS, msColor, loadMilestones, SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
 })();

@@ -1,12 +1,23 @@
 (async function () {
   const $ = id => document.getElementById(id);
   const { esc } = Hub;
-  let mal, ov, entries, year, current = null, dirty = false;
+  // Anime o manga (?t=manga). ovFile es overrides.json entero; ov, la parte del tipo elegido
+  // (los mismos objetos: editar ov edita ovFile, que es lo que se guarda).
+  const K = Hub.K(), manga = K.kind === "manga";
+  let mal, ovFile, ov, entries, year, current = null, dirty = false;
+  const remerge = () => Hub.mergeKind(mal, ov, K.kind);
+  Hub.kindSwitch($("kind"), "Anime or manga");
+  $("f-year-label").textContent = manga ? "Year (publication)" : "Year (airing)";
+  // AniList no tiene banners para manga: solo portada difuminada o tu propia imagen
+  if (manga) { $("pick-head").style.display = "none"; $("banner-pick").style.display = "none"; }
 
   // ---------- carga ----------
   async function loadAll() {
-    const d = await Hub.load();
-    mal = d.mal; ov = d.overrides; entries = d.entries;
+    const [m, o] = await Promise.all([Hub.getJson("data/mal.json"), Hub.getJson("data/overrides.json", { years: {}, entries: {} })]);
+    mal = m; ovFile = o;
+    ovFile.years = ovFile.years || {}; ovFile.entries = ovFile.entries || {};
+    ov = Hub.kindOverrides(ovFile, K.kind);
+    entries = remerge();
   }
   await loadAll();
 
@@ -36,7 +47,7 @@
   }
   $("year-select").addEventListener("change", e => {
     year = Number(e.target.value);
-    history.replaceState(null, "", `?y=${year}`);
+    history.replaceState(null, "", Hub.withKind(`?y=${year}`));
     renderAll();
   });
 
@@ -51,13 +62,13 @@
     if (value === undefined || value === null || value === "" || value === false) delete o[key];
     else o[key] = value;
     cleanEntry(id);
-    entries = Hub.merge(mal, ov);
+    entries = remerge();
     setDirty(true);
   }
   function yearOv() { return ov.years[year] || (ov.years[year] = {}); }
 
   // ---------- banner ----------
-  const banners = await Hub.loadBanners();
+  const banners = manga ? {} : await Hub.loadBanners();   // los de AniList son por id de anime
   const yearList = () => entries.filter(e => e.year === year && !e.hidden);
   function cleanYear() {
     if (ov.years[year] && !Object.keys(ov.years[year]).length) delete ov.years[year];
@@ -75,7 +86,7 @@
       custom: "Using your own image.",
       anime: `Using the AniList banner of ${bn.anime?.title}.`,
       auto: `Automatic: AniList banner of ${bn.anime?.title} (your Top 3). Pick another below or upload your own.`,
-      cover: "Automatic: blurred cover of your favourite (no AniList banner available)."
+      cover: `Automatic: blurred cover of your favourite${manga ? "" : " (no AniList banner available)"}.`
     }[bn.kind] + " Drag the image to reposition it.";
     $("banner-x").value = bn.x; $("banner-y").value = bn.y; $("banner-zoom").value = bn.zoom;
     return bn;
@@ -148,7 +159,8 @@
     if (!f) return;
     if (!serverOk) { alert("Open the editor through the local server to upload images."); return; }
     $("status").textContent = "Uploading…";
-    const r = await fetch(`/api/banner/${year}`, { method: "POST", headers: { "Content-Type": f.type }, body: f }).then(r => r.json());
+    const url = manga ? `/api/upload/banners/manga-${year}` : `/api/banner/${year}`;
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": f.type }, body: f }).then(r => r.json());
     e.target.value = "";
     if (!r.ok) { alert(r.error); setDirty(dirty); return; }
     const yo = yearOv();
@@ -194,7 +206,7 @@
     const b = e.target.closest("[data-id]");
     if (b) openDialog(Number(b.dataset.id));
   });
-  function renderAll() { renderBanner(); renderPodium(); renderGrid(); $("view").href = `year.html?y=${year}`; }
+  function renderAll() { renderBanner(); renderPodium(); renderGrid(); $("view").href = Hub.withKind(`year.html?y=${year}`); }
 
   // ---------- diálogo de recorte ----------
   const dlg = $("dlg"), box = $("crop-box"), cimg = $("crop-img");
@@ -212,7 +224,7 @@
     $("f-year").value = e.year;
     $("f-cover").value = ov.entries[id]?.cover || "";
     $("f-hidden").checked = e.hidden;
-    $("f-mal").href = Hub.malUrl(id);
+    $("f-mal").href = Hub.malUrl(id, K.kind);
     paintCrop();
     renderGrid();
     dlg.showModal();
@@ -261,7 +273,7 @@
   $("f-hidden").addEventListener("change", e => setField(current, "hidden", e.target.checked));
   $("dlg-reset").addEventListener("click", () => {
     delete ov.entries[current];
-    entries = Hub.merge(mal, ov);
+    entries = remerge();
     setDirty(true);
     openDialog(current);
   });
@@ -269,7 +281,7 @@
   // ---------- guardar / sincronizar ----------
   async function save() {
     $("status").textContent = "Saving…";
-    const r = await fetch("/api/overrides", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ov) })
+    const r = await fetch("/api/overrides", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ovFile) })
       .then(r => r.json()).catch(err => ({ ok: false, error: String(err) }));
     if (!r.ok) { $("status").textContent = "Error: " + r.error; return false; }
     setDirty(false);
@@ -299,9 +311,9 @@
     $("sync").disabled = false;
     if (!r.ok) { $("status").textContent = "Error: " + r.error; return; }
     mal = await Hub.getJson("data/mal.json");
-    entries = Hub.merge(mal, ov);
+    entries = remerge();
     fillYears(); renderAll();
-    $("status").textContent = `Synced: ${mal.entries.length} anime` + (dirty ? " · unsaved changes" : "");
+    $("status").textContent = `Synced: ${mal.entries.length} anime · ${(mal.mangaEntries || []).length} manga` + (dirty ? " · unsaved changes" : "");
   });
 
   fillYears();
