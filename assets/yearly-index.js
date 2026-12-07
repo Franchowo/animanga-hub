@@ -1,7 +1,14 @@
 (async function () {
   const { esc, colorFor } = Hub;
+  const K = Hub.K(), N = K.noun, link = y => Hub.withKind(`year.html?y=${y}`);
+  Hub.kindSwitch(document.getElementById("kind"), "Anime or manga");
+  document.getElementById("tl-title").textContent = `${N[0].toUpperCase() + N.slice(1)} per year`;
+  document.getElementById("foot-note").textContent = `year = ${K.year} · only scored ${N}`;
+  document.getElementById("mal-link").href = `https://myanimelist.net/${K.list}/Franchowo`;
+  const gqIn = document.getElementById("gq");
+  gqIn.setAttribute("aria-label", `Search ${N} in all years`);
   let data;
-  try { data = await Hub.load(); } catch {
+  try { data = await Hub.load(K.kind); } catch {
     document.getElementById("decades").innerHTML = '<p class="error">Could not load the data.</p>';
     return;
   }
@@ -19,12 +26,12 @@
   const tens = all.filter(e => e.score === 10).length;
   const when = new Date(data.mal.syncedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("overview").innerHTML = `
-    <div class="ov"><b>${all.length}</b><span>anime scored</span></div>
+    <div class="ov"><b>${all.length}</b><span>${N} scored</span></div>
     <div class="ov"><b>${years.length}</b><span>years · ${years[years.length - 1]}–${years[0]}</span></div>
     <div class="ov"><b>${mean(all).toFixed(2)}</b><span>overall mean</span></div>
     <div class="ov"><b style="color:${colorFor(10)}">${tens}</b><span>perfect 10s</span></div>
-    <a class="ov" href="year.html?y=${busiest}"><b style="color:${yearColor(busiest)}">${busiest}</b><span>busiest year · ${byYear.get(busiest).length}</span></a>
-    <a class="ov" href="year.html?y=${bestYear}"><b style="color:${yearColor(bestYear)}">${bestYear}</b><span>best year · mean ${mean(byYear.get(bestYear)).toFixed(2)}</span></a>
+    <a class="ov" href="${link(busiest)}"><b style="color:${yearColor(busiest)}">${busiest}</b><span>busiest year · ${byYear.get(busiest).length}</span></a>
+    <a class="ov" href="${link(bestYear)}"><b style="color:${yearColor(bestYear)}">${bestYear}</b><span>best year · mean ${mean(byYear.get(bestYear)).toFixed(2)}</span></a>
     <p class="synced">Updated ${when}</p>`;
 
   // Línea temporal (de más antiguo a más reciente, con huecos para años sin anime)
@@ -35,8 +42,8 @@
     const list = byYear.get(y);
     if (!list) { bars += `<span class="tl-gap" title="${y}: none"></span>`; continue; }
     const m = mean(list);
-    bars += `<a href="year.html?y=${y}" class="tl-bar" style="height:${Math.max(4, list.length / max * 100)}%;background:${colorFor(Math.round(m))}"
-      title="${y}: ${list.length} anime · mean ${m.toFixed(2)}" aria-label="${y}, ${list.length} anime"></a>`;
+    bars += `<a href="${link(y)}" class="tl-bar" style="height:${Math.max(4, list.length / max * 100)}%;background:${colorFor(Math.round(m))}"
+      title="${y}: ${list.length} ${N} · mean ${m.toFixed(2)}" aria-label="${y}, ${list.length} ${N}"></a>`;
   }
   document.getElementById("timeline").innerHTML = bars +
     `<span class="tl-axis"><i>${first}</i><i>${last}</i></span>`;
@@ -54,11 +61,11 @@
     const counts = Array.from({ length: 10 }, (_, k) => list.filter(e => e.score === 10 - k).length);
     const dist = counts.map((c, k) => c ? `<i style="flex:${c};background:${colorFor(10 - k)}"></i>` : "").join("");
     const m = mean(list);
-    return `<a class="ycard n${covers.length}" href="year.html?y=${y}" style="--yc:${yearColor(y)}">
+    return `<a class="ycard n${covers.length}" href="${link(y)}" style="--yc:${yearColor(y)}">
       <span class="mosaic">${covers.map(e => Hub.coverImg(e, "(max-width: 600px) 25vw, 140px")).join("")}</span>
       <span class="ycard-body">
         <b class="ycard-year">${y}</b>
-        <span class="ycard-meta">${list.length} anime · mean <b style="color:${colorFor(Math.round(m))}">${m.toFixed(2)}</b></span>
+        <span class="ycard-meta">${list.length} ${N} · mean <b style="color:${colorFor(Math.round(m))}">${m.toFixed(2)}</b></span>
         <span class="ycard-top" title="${esc(covers[0].title)}">★ ${esc(covers[0].title)}</span>
       </span>
       <span class="ycard-dist" aria-hidden="true">${dist}</span>
@@ -66,7 +73,7 @@
   };
   document.getElementById("decades").innerHTML = [...decades].map(([d, ys]) => `
     <section class="decade" aria-labelledby="d${d}">
-      <h2 id="d${d}"><span>${d}s</span><small>${ys.reduce((s, y) => s + byYear.get(y).length, 0)} anime</small></h2>
+      <h2 id="d${d}"><span>${d}s</span><small>${ys.reduce((s, y) => s + byYear.get(y).length, 0)} ${N}</small></h2>
       <div class="ycards">${ys.map(card).join("")}</div>
     </section>`).join("");
 
@@ -94,7 +101,7 @@
         <button type="button" class="clear" id="clear">Clear</button>
       </div>
       ${hits.length ? `<div class="grid-rule"></div><div class="cover-grid">${hits.slice(0, LIMIT).map(e => Hub.cardHtml(e, { showYear: true })).join("")}</div>`
-        : '<p class="no-results">No anime found. Try another title or genre.</p>'}`;
+        : `<p class="no-results">No ${N} found. Try another title or genre.</p>`}`;
     document.getElementById("clear").onclick = () => { gq.value = ""; gg.value = ""; search(); gq.focus(); };
   };
   gq.addEventListener("input", search);

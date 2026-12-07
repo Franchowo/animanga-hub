@@ -40,11 +40,11 @@ window.Challenges = (function () {
     const done = all.filter(e => e.status === "completed").length;
     const open = all.filter(e => e.status !== "completed").length;
     const sum = u => all.filter(e => e.unit === u).reduce((s, e) => s + (e.done || 0), 0);
+    const units = ["anime", "manga"].filter(u => data.groups.some(g => (g.unit || "anime") === u));
     return `
       <div class="ov"><b style="color:#1d7a34">${done}</b><span>challenges completed</span></div>
       <div class="ov"><b style="color:#0b6aa2">${open}</b><span>in progress</span></div>
-      <div class="ov"><b>${sum("anime")}</b><span>anime for challenges</span></div>
-      <div class="ov"><b>${sum("manga")}</b><span>manga for challenges</span></div>`;
+      ${units.map(u => `<div class="ov"><b>${sum(u)}</b><span>${u} for challenges</span></div>`).join("")}`;
   }
 
   async function page() {
@@ -54,8 +54,13 @@ window.Challenges = (function () {
     try { data = await Hub.getJson("data/challenges.json"); } catch {
       groupsEl.innerHTML = '<p class="error">Could not load the data.</p>'; return;
     }
-    document.getElementById("stats").innerHTML = statsHtml(data);
-    groupsEl.innerHTML = data.groups.map(groupHtml).join("");
+    // Selector Anime | Manga: cada grupo de retos es de un tipo ("unit")
+    const kind = Hub.kind();
+    Hub.kindSwitch(document.getElementById("kind"), "Challenge type");
+    const shown = { ...data, groups: data.groups.filter(g => (g.unit || "anime") === kind) };
+    document.getElementById("stats").innerHTML = statsHtml(shown);
+    groupsEl.innerHTML = shown.groups.length ? shown.groups.map(groupHtml).join("")
+      : `<p class="no-results">No ${kind} challenges yet.</p>`;
   }
   page();
 

@@ -9,7 +9,35 @@ window.Hub = (function () {
   const YEAR_COLORS = ["#ff8c4b", "#ff69c4", "#38b6ff", "#7ed957"]; // naranja, rosa, azul, verde
 
   const colorFor = s => SCORE_COLORS[Math.round(s)] || NO_SCORE;
-  const malUrl = id => "https://myanimelist.net/anime/" + id;
+  const malUrl = (id, kind = "anime") => `https://myanimelist.net/${kind}/${id}`;
+
+  // ---------- Anime / manga ----------
+  // Las secciones con selector leen el tipo de ?t=manga (sin parámetro: anime).
+  const KINDS = {
+    anime: { kind: "anime", noun: "anime", unit: "episodes", done: "watched", year: "airing year", list: "animelist" },
+    manga: { kind: "manga", noun: "manga", unit: "chapters", done: "read", year: "publication year", list: "mangalist" }
+  };
+  const kind = () => new URLSearchParams(location.search).get("t") === "manga" ? "manga" : "anime";
+  const K = () => KINDS[kind()];
+  // Añade ?t=manga a un enlace interno cuando toca (anime es el valor por defecto)
+  const withKind = (href, k = kind()) => k === "manga" ? href + (href.includes("?") ? "&" : "?") + "t=manga" : href;
+  // Selector Anime | Manga: cambia ?t= y vuelve a cargar la página (los enlaces se pueden compartir)
+  function kindSwitch(el, label = "Show") {
+    if (!el) return;
+    const cur = kind();
+    el.classList.add("kind-switch");
+    el.setAttribute("role", "group");
+    el.setAttribute("aria-label", label);
+    el.innerHTML = ["anime", "manga"].map(k =>
+      `<button type="button" data-kind="${k}" aria-pressed="${k === cur}">${k === "anime" ? "Anime" : "Manga"}</button>`).join("");
+    el.addEventListener("click", ev => {
+      const b = ev.target.closest("button[data-kind]");
+      if (!b || b.dataset.kind === cur) return;
+      const u = new URL(location.href);
+      if (b.dataset.kind === "manga") u.searchParams.set("t", "manga"); else u.searchParams.delete("t");
+      location.href = u.href;
+    });
+  }
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const byTitle = (a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
@@ -35,13 +63,19 @@ window.Hub = (function () {
   }
 
   // Une la lista de MAL con tus ajustes manuales (overrides.json).
-  async function load() {
+  // Con kind "manga" usa la lista de manga; los ajustes del editor (por id de anime) no se le aplican.
+  async function load(kind = "anime") {
     const [mal, ov] = await Promise.all([
       getJson("data/mal.json"),
       getJson("data/overrides.json", { years: {}, entries: {} })
     ]);
     ov.years = ov.years || {};
     ov.entries = ov.entries || {};
+    if (kind === "manga") {
+      const overrides = { years: ov.mangaYears || {}, entries: {} };
+      const entries = merge({ entries: mal.mangaEntries || [] }, overrides).map(e => ({ ...e, kind: "manga" }));
+      return { mal, overrides, entries };
+    }
     return { mal, overrides: ov, entries: merge(mal, ov) };
   }
 
@@ -109,7 +143,7 @@ window.Hub = (function () {
     const label = `${e.title}, ${e.score ? "score " + e.score : "not scored"}`;
     const tag = link ? "a" : "button";
     const attrs = link
-      ? `href="${malUrl(e.malId)}" target="_blank" rel="noopener"`
+      ? `href="${malUrl(e.malId, e.kind)}" target="_blank" rel="noopener"`
       : `type="button" data-id="${e.malId}"`;
     return `<${tag} class="cover-card ${extraClass}" ${attrs} style="--c:${col}" aria-label="${esc(label)}">
       ${showYear ? `<span class="year-badge">${e.year}</span>` : ""}
@@ -164,13 +198,19 @@ window.Hub = (function () {
     return { src, kind, x: m.imageX ?? def[0], y: m.imageY ?? def[1], zoom: m.imageZoom ?? 1, hasBanner: !!banners[m.malId] };
   }
 
-  async function loadMilestones() {
-    const [mal, ms, banners] = await Promise.all([
+  // Con kind "manga" usa la lista de manga y milestones.json → "manga" (sin banners de AniList:
+  // esos van por id de anime y los ids de manga coinciden con otros).
+  async function loadMilestones(kind = "anime") {
+    const [mal, file, animeBanners] = await Promise.all([
       getJson("data/mal.json"),
       getJson("data/milestones.json", { banner: null, milestones: [] }),
       loadBanners()
     ]);
-    const byId = new Map(mal.entries.map(e => [e.malId, e]));
+    const manga = kind === "manga";
+    const entries = manga ? mal.mangaEntries || [] : mal.entries;
+    const ms = manga ? { banner: null, milestones: [], ...file.manga } : file;
+    const banners = manga ? {} : animeBanners;
+    const byId = new Map(entries.map(e => [e.malId, e]));
     const list = ms.milestones.map(m => {
       const e = byId.get(m.malId) || {};
       return {
@@ -183,8 +223,8 @@ window.Hub = (function () {
         img: msImage(m, e, banners)
       };
     }).sort((a, b) => a.n - b.n);
-    return { mal, ms, list, total: mal.entries.length };
+    return { mal, ms, list, entries, total: entries.length };
   }
 
-  return { msImage, loadBanners, frameStyle, yearTop3, yearBanner, MS_COLORS, msColor, loadMilestones, SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
+  return { KINDS, kind, K, withKind, kindSwitch, msImage, loadBanners, frameStyle, yearTop3, yearBanner, MS_COLORS, msColor, loadMilestones, SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };
 })();

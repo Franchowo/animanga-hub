@@ -1,11 +1,18 @@
 (async function () {
   const { esc, colorFor, msColor } = Hub;
+  const K = Hub.K(), N = K.noun;
+  Hub.kindSwitch(document.getElementById("kind"), "Anime or manga");
+  document.getElementById("journey-title").textContent = `My ${N} journey`;
+  document.getElementById("journey-legend").textContent = `${N} completed over time · dots = milestones`;
+  document.getElementById("ms-journey").setAttribute("aria-label", `${N} completed over time`);
+  document.getElementById("foot-noun").textContent = N;
+  document.getElementById("mal-link").href = `https://myanimelist.net/${K.list}/Franchowo`;
   let data;
-  try { data = await Hub.loadMilestones(); } catch {
+  try { data = await Hub.loadMilestones(K.kind); } catch {
     document.getElementById("main").innerHTML = '<p class="error">Could not load the data.</p>';
     return;
   }
-  const { mal, ms, list, total } = data;
+  const { ms, list, entries, total } = data;
   const STEP = 50;
   const DAY = 86400000;
   const toDate = s => s ? new Date(s + "T12:00:00") : null;
@@ -39,7 +46,7 @@
   const next = (Math.floor(total / STEP) + 1) * STEP;
   const prevMs = next - STEP;
   const since = Date.now() - 180 * DAY;
-  const recent = mal.entries.filter(e => e.finished && toDate(e.finished) >= since).length;
+  const recent = entries.filter(e => e.finished && toDate(e.finished) >= since).length;
   const perDay = recent / 180;
   const eta = perDay > 0 ? new Date(Date.now() + (next - total) / perDay * DAY) : null;
   const pct = ((total - prevMs) / STEP) * 100;
@@ -50,7 +57,7 @@
       <div class="ms-bar" role="progressbar" aria-valuemin="${prevMs}" aria-valuemax="${next}" aria-valuenow="${total}" aria-label="Progress to milestone ${next}">
         <i style="width:${pct}%;background:${msColor(next)}"></i>
       </div>
-      <div class="ms-next-eta">${eta ? `At my recent pace (${(perDay * 30.4).toFixed(1)} anime/month) I'll reach it around <b>${eta.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</b>` : "No recent activity to estimate a date"}</div>
+      <div class="ms-next-eta">${eta ? `At my recent pace (${(perDay * 30.4).toFixed(1)} ${N}/month) I'll reach it around <b>${eta.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</b>` : "No recent activity to estimate a date"}</div>
     </div>`;
 
   // Estadísticas
@@ -67,7 +74,7 @@
 
   // Gráfica acumulada: los completados sin fecha (sobre todo los antiguos) se suman al principio
   (function chart() {
-    const dated = mal.entries.filter(e => e.finished).map(e => toDate(e.finished).getTime()).sort((a, b) => a - b);
+    const dated = entries.filter(e => e.finished).map(e => toDate(e.finished).getTime()).sort((a, b) => a - b);
     if (dated.length < 2) return;
     const offset = total - dated.length;
     const x0 = dated[0], x1 = Date.now();
@@ -79,7 +86,8 @@
     d += `L${X(x1).toFixed(1)},${Y(total).toFixed(1)}`;
     const area = `${d}L${X(x1).toFixed(1)},${Y(0)}L${X(x0).toFixed(1)},${Y(0)}Z`;
     let grid = "";
-    for (let v = 0; v <= Math.max(total, next); v += 250) {
+    const top = Math.max(total, next), gstep = top > 600 ? 250 : top > 200 ? 50 : 25;
+    for (let v = 0; v <= top; v += gstep) {
       grid += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${P.l - 8}" y="${Y(v) + 4}" class="yl">${v}</text>`;
     }
     const y0 = new Date(x0).getFullYear(), y1 = new Date(x1).getFullYear();
@@ -91,7 +99,7 @@
     const dots = list.filter(m => m.date).map(m =>
       `<circle cx="${X(toDate(m.date).getTime()).toFixed(1)}" cy="${Y(m.n).toFixed(1)}" r="5" fill="${msColor(m.n)}"><title>#${m.n} · ${esc(m.title)} · ${fmtDate(m.date)}</title></circle>`).join("");
     document.getElementById("ms-chart").innerHTML =
-      `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative anime completed, reaching ${total}">
+      `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative ${N} completed, reaching ${total}">
         ${grid}<path d="${area}" class="area"/><path d="${d}" class="line"/>${dots}
       </svg>`;
   })();
@@ -100,7 +108,7 @@
   const tile = (m, side) => {
     const c = msColor(m.n);
     const img = m.img.src ? `<img src="${esc(m.img.src)}" alt="" loading="lazy" style="${Hub.frameStyle(m.img.x, m.img.y, m.img.zoom)}">` : "";
-    return `<a class="ms-tile ${side}" href="${Hub.malUrl(m.malId)}" target="_blank" rel="noopener" style="--mc:${c}"
+    return `<a class="ms-tile ${side}" href="${Hub.malUrl(m.malId, K.kind)}" target="_blank" rel="noopener" style="--mc:${c}"
         aria-label="Milestone ${m.n}: ${esc(m.title)}">
       <span class="ms-img">${img}</span>
       <span class="ms-badge"><b>${m.n}</b></span>

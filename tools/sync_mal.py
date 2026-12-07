@@ -3,9 +3,11 @@
 Uso:  python tools/sync_mal.py [usuario]
 Se guardan todos los completados (los que no tienen nota, con score 0: Yearly Ranks los ignora,
 Milestones sí los cuenta). El año es el de emisión (temporada de MAL, o el año de inicio si MAL
-no tiene temporada, p. ej. películas y OVAs).
+no tiene temporada, p. ej. películas y OVAs). Los manga completados van en "mangaEntries", con el
+año de inicio de publicación.
 
-También detecta hitos nuevos (cada 50 completados) y los apunta en data/milestones.json.
+También detecta hitos nuevos (cada 50 completados) y los apunta en data/milestones.json
+(los de manga, en su apartado "manga").
 """
 import json
 import re
@@ -50,7 +52,11 @@ def air_year(e):
     season = e.get("anime_season") or {}
     if season.get("year"):
         return int(season["year"])
-    s = e.get("anime_start_date_string") or ""
+    return start_year(e.get("anime_start_date_string"))
+
+
+def start_year(s):
+    s = s or ""
     m = re.search(r"(\d{2})$", s)
     if m:
         yy = int(m.group(1))
@@ -68,7 +74,7 @@ def iso_date(s):
     return f"{year}-{mo}-{d}"
 
 
-def detect_milestones(raw, old_ids, total):
+def detect_milestones(raw, old_ids, total, kind="anime"):
     """Apunta los hitos que se han cruzado desde la última sincronización.
 
     Los hitos pasados no se pueden deducir de las fechas (faltan fechas antiguas), así que solo se
@@ -78,10 +84,11 @@ def detect_milestones(raw, old_ids, total):
     if not MILESTONES.exists() or not old_ids:
         return []
     data = json.loads(MILESTONES.read_text(encoding="utf-8"))
-    have = {m["n"] for m in data["milestones"]}
+    box = data if kind == "anime" else data.setdefault("manga", {"banner": None, "milestones": []})
+    have = {m["n"] for m in box["milestones"]}
     last = max(have, default=0)
     prev = len(old_ids)
-    fresh = [e for e in raw if e.get("status") == COMPLETED and e["anime_id"] not in old_ids]
+    fresh = [e for e in raw if e.get("status") == COMPLETED and e[f"{kind}_id"] not in old_ids]
     fresh.sort(key=lambda e: (iso_date(e.get("finish_date_string")) or "9999", e.get("updated_at") or 0))
     added = []
     n = (prev // STEP + 1) * STEP
@@ -89,11 +96,11 @@ def detect_milestones(raw, old_ids, total):
         k = n - prev - 1
         if n > last and n not in have and 0 <= k < len(fresh):
             e = fresh[k]
-            data["milestones"].append({"n": n, "malId": e["anime_id"], "auto": True})
-            added.append((n, e["anime_title"]))
+            box["milestones"].append({"n": n, "malId": e[f"{kind}_id"], "auto": True})
+            added.append((n, e[f"{kind}_title"]))
         n += STEP
     if added:
-        data["milestones"].sort(key=lambda m: m["n"])
+        box["milestones"].sort(key=lambda m: m["n"])
         MILESTONES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     return added
 
@@ -130,6 +137,23 @@ def main():
         "episodes": sum(e.get("num_watched_episodes") or 0 for e in raw),
     }
     manga_raw = fetch_all(USER, "manga")
+    manga_entries = [{
+        "malId": e["manga_id"],
+        "title": str(e.get("manga_title")),
+        "titleEn": str(e["manga_english"]) if e.get("manga_english") else None,
+        "year": start_year(e.get("manga_start_date_string")),
+        "score": e.get("score") or 0,
+        "malScore": e.get("manga_score_val") or None,
+        "type": e.get("manga_media_type_string"),
+        "chapters": e.get("manga_num_chapters") or None,
+        "volumes": e.get("manga_num_volumes") or None,
+        "genres": [g["name"] for g in (e.get("genres") or []) + (e.get("demographics") or [])],
+        "magazines": [m["name"] for m in e.get("manga_magazines") or []],
+        "cover": big_cover(e.get("manga_image_path")),
+        "finished": iso_date(e.get("finish_date_string")),
+        "published": iso_date(e.get("manga_start_date_string")),
+    } for e in manga_raw if e.get("status") == COMPLETED]
+    manga_entries.sort(key=lambda x: (-(x["year"] or 0), x["title"].lower()))
     m_scored = [e["score"] for e in manga_raw if e.get("score")]
     manga = {
         "completed": sum(1 for e in manga_raw if e.get("status") == COMPLETED),
@@ -139,19 +163,22 @@ def main():
 
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     added = detect_milestones(raw, {x["malId"] for x in old.get("entries", [])}, len(entries))
+    added_m = detect_milestones(manga_raw, {x["malId"] for x in old.get("mangaEntries", [])}, len(manga_entries), "manga")
     for n, title in added:
         print(f"New milestone #{n}: {title}")
+    for n, title in added_m:
+        print(f"New manga milestone #{n}: {title}")
 
     # Evita commits inútiles: solo reescribe si cambia tu lista (no la nota media de MAL),
     # o una vez por semana para refrescar las notas de la comunidad.
-    if old and not added and "--force" not in sys.argv:
+    if old and not added and not added_m and "--force" not in sys.argv:
         mine = lambda lst: [{k: v for k, v in x.items() if k != "malScore"} for x in lst]
         try:
             age_days = (time.time() - time.mktime(time.strptime(old["syncedAt"][:19], "%Y-%m-%dT%H:%M:%S"))) / 86400
         except (KeyError, ValueError):
             age_days = 999
         same_counts = old.get("totals", {}).get("completed") == totals["completed"] and old.get("manga", {}).get("completed") == manga["completed"]
-        if mine(old.get("entries", [])) == mine(entries) and same_counts and age_days < 7:
+        if mine(old.get("entries", [])) == mine(entries) and mine(old.get("mangaEntries", [])) == mine(manga_entries) and same_counts and age_days < 7:
             print(f"No changes in your list ({len(entries)} anime); nothing written.")
             fetch_banners()
             close_years()
@@ -164,6 +191,7 @@ def main():
         "totals": totals,
         "manga": manga,
         "entries": entries,
+        "mangaEntries": manga_entries,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     no_year = sum(1 for x in entries if not x["year"])
     print(f"{len(raw)} in list, {len(entries)} completed ({sum(1 for x in entries if x['score'])} scored) -> {OUT}  (no year: {no_year})")

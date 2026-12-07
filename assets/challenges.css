@@ -2,7 +2,7 @@
 .title-box.ch-title { border-top-color: var(--blue); border-bottom-color: var(--blue); border-left-color: var(--green); border-right-color: var(--green); }
 .ch-wrap { max-width: 1000px; }
 .ch-lead { text-align: center; color: var(--ink); max-width: 640px; margin: 12px auto 0; }
-.ch-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 0; }
+.ch-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 0; }
 
 .ch-group { margin-top: 34px; }
 .ch-banner { display: block; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; border-radius: var(--r-md); box-shadow: 0 6px 20px rgba(0, 0, 0, .1); background: #eee; }
@@ -40,7 +40,7 @@
 .ch-link { font-size: .78rem; color: var(--ink); margin-left: auto; }
 
 @media (max-width: 640px) {
-  .ch-stats { grid-template-columns: repeat(2, 1fr); }
+  .ch-stats { grid-template-columns: repeat(3, 1fr); }
   .ch-entry { grid-template-columns: 1fr; gap: 10px; padding: 10px; }
   .ch-badge { width: 100%; max-width: 230px; }
   .ch-link { margin-left: 0; }

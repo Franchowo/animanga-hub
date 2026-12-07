@@ -66,3 +66,16 @@ img { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Selector Anime | Manga (Challenges, Yearly Ranks, Milestones) */
+.kind-switch {
+  display: flex; width: max-content; margin: 16px auto 0; padding: 4px; gap: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+.kind-switch button {
+  font: 600 .9rem var(--body); padding: 6px 22px; border-radius: var(--r-pill); cursor: pointer;
+  border: 0; background: transparent; color: var(--ink);
+}
+.kind-switch button:hover { background: rgba(0, 0, 0, .05); }
+.kind-switch button[aria-pressed="true"] { background: var(--dark); color: #fff; cursor: default; }

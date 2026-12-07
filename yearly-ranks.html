@@ -17,6 +17,7 @@
 
   <main class="wrap">
     <header class="title-box"><h1>Yearly Ranks</h1></header>
+    <div id="kind"></div>
 
     <div class="global-search" role="search">
       <input type="search" id="gq" class="search" placeholder="Search all years…" aria-label="Search anime in all years" autocomplete="off">
@@ -27,7 +28,7 @@
     <div id="browse">
     <section class="overview" id="overview" aria-label="Overview"></section>
     <section class="timeline-box" aria-label="Anime per year">
-      <div class="timeline-head"><span>Anime per year</span><span class="legend-mini">bar colour = my mean score that year</span></div>
+      <div class="timeline-head"><span id="tl-title">Anime per year</span><span class="legend-mini">bar colour = my mean score that year</span></div>
       <div class="timeline" id="timeline"></div>
     </section>
 
@@ -35,7 +36,7 @@
     </div>
   </main>
 
-  <footer class="footer">Data from <a href="https://myanimelist.net/animelist/Franchowo" target="_blank" rel="noopener">MyAnimeList</a> · year = airing year · only scored anime</footer>
+  <footer class="footer">Data from <a id="mal-link" href="https://myanimelist.net/animelist/Franchowo" target="_blank" rel="noopener">MyAnimeList</a> · <span id="foot-note">year = airing year · only scored anime</span></footer>
 
   <script src="assets/common.js"></script>
   <script src="assets/yearly-index.js"></script>
