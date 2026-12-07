@@ -79,11 +79,39 @@
   // Cambios hechos por ti en la ventana de una franquicia: no hace falta avisar de ellos
   function changedBy(...keys) { setDirty(true); rebuild(); accept(...keys); trackUpdates(); render(); }
 
+  // ---------- regla: el ranking va de mayor a menor nota ponderada ----------
+  // Un anime no puede quedar por encima de otro con más nota ni por debajo de otro con menos.
+  // Se compara la nota tal y como se ve (2 decimales): con la misma nota, el orden es libre.
+  const pts = key => Math.round(groups.get(key).score * 100);
+  // Puestos (desde 1) en los que puede ir `key` sin romper el orden, colocado entre `others`
+  function allowedRange(others, key) {
+    const s = pts(key);
+    let lo = 0, hi = others.length;
+    while (lo < others.length && pts(others[lo]) > s) lo++;
+    hi = lo;
+    while (hi < others.length && pts(others[hi]) >= s) hi++;
+    return [lo + 1, hi + 1];
+  }
+  // null si `key` está bien colocado en `order`; si no, el aviso que se muestra
+  function orderError(order, key) {
+    const i = order.indexOf(key), others = order.filter(k => k !== key);
+    const [lo, hi] = allowedRange(others, key);
+    if (i + 1 >= lo && i + 1 <= hi) return null;
+    const g = groups.get(key), name = k => `"${groups.get(k).name}" (${fmt(groups.get(k).score)})`;
+    const why = i + 1 < lo ? `It would be above ${name(others[i])}, which has a higher score.`
+      : `It would be below ${name(others[i - 1])}, which has a lower score.`;
+    const where = lo === hi ? `#${lo}` : `#${lo}–#${hi}`;
+    return `"${g.name}" (${fmt(g.score)}) can't go to #${i + 1}.\n\n${why}\n\nWith its score it can only go at ${where}.`;
+  }
+
   function moveTo(key, i) {
     const o = data.order.filter(k => k !== key);
     o.splice(Math.max(0, Math.min(i, o.length)), 0, key);
+    const err = orderError(o, key);
+    if (err) { alert(err); render(); return false; }
     data.order = o;
     changed();
+    return true;
   }
 
   // ---------- pintar ----------
@@ -105,7 +133,7 @@
         <ul class="upd-what">${u.added.map(e => line("＋", e)).join("")}${u.rescored.map(e => line("✎", e, ` (was ${u.old.m[e.malId]})`)).join("")}${u.removed.map(id => `<li>− ${esc(byId.get(id)?.title || "MAL #" + id)} <small>left the franchise</small></li>`).join("")}</ul>
         <div class="btns" style="margin-top:6px">
           ${u.suggest !== u.pos ? `<button type="button" class="btn" data-a="move" data-pos="${u.suggest}">Move to #${u.suggest}</button>` : ""}
-          <button type="button" class="btn" data-a="keep">Keep at #${u.pos}</button>
+          ${orderError(data.order, g.key) ? `<span class="hint">Its new score doesn't fit at #${u.pos}</span>` : `<button type="button" class="btn" data-a="keep">Keep at #${u.pos}</button>`}
           <button type="button" class="btn" data-a="edit" aria-label="Edit ${esc(g.name)}">✎</button>
         </div></li>`;
     }).join("");
@@ -169,11 +197,18 @@
     const key = b.closest("li[data-key]").dataset.key;
     if (b.dataset.a === "edit") return openGroup(key);
     const u = updates.find(x => x.g.key === key);
+    if (b.dataset.a === "move") {
+      const o = data.order.filter(k => k !== key); o.splice(Number(b.dataset.pos) - 1, 0, key);
+      const err = orderError(o, key); if (err) return alert(err);
+    } else { const err = orderError(data.order, key); if (err) return alert(err); }
     accept(key);
     if (u) logUpdate(u, b.dataset.a === "move" ? Number(b.dataset.pos) : u.pos);
     if (b.dataset.a === "move") moveTo(key, Number(b.dataset.pos) - 1); else changed();
   });
   $("upd-all").addEventListener("click", () => {
+    const bad = updates.filter(u => orderError(data.order, u.g.key));
+    if (bad.length) return alert("These no longer fit where they are with their new score. Move them first:\n\n"
+      + bad.map(u => `#${u.pos} ${u.g.name} (${fmt(u.g.score)})`).join("\n"));
     for (const u of updates) logUpdate(u, u.pos);
     accept(...updates.map(u => u.g.key)); changed();
   });
@@ -240,9 +275,10 @@
     const { row, ph, tag, timer } = drag;
     clearInterval(timer);
     tag.remove(); row.classList.remove("lifted"); row.removeAttribute("style");
-    if (commit) ph.replaceWith(row); else ph.remove();
+    const key = row.dataset.key, before = [...$("list").querySelectorAll(".rk-row:not(.lifted), .rk-ph")].indexOf(ph);
+    ph.remove();
     drag = null;
-    if (commit) { data.order = [...$("list").querySelectorAll(".rk-row")].map(li => li.dataset.key); changed(); }
+    if (commit && before !== data.order.indexOf(key)) moveTo(key, before);
   }
   $("list").addEventListener("pointerup", e => { if (drag && e.pointerId === drag.id) endDrag(true); });
   $("list").addEventListener("pointercancel", () => endDrag(false));
