@@ -12,7 +12,7 @@ window.Hub = (function () {
   const malUrl = (id, kind = "anime") => `https://myanimelist.net/${kind}/${id}`;
 
   // ---------- Anime / manga ----------
-  // Las secciones con selector leen el tipo de ?t=manga (sin parámetro: anime).
+  // Challenges y Yearly Ranks leen el tipo de ?t=manga (sin parámetro: anime).
   const KINDS = {
     anime: { kind: "anime", noun: "anime", unit: "episodes", done: "watched", year: "airing year", list: "animelist" },
     manga: { kind: "manga", noun: "manga", unit: "chapters", done: "read", year: "publication year", list: "mangalist" }
@@ -209,19 +209,13 @@ window.Hub = (function () {
     return { src, kind, x: m.imageX ?? def[0], y: m.imageY ?? def[1], zoom: m.imageZoom ?? 1, hasBanner: !!banners[m.malId] };
   }
 
-  // Con kind "manga" usa la lista de manga y milestones.json → "manga" (sin banners de AniList:
-  // esos van por id de anime y los ids de manga coinciden con otros).
-  async function loadMilestones(kind = "anime") {
-    const [mal, file, animeBanners] = await Promise.all([
+  async function loadMilestones() {
+    const [mal, ms, banners] = await Promise.all([
       getJson("data/mal.json"),
       getJson("data/milestones.json", { banner: null, milestones: [] }),
       loadBanners()
     ]);
-    const manga = kind === "manga";
-    const entries = manga ? mal.mangaEntries || [] : mal.entries;
-    const ms = manga ? { banner: null, milestones: [], ...file.manga } : file;
-    const banners = manga ? {} : animeBanners;
-    const byId = new Map(entries.map(e => [e.malId, e]));
+    const byId = new Map(mal.entries.map(e => [e.malId, e]));
     const list = ms.milestones.map(m => {
       const e = byId.get(m.malId) || {};
       return {
@@ -234,7 +228,7 @@ window.Hub = (function () {
         img: msImage(m, e, banners)
       };
     }).sort((a, b) => a.n - b.n);
-    return { mal, ms, list, entries, total: entries.length };
+    return { mal, ms, list, total: mal.entries.length };
   }
 
   return { kindOverrides, mergeKind, KINDS, kind, K, withKind, kindSwitch, msImage, loadBanners, frameStyle, yearTop3, yearBanner, MS_COLORS, msColor, loadMilestones, SCORE_COLORS, YEAR_COLORS, colorFor, malUrl, esc, byTitle, matches, getJson, load, merge, groupByYear, cropStyle, coverImg, scoreBar, cardHtml };

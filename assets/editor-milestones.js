@@ -1,21 +1,13 @@
 (async function () {
   const $ = id => document.getElementById(id);
   const { esc, msColor } = Hub;
-  // Anime o manga (?t=manga): los hitos de manga van en milestones.json → "manga"
-  const K = Hub.K(), manga = K.kind === "manga", N = K.noun;
-  Hub.kindSwitch($("kind"), "Anime or manga milestones");
-  $("view").href = Hub.withKind("milestones.html");
-  document.querySelectorAll(".noun").forEach(el => { el.textContent = N; });
-  const [mal, msFile] = await Promise.all([
+  const [mal, ms] = await Promise.all([
     Hub.getJson("data/mal.json"),
     Hub.getJson("data/milestones.json", { banner: null, milestones: [] })
   ]);
-  const ms = manga ? (msFile.manga = { banner: null, milestones: [], ...msFile.manga }) : msFile;
-  const entries = manga ? mal.mangaEntries || [] : mal.entries;
-  const banners = manga ? {} : await Hub.loadBanners();   // los banners de AniList son por id de anime
-  const fileName = name => manga ? `manga-${name}` : name;
-  const byId = new Map(entries.map(e => [e.malId, e]));
-  const byTitle = new Map(entries.map(e => [e.title.toLowerCase(), e]));
+  const banners = await Hub.loadBanners();
+  const byId = new Map(mal.entries.map(e => [e.malId, e]));
+  const byTitle = new Map(mal.entries.map(e => [e.title.toLowerCase(), e]));
   let dirty = false;
 
   const serverOk = await fetch("/api/ping", { method: "POST" }).then(r => r.ok).catch(() => false);
@@ -27,7 +19,7 @@
   }
   window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
 
-  $("anime-list").innerHTML = [...entries].sort(Hub.byTitle).map(e => `<option value="${esc(e.title)}">`).join("");
+  $("anime-list").innerHTML = [...mal.entries].sort(Hub.byTitle).map(e => `<option value="${esc(e.title)}">`).join("");
 
   async function upload(kind, name, file) {
     if (!serverOk) { alert("Open the editor through the local server to upload images."); return null; }
@@ -50,7 +42,7 @@
   $("banner-file").addEventListener("change", async e => {
     const f = e.target.files[0]; e.target.value = "";
     if (!f) return;
-    const path = await upload("milestones", fileName("header"), f);
+    const path = await upload("milestones", "header", f);
     if (path) { ms.banner = path; $("banner-url").value = ""; $("banner-url").placeholder = "Uploaded: " + path; setDirty(true); }
   });
 
@@ -62,7 +54,7 @@
     return `<div class="ms-tile left" style="--mc:${msColor(m.n)}" title="Drag to reposition">
       <span class="ms-img">${im.src ? `<img src="${esc(im.src)}" alt="" style="${Hub.frameStyle(im.x, im.y, im.zoom)}">` : ""}</span>
       <span class="ms-badge"><b>${m.n}</b></span>
-      <span class="ms-info"><b>${esc(m.title || e.title || "Pick a title")}</b><span>${esc(m.date || e.finished || "Date unknown")}</span></span>
+      <span class="ms-info"><b>${esc(m.title || e.title || "Pick an anime")}</b><span>${esc(m.date || e.finished || "Date unknown")}</span></span>
     </div>`;
   }
   function render() {
@@ -75,7 +67,7 @@
         <div class="preview">${tileHtml(m)}</div>
         <div class="fields">
           <label>#<input type="number" data-f="n" value="${m.n}" min="1" step="1"></label>
-          <label>${manga ? "Manga" : "Anime"} <input type="text" data-f="anime" list="anime-list" value="${e ? esc(e.title) : ""}" placeholder="Type a title…" class="${e ? "" : "bad"}"></label>
+          <label>Anime <input type="text" data-f="anime" list="anime-list" value="${e ? esc(e.title) : ""}" placeholder="Type a title…" class="${e ? "" : "bad"}"></label>
           <label>Date <input type="date" data-f="date" value="${m.date || ""}" title="Empty = MAL finish date${e?.finished ? " (" + e.finished + ")" : ""}"></label>
           <div class="wide">
             <label>Image
@@ -95,7 +87,7 @@
             <label>↕ <input type="range" data-f="imageY" min="0" max="100" value="${im.y}"></label>
             <button type="button" class="btn" data-f="reframe">Reset framing</button>
             ${m.auto ? '<span class="tag">auto</span>' : ""}
-            ${e ? `<a href="${Hub.malUrl(e.malId, K.kind)}" target="_blank" rel="noopener" style="font-size:.8rem">MAL ↗</a>` : ""}
+            ${e ? `<a href="${Hub.malUrl(e.malId)}" target="_blank" rel="noopener" style="font-size:.8rem">MAL ↗</a>` : ""}
             <button type="button" class="btn danger" data-f="remove">Remove</button>
           </div>
         </div>
@@ -167,7 +159,7 @@
     if (f === "file") {
       const file = ev.target.files[0]; ev.target.value = "";
       if (!file) return;
-      const path = await upload("milestones", fileName(String(m.n)), file);
+      const path = await upload("milestones", String(m.n), file);
       if (!path) return;
       m.image = path; resetFrame(m); setDirty(true); render(); return;
     }
@@ -194,9 +186,9 @@
   // ---------- guardar / publicar ----------
   async function save() {
     const missing = ms.milestones.filter(m => !byId.has(m.malId));
-    if (missing.length) { alert(`Pick ${manga ? "a manga" : "an anime"} for milestone #${missing.map(m => m.n).join(", #")} first.`); return false; }
+    if (missing.length) { alert(`Pick an anime for milestone #${missing.map(m => m.n).join(", #")} first.`); return false; }
     $("status").textContent = "Saving…";
-    const r = await fetch("/api/milestones", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msFile) })
+    const r = await fetch("/api/milestones", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ms) })
       .then(r => r.json()).catch(err => ({ ok: false, error: String(err) }));
     if (!r.ok) { $("status").textContent = "Error: " + r.error; return false; }
     setDirty(false); $("status").textContent = "Saved ✓";

@@ -6,8 +6,7 @@ Milestones sí los cuenta). El año es el de emisión (temporada de MAL, o el a�
 no tiene temporada, p. ej. películas y OVAs). Los manga completados van en "mangaEntries", con el
 año de inicio de publicación.
 
-También detecta hitos nuevos (cada 50 completados) y los apunta en data/milestones.json
-(los de manga, en su apartado "manga").
+También detecta hitos nuevos de anime (cada 50 completados) y los apunta en data/milestones.json.
 """
 import json
 import re
@@ -74,7 +73,7 @@ def iso_date(s):
     return f"{year}-{mo}-{d}"
 
 
-def detect_milestones(raw, old_ids, total, kind="anime"):
+def detect_milestones(raw, old_ids, total):
     """Apunta los hitos que se han cruzado desde la última sincronización.
 
     Los hitos pasados no se pueden deducir de las fechas (faltan fechas antiguas), así que solo se
@@ -84,11 +83,10 @@ def detect_milestones(raw, old_ids, total, kind="anime"):
     if not MILESTONES.exists() or not old_ids:
         return []
     data = json.loads(MILESTONES.read_text(encoding="utf-8"))
-    box = data if kind == "anime" else data.setdefault("manga", {"banner": None, "milestones": []})
-    have = {m["n"] for m in box["milestones"]}
+    have = {m["n"] for m in data["milestones"]}
     last = max(have, default=0)
     prev = len(old_ids)
-    fresh = [e for e in raw if e.get("status") == COMPLETED and e[f"{kind}_id"] not in old_ids]
+    fresh = [e for e in raw if e.get("status") == COMPLETED and e["anime_id"] not in old_ids]
     fresh.sort(key=lambda e: (iso_date(e.get("finish_date_string")) or "9999", e.get("updated_at") or 0))
     added = []
     n = (prev // STEP + 1) * STEP
@@ -96,11 +94,11 @@ def detect_milestones(raw, old_ids, total, kind="anime"):
         k = n - prev - 1
         if n > last and n not in have and 0 <= k < len(fresh):
             e = fresh[k]
-            box["milestones"].append({"n": n, "malId": e[f"{kind}_id"], "auto": True})
-            added.append((n, e[f"{kind}_title"]))
+            data["milestones"].append({"n": n, "malId": e["anime_id"], "auto": True})
+            added.append((n, e["anime_title"]))
         n += STEP
     if added:
-        box["milestones"].sort(key=lambda m: m["n"])
+        data["milestones"].sort(key=lambda m: m["n"])
         MILESTONES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     return added
 
@@ -163,15 +161,12 @@ def main():
 
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     added = detect_milestones(raw, {x["malId"] for x in old.get("entries", [])}, len(entries))
-    added_m = detect_milestones(manga_raw, {x["malId"] for x in old.get("mangaEntries", [])}, len(manga_entries), "manga")
     for n, title in added:
         print(f"New milestone #{n}: {title}")
-    for n, title in added_m:
-        print(f"New manga milestone #{n}: {title}")
 
     # Evita commits inútiles: solo reescribe si cambia tu lista (no la nota media de MAL),
     # o una vez por semana para refrescar las notas de la comunidad.
-    if old and not added and not added_m and "--force" not in sys.argv:
+    if old and not added and "--force" not in sys.argv:
         mine = lambda lst: [{k: v for k, v in x.items() if k != "malScore"} for x in lst]
         try:
             age_days = (time.time() - time.mktime(time.strptime(old["syncedAt"][:19], "%Y-%m-%dT%H:%M:%S"))) / 86400

@@ -67,7 +67,7 @@ img { max-width: 100%; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Selector Anime | Manga (Challenges, Yearly Ranks, Milestones) */
+/* Selector Anime | Manga (Challenges, Yearly Ranks) */
 .kind-switch {
   display: flex; width: max-content; margin: 16px auto 0; padding: 4px; gap: 4px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill);

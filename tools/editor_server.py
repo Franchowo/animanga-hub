@@ -155,16 +155,10 @@ class Handler(SimpleHTTPRequestHandler):
                 data = json.loads(self._body())
                 if not isinstance(data, dict) or not isinstance(data.get("milestones"), list):
                     raise ValueError("Invalid format")
-                boxes = [data]
-                if data.get("manga") is not None:  # hitos de manga
-                    if not isinstance(data["manga"], dict) or not isinstance(data["manga"].get("milestones"), list):
-                        raise ValueError("Invalid format")
-                    boxes.append(data["manga"])
-                for box in boxes:
-                    for m in box["milestones"]:
-                        if not isinstance(m.get("n"), int) or not isinstance(m.get("malId"), int):
-                            raise ValueError("Each milestone needs a number and a title")
-                    box["milestones"].sort(key=lambda m: m["n"])
+                for m in data["milestones"]:
+                    if not isinstance(m.get("n"), int) or not isinstance(m.get("malId"), int):
+                        raise ValueError("Each milestone needs a number and an anime")
+                data["milestones"].sort(key=lambda m: m["n"])
                 MILESTONES.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
                 return self._json(200, {"ok": True})
 
