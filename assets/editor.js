@@ -111,7 +111,8 @@
     if (patch.y != null) yo.bannerY = Math.round(Math.min(100, Math.max(0, patch.y)) * 10) / 10;
     if (patch.zoom != null) yo.bannerZoom = Number(patch.zoom);
     if (yo.bannerX === 50) delete yo.bannerX;
-    if (yo.bannerY === 50) delete yo.bannerY;
+    const defY = Hub.yearBanner(yearList(), yo, banners).kind === "cover" ? 25 : 50;  // la portada empieza más arriba
+    if (yo.bannerY === defY) delete yo.bannerY;
     if (yo.bannerZoom === 1) delete yo.bannerZoom;
     cleanYear(); setDirty(true); paintBanner();
   }

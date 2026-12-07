@@ -190,7 +190,8 @@ window.Hub = (function () {
     const top = yearTop3(list, yo);
     const withBanner = top.find(e => banners[e.malId]) || [...list].sort(byRank).find(e => banners[e.malId]);
     if (withBanner) return { src: banners[withBanner.malId], kind: "auto", anime: withBanner, ...pos };
-    return { src: top[0]?.cover, kind: "cover", anime: top[0], x: 50, y: 25, zoom: 1 };
+    // Portada difuminada (siempre en manga: no hay banners de AniList): también se puede encuadrar
+    return { src: top[0]?.cover, kind: "cover", anime: top[0], ...pos, y: yo.bannerY ?? 25 };
   }
 
   // ---------- Milestones ----------
