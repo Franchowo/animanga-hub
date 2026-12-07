@@ -2929,5 +2929,144 @@
     "zoom": 1
    }
   }
- }
+ },
+ "mangaYears": {
+  "1985": {
+   "bannerX": 48.1,
+   "bannerY": 18
+  },
+  "1991": {
+   "bannerX": 45,
+   "bannerY": 33.9
+  },
+  "1992": {
+   "bannerX": 46.6,
+   "bannerY": 30.9
+  },
+  "1998": {
+   "bannerX": 39.3,
+   "bannerY": 50.2
+  },
+  "2003": {
+   "bannerY": 25.7,
+   "bannerX": 47.4
+  },
+  "2004": {
+   "bannerY": 34.6,
+   "bannerX": 45.1
+  },
+  "2005": {
+   "bannerX": 43.2,
+   "bannerY": 41.7
+  },
+  "2006": {
+   "podium": [
+    null,
+    25250,
+    null
+   ],
+   "bannerX": 45.5,
+   "bannerY": 10.6
+  },
+  "2007": {
+   "bannerX": 49.6,
+   "bannerY": 25.7
+  },
+  "2008": {
+   "bannerX": 46.7,
+   "bannerY": 46.5
+  },
+  "2009": {
+   "podium": [
+    17517,
+    16688,
+    35585
+   ],
+   "bannerX": 44.5,
+   "bannerY": 43.1
+  },
+  "2010": {
+   "podium": [
+    24836,
+    25189,
+    17912
+   ],
+   "bannerX": 44.9,
+   "bannerY": 12.4
+  },
+  "2011": {
+   "bannerX": 47.3,
+   "bannerY": 18.3
+  },
+  "2012": {
+   "bannerY": 12,
+   "bannerX": 47.6
+  },
+  "2013": {
+   "bannerX": 46.4,
+   "bannerY": 23.1
+  },
+  "2014": {
+   "podium": [
+    111213,
+    null,
+    70801
+   ],
+   "bannerX": 44.9,
+   "bannerY": 59.4
+  },
+  "2015": {
+   "podium": [
+    94919,
+    97244,
+    94396
+   ],
+   "bannerX": 47.1,
+   "bannerY": 40.9
+  },
+  "2016": {
+   "bannerX": 45,
+   "bannerY": 40.9
+  },
+  "2017": {
+   "podium": [
+    116907,
+    114065,
+    103567
+   ],
+   "bannerX": 45.1,
+   "bannerY": 19.4
+  },
+  "2018": {
+   "podium": [
+    null,
+    111943,
+    116365
+   ],
+   "bannerX": 43.7,
+   "bannerY": 34.1
+  },
+  "2019": {
+   "bannerX": 41.2,
+   "bannerY": 6.5
+  },
+  "2020": {
+   "bannerX": 46.5,
+   "bannerY": 46.9
+  },
+  "2021": {
+   "bannerX": 46.8
+  },
+  "2022": {
+   "bannerY": 11
+  },
+  "2023": {
+   "bannerY": 61
+  },
+  "2025": {
+   "bannerX": 33,
+   "bannerY": 50
+  }
+ },
+ "mangaEntries": {}
 }
