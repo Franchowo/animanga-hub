@@ -198,7 +198,14 @@
   // Separado por ";" para que Excel en español lo abra en columnas; con BOM para que respete tildes y japonés.
   $("csv").addEventListener("click", () => {
     const cell = v => /[";\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
-    const lines = ["Position;Title", ...ranked.slice(0, 200).map((g, i) => `${i + 1};${cell(g.name)}`)];
+    // Cambio respecto a la última edición cerrada, igual que las flechas del ranking (vacío si aún no hay ninguna)
+    const change = m => !m ? "" : m.type === "new" ? "NEW" : m.type === "up" ? `▲${m.n}` : m.type === "down" ? `▼${m.n}` : "=";
+    // Puesto en la última edición cerrada (vacío si es nuevo o si aún no hay ninguna)
+    const prev = (m, pos) => !m || m.type === "new" ? "" : m.type === "up" ? pos + m.n : m.type === "down" ? pos - m.n : pos;
+    const lines = ["Position;Title;Previous position;Change", ...ranked.slice(0, 200).map((g, i) => {
+      const m = moves.get(g.key);
+      return `${i + 1};${cell(g.name)};${prev(m, i + 1)};${change(m)}`;
+    })];
     const blob = new Blob(["\ufeff" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
