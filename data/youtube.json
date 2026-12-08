@@ -5,13 +5,21 @@
   "title": "KawaiiPatata!",
   "url": "https://www.youtube.com/@kawaiipatata"
  },
- "syncedAt": "2026-12-08T04:23:07Z",
+ "syncedAt": "2026-12-08T18:23:52Z",
  "videos": [
+  {
+   "id": "d8jzyU3ne6g",
+   "title": "Top 20 Anime Openings | Fall 2026",
+   "published": "2026-12-08T12:40:39+00:00",
+   "views": 19,
+   "description": "Please, respect my opinion, don't be rude.",
+   "short": false
+  },
   {
    "id": "RyD-AfgpLtI",
    "title": "Top 20 Anime Openings | Spring 2026",
    "published": "2026-09-21T19:05:01+00:00",
-   "views": 4058,
+   "views": 4059,
    "description": "Please, respect my opinion, don't be rude.",
    "short": false
   },
@@ -27,7 +35,7 @@
    "id": "jIvVftQHyCY",
    "title": "Best Openings Anime | 2025",
    "published": "2026-01-11T22:44:54+00:00",
-   "views": 442,
+   "views": 443,
    "description": "I liked 165 openings this year so I had to shortlist to the best 40!",
    "short": false
   },
@@ -117,14 +125,6 @@
    "published": "2024-06-11T19:04:47+00:00",
    "views": 49,
    "description": "Please, respect my opinion, don't be rude.",
-   "short": false
-  },
-  {
-   "id": "glY9D4xgEp4",
-   "title": "Best Anime | 2023",
-   "published": "2023-12-30T17:34:59+00:00",
-   "views": 27,
-   "description": "Please, respect my opinion, don't be rude (it's based in the airing anime that I watched in 2023)",
    "short": false
   }
  ]
