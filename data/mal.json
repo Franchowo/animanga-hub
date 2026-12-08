@@ -1,6 +1,6 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-07T14:39:50Z",
+ "syncedAt": "2026-12-08T04:23:07Z",
  "totals": {
   "completed": 1030,
   "mean": 6.51,
@@ -82,7 +82,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.27,
+   "malScore": 7.26,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -3144,7 +3144,7 @@
    "year": 2022,
    "season": "Fall",
    "score": 5,
-   "malScore": 7.23,
+   "malScore": 7.24,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -10554,7 +10554,7 @@
    "year": 2017,
    "season": "Spring",
    "score": 0,
-   "malScore": 7.37,
+   "malScore": 7.38,
    "type": "Special",
    "episodes": 1,
    "genres": [
@@ -20826,7 +20826,7 @@
    "year": 2002,
    "season": "Summer",
    "score": 8,
-   "malScore": 7.18,
+   "malScore": 7.19,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22069,7 +22069,7 @@
    "year": 1990,
    "season": "Winter",
    "score": 4,
-   "malScore": 5.66,
+   "malScore": 5.65,
    "type": "OVA",
    "episodes": 1,
    "genres": [
@@ -24384,7 +24384,7 @@
    "score": 9,
    "malScore": 8.28,
    "type": "Manga",
-   "chapters": 38,
+   "chapters": 39,
    "volumes": 7,
    "genres": [
     "Drama",
