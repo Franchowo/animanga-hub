@@ -192,6 +192,21 @@
   }
   $("q").addEventListener("input", filter);
 
+  // ---------- exportar el top 200 a CSV (privado: solo con el editor abierto en tu ordenador) ----------
+  // En la web pública no hay servidor del editor, así que el botón no llega a aparecer.
+  $("csv").hidden = !serverOk;
+  // Separado por ";" para que Excel en español lo abra en columnas; con BOM para que respete tildes y japonés.
+  $("csv").addEventListener("click", () => {
+    const cell = v => /[";\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+    const lines = ["Position;Title", ...ranked.slice(0, 200).map((g, i) => `${i + 1};${cell(g.name)}`)];
+    const blob = new Blob(["\ufeff" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `all-time-top-200-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
   $("upd").addEventListener("click", e => {
     const b = e.target.closest("button[data-a]"); if (!b) return;
     const key = b.closest("li[data-key]").dataset.key;
