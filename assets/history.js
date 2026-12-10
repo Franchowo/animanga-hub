@@ -22,6 +22,13 @@
   const params = new URLSearchParams(location.search);
   let filter = ["anime", "manga"].includes(params.get("t")) ? params.get("t") : "all";
 
+  const MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  // Dentro de cada año, subsecciones por mes (la lista ya viene ordenada de más reciente a más antigua)
+  function byMonth(items) {
+    const m = new Map();
+    for (const e of items) { const k = e.end.slice(5, 7); (m.get(k) || m.set(k, []).get(k)).push(e); }
+    return [...m];
+  }
   function render() {
     const list = all.filter(e => filter === "all" || e.kind === filter);
     const nA = list.filter(e => e.kind === "anime").length, nM = list.length - nA;
@@ -43,7 +50,10 @@
             ${m ? `<span class="hx-chip"><b>${m}</b> manga</span>` : ""}
           </div>
         </div>
-        <div class="hx-grid">${items.map(e => card(e, i++)).join("")}</div>
+        ${byMonth(items).map(([mo, its]) => `<div class="hx-month">
+          <h3 id="m${year}-${mo}">${MONTHS_LONG[+mo - 1]}<span class="hx-month-n">${its.length}</span></h3>
+          <div class="hx-grid">${its.map(e => card(e, i++)).join("")}</div>
+        </div>`).join("")}
       </section>`;
     }).join("");
   }

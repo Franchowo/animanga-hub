@@ -50,7 +50,12 @@ body.hx .footer { color: var(--hx-muted); }
 .hx-chip b { color: #fff; font-family: var(--round); font-size: .95rem; }
 
 /* Rejilla de fichas */
-.hx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 54px 46px; margin-top: 34px; perspective: 1600px; }
+.hx-month { margin-top: 38px; }
+.hx-month h3 { display: flex; align-items: center; gap: 14px; margin: 0; font: 600 .82rem/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+.hx-month h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--hx-line), transparent); }
+.hx-month-n { order: 2; font-size: .7rem; letter-spacing: .05em; color: rgba(255,255,255,.4); }
+.hx-month h3::after { order: 3; }
+.hx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 54px 46px; margin-top: 26px; perspective: 1600px; }
 .hx-item { --c: #683d9c; margin: 0; animation: hx-in .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 80ms); }
 .hx-float { animation: hx-bob 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.3s); }
 .hx-card {
