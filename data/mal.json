@@ -1,15 +1,15 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-08T04:23:07Z",
+ "syncedAt": "2026-12-10T19:05:26Z",
  "totals": {
-  "completed": 1030,
+  "completed": 1031,
   "mean": 6.51,
-  "episodes": 14584
+  "episodes": 14589
  },
  "manga": {
   "completed": 122,
   "mean": 6.58,
-  "chapters": 3467
+  "chapters": 3473
  },
  "entries": [
   {
@@ -82,7 +82,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.26,
+   "malScore": 7.27,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -256,7 +256,7 @@
    "year": 2026,
    "season": "Summer",
    "score": 9,
-   "malScore": 8.17,
+   "malScore": 8.16,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -336,6 +336,27 @@
    "cover": "https://cdn.myanimelist.net/images/anime/1190/155788l.jpg",
    "finished": "2026-06-28",
    "aired": "2026-04-12"
+  },
+  {
+   "malId": 49233,
+   "title": "Youjo Senki II",
+   "titleEn": "Saga of Tanya the Evil II",
+   "year": 2026,
+   "season": "Summer",
+   "score": 7,
+   "malScore": 8.09,
+   "type": "TV",
+   "episodes": 12,
+   "genres": [
+    "Action",
+    "Fantasy"
+   ],
+   "studios": [
+    "Nut"
+   ],
+   "cover": "https://cdn.myanimelist.net/images/anime/1917/158371l.jpg",
+   "finished": "2026-12-10",
+   "aired": "2026-07-08"
   },
   {
    "malId": 59675,
@@ -1925,7 +1946,7 @@
    "year": 2023,
    "season": "Fall",
    "score": 6,
-   "malScore": 5.82,
+   "malScore": 5.81,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -2145,7 +2166,7 @@
    "year": 2023,
    "season": "Fall",
    "score": 8,
-   "malScore": 7.06,
+   "malScore": 7.05,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -2459,7 +2480,7 @@
    "year": 2023,
    "season": "Spring",
    "score": 6,
-   "malScore": 7.84,
+   "malScore": 7.83,
    "type": "ONA",
    "episodes": 4,
    "genres": [
@@ -2479,7 +2500,7 @@
    "year": 2023,
    "season": "Fall",
    "score": 7,
-   "malScore": 7.7,
+   "malScore": 7.69,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -3035,7 +3056,7 @@
    "year": 2022,
    "season": "Summer",
    "score": 0,
-   "malScore": 7.83,
+   "malScore": 7.82,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -3144,7 +3165,7 @@
    "year": 2022,
    "season": "Fall",
    "score": 5,
-   "malScore": 7.24,
+   "malScore": 7.23,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -11194,7 +11215,7 @@
    "year": 2017,
    "season": "Fall",
    "score": 9,
-   "malScore": 7.68,
+   "malScore": 7.69,
    "type": "TV",
    "episodes": 6,
    "genres": [
@@ -12428,7 +12449,7 @@
    "year": 2016,
    "season": "Winter",
    "score": 0,
-   "malScore": 6.38,
+   "malScore": 6.37,
    "type": "OVA",
    "episodes": 1,
    "genres": [
@@ -18985,7 +19006,7 @@
    "year": 2008,
    "season": "Summer",
    "score": 7,
-   "malScore": 6.92,
+   "malScore": 6.91,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22369,7 +22390,7 @@
    "year": 1979,
    "season": "Spring",
    "score": 8,
-   "malScore": 7.9,
+   "malScore": 7.91,
    "type": "TV",
    "episodes": 1787,
    "genres": [
@@ -22479,7 +22500,7 @@
    "year": 1958,
    "season": "Fall",
    "score": 4,
-   "malScore": 5.48,
+   "malScore": 5.47,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22606,7 +22627,7 @@
    "titleEn": null,
    "year": 2023,
    "score": 10,
-   "malScore": 6.96,
+   "malScore": 6.97,
    "type": "Manga",
    "chapters": 34,
    "volumes": 3,
@@ -23012,7 +23033,7 @@
    "titleEn": null,
    "year": 2018,
    "score": 6,
-   "malScore": 6.74,
+   "malScore": 6.73,
    "type": "Manga",
    "chapters": 20,
    "volumes": 1,
@@ -23033,7 +23054,7 @@
    "titleEn": "A Vacation With the Ponytailed Tanning Boy",
    "year": 2018,
    "score": 6,
-   "malScore": 7.06,
+   "malScore": 7.05,
    "type": "Manga",
    "chapters": 40,
    "volumes": 4,
@@ -23735,7 +23756,7 @@
    "titleEn": "Go For It, Nakamura!",
    "year": 2014,
    "score": 8,
-   "malScore": 7.83,
+   "malScore": 7.82,
    "type": "Manga",
    "chapters": 11,
    "volumes": 1,
@@ -23952,7 +23973,7 @@
    "titleEn": null,
    "year": 2014,
    "score": 5,
-   "malScore": 7.19,
+   "malScore": 7.2,
    "type": "Doujinshi",
    "chapters": null,
    "volumes": 1,
@@ -24318,7 +24339,7 @@
    "titleEn": null,
    "year": 2012,
    "score": 6,
-   "malScore": 7.76,
+   "malScore": 7.75,
    "type": "Manga",
    "chapters": 14,
    "volumes": 2,
