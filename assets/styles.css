@@ -29,6 +29,8 @@ html.has-bg body.hub { background-image: none; }
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 .hub-btn.alt { background: var(--brand-soft); }
+.hub-btn.wide { grid-column: 1 / -1; aspect-ratio: auto; min-height: 92px; background: linear-gradient(110deg, #2a1745, var(--brand) 55%, #4cbeb9); }
+.hub-btn.wide:hover { background: linear-gradient(110deg, #1f1035, var(--brand-dark) 55%, #3aa39f); }
 .hub-btn:hover, .hub-btn:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(212, 8, 79, .28); }
 .hub-btn:hover { background: var(--brand-dark); }
 .hub-btn.alt:hover { background: var(--brand-soft-dark); }

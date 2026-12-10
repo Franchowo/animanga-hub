@@ -29,10 +29,12 @@ URL = f"http://localhost:{PORT}/editor.html"
 MILESTONES = ROOT / "data" / "milestones.json"
 UPLOAD_DIRS = {"banners": ROOT / "assets" / "banners", "milestones": ROOT / "assets" / "milestones",
                "years": ROOT / "assets" / "years", "challenges": ROOT / "assets" / "challenges"}
-PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones", "assets/years", "assets/challenges"]
+PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones", "assets/years", "assets/challenges", "assets/history"]
 CHALLENGES = ROOT / "data" / "challenges.json"
 PROFILE = ROOT / "data" / "profile.json"
 ALLTIME = ROOT / "data" / "alltime.json"
+HISTORY = ROOT / "data" / "history.json"
+HISTORY_IMAGES = ROOT / "assets" / "history"
 IMG_HOSTS = {"cdn.myanimelist.net"}
 
 
@@ -54,6 +56,43 @@ def publish():
     git("pull", "--rebase", "--autostash", "-X", "theirs")
     git("push")
     return "Published"
+
+
+def add_to_history(data):
+    """Guarda una ficha de Templates en data/history.json y su imagen en assets/history/."""
+    import base64
+    kind = data.get("kind")
+    title = str(data.get("title") or "").strip()
+    end = str(data.get("end") or "")
+    start = str(data.get("start") or end)
+    if kind not in ("anime", "manga") or not title:
+        raise ValueError("Missing title or type")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", end) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start):
+        raise ValueError("Set the end date first")
+    m = re.fullmatch(r"data:image/(webp|jpeg|png);base64,(.+)", str(data.get("image") or ""), re.S)
+    if not m:
+        raise ValueError("Missing card image")
+    video = str(data.get("video") or "")
+    if video and not re.fullmatch(r"https://i\.imgur\.com/\w+\.mp4", video):
+        raise ValueError("Invalid Imgur video link")
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "entry"
+    eid = f"{end}-{kind}-{slug}"
+    ext = {"jpeg": "jpg"}.get(m.group(1), m.group(1))
+    HISTORY_IMAGES.mkdir(parents=True, exist_ok=True)
+    for old in HISTORY_IMAGES.glob(f"{eid}.*"):
+        old.unlink()
+    (HISTORY_IMAGES / f"{eid}.{ext}").write_bytes(base64.b64decode(m.group(2)))
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"entries": []}
+    prev = next((e for e in hist["entries"] if e.get("id") == eid), {})
+    entry = {"id": eid, "kind": kind, "title": title, "score": data.get("score"), "start": start, "end": end,
+             "image": f"assets/history/{eid}.{ext}", "video": video or prev.get("video", ""),
+             "details": data.get("details") if isinstance(data.get("details"), dict) else {}}
+    if not entry["video"]:
+        del entry["video"]
+    hist["entries"] = [e for e in hist["entries"] if e.get("id") != eid] + [entry]
+    hist["entries"].sort(key=lambda e: (e.get("end", ""), e.get("id", "")), reverse=True)
+    HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+    return entry, bool(prev)
 
 
 def pull_latest():
@@ -192,6 +231,17 @@ class Handler(SimpleHTTPRequestHandler):
                     raise ValueError("Invalid format")
                 ALLTIME.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
                 return self._json(200, {"ok": True})
+
+            if self.path == "/api/history":
+                data = json.loads(self._body())
+                entry, replaced = add_to_history(data)
+                msg = "Saved locally"
+                if data.get("publish"):
+                    try:
+                        msg = publish()
+                    except Exception as e:  # sin conexión: queda guardada y sale con el próximo Publish
+                        msg = f"Saved locally; publish failed ({e})"
+                return self._json(200, {"ok": True, "entry": entry, "replaced": replaced, "message": msg})
 
             if self.path == "/api/profile":
                 data = json.loads(self._body())

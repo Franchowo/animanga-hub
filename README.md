@@ -16,6 +16,8 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `challenges.html` | Anime Watching and Manga Reading challenges: badge, status, progress and level |
 | `past-years.html`, `past-year.html?y=2025` | Yearly wrapped (image or live template) and every anime completed that year, by score |
 | `alltime.html` | All-Time Top: every scored anime, franchises merged (mean score), top 10 podium, editions with NEW!/▲/▼/= |
+| `history.html` | Completed History: every stat card made with the private Templates tool, by year (anime/manga filter, click to play the Imgur animation) |
+| `data/history.json`, `assets/history/` | History entries and their card images (added from Templates → **Añadir a historial**) |
 | `editor.html`, `editor-milestones.html`, `editor-years.html`, `editor-alltime.html` | Private editor: Yearly Ranks, Milestones, Past Years, Challenges and All-Time Top tabs (only works through the local server) |
 | `data/mal.json` | Snapshot of my MAL list (all completed anime; unscored ones have score 0) |
 | `data/years/AAAA.json`, `data/profile.json` | Past Years: your picks per year and, once closed, its frozen stats |

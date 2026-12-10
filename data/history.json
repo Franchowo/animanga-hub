@@ -1,0 +1,98 @@
+{
+ "entries": [
+  {
+   "id": "2026-12-05-anime-asura",
+   "kind": "anime",
+   "title": "Asura",
+   "score": 6,
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "image": "assets/history/2026-12-05-anime-asura.webp",
+   "video": "https://i.imgur.com/kMWfXzs.mp4",
+   "details": {
+    "episodes": "MOVIE",
+    "studio": "Toei Animation",
+    "season": "FALL 2012",
+    "character": "Asura"
+   }
+  },
+  {
+   "id": "2026-12-03-anime-fresh-precure",
+   "kind": "anime",
+   "title": "Fresh Precure!",
+   "score": 9,
+   "start": "2026-10-26",
+   "end": "2026-12-03",
+   "image": "assets/history/2026-12-03-anime-fresh-precure.webp",
+   "video": "https://i.imgur.com/IHkwmy2.mp4",
+   "details": {
+    "episodes": "50",
+    "studio": "Toei Animation",
+    "season": "WINTER 2009",
+    "character": "Setsuna Higashi"
+   }
+  },
+  {
+   "id": "2026-11-29-manga-sayonara-eri",
+   "kind": "manga",
+   "title": "Sayonara Eri",
+   "score": 3,
+   "start": "2026-11-29",
+   "end": "2026-11-29",
+   "image": "assets/history/2026-11-29-manga-sayonara-eri.webp",
+   "video": "https://i.imgur.com/r9ctDeg.mp4",
+   "details": {
+    "chapters": "1",
+    "story": "Tatsuki Fujimoto",
+    "art": "Tatsuki Fujimoto"
+   }
+  },
+  {
+   "id": "2026-10-31-manga-romance-ni-wa-hodotooi",
+   "kind": "manga",
+   "title": "Romance ni wa Hodotooi",
+   "score": 5,
+   "start": "2026-10-01",
+   "end": "2026-10-31",
+   "image": "assets/history/2026-10-31-manga-romance-ni-wa-hodotooi.webp",
+   "video": "https://i.imgur.com/9v8wPOu.mp4",
+   "details": {
+    "chapters": "6",
+    "story": "Amamiya",
+    "art": "Amamiya"
+   }
+  },
+  {
+   "id": "2026-10-25-anime-shiguang-dailiren-iii-part-1",
+   "kind": "anime",
+   "title": "Shiguang Dailiren III Part 1",
+   "score": 8,
+   "start": "2026-10-21",
+   "end": "2026-10-25",
+   "image": "assets/history/2026-10-25-anime-shiguang-dailiren-iii-part-1.webp",
+   "video": "https://i.imgur.com/V3KWcXv.mp4",
+   "details": {
+    "episodes": "12",
+    "studio": "CMC Media",
+    "season": "SUMMER 2026",
+    "character": "Guang Lu"
+   }
+  },
+  {
+   "id": "2026-10-20-anime-princess-tutu",
+   "kind": "anime",
+   "title": "Princess Tutu",
+   "score": 7,
+   "start": "2026-10-08",
+   "end": "2026-10-20",
+   "image": "assets/history/2026-10-20-anime-princess-tutu.webp",
+   "video": "https://i.imgur.com/sD1Nt3g.mp4",
+   "details": {
+    "episodes": "38",
+    "studio": "Hal Film Maker",
+    "season": "SUMMER 2002",
+    "character": "Fakir"
+   }
+  }
+ ]
+}
