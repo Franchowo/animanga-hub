@@ -1,6 +1,28 @@
 {
  "entries": [
   {
+   "id": "2026-12-10-anime-youjo-senki-ii",
+   "kind": "anime",
+   "title": "Youjo Senki II",
+   "score": 7,
+   "start": "2026-12-04",
+   "end": "2026-12-10",
+   "image": "assets/history/2026-12-10-anime-youjo-senki-ii.webp",
+   "video": "https://i.imgur.com/bp00AAz.mp4",
+   "details": {
+    "episodes": "12",
+    "studio": "NUT",
+    "season": "SUMMER 2026",
+    "character": "Tanya Degurechaff"
+   },
+   "ost": {
+    "youtube": "IVyvkwvsqW0",
+    "start": 0,
+    "title": "",
+    "loudness": 1.79
+   }
+  },
+  {
    "id": "2026-12-05-anime-asura",
    "kind": "anime",
    "title": "Asura",
