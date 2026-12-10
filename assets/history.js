@@ -120,7 +120,6 @@
   function close() {
     lb.hidden = true; media.innerHTML = ""; document.body.style.overflow = "";
     stopAudio();
-    noWarmUntil = Date.now() + 800;   // devolver el foco a la tarjeta no debe volver a cargar la OST
     lastFocus?.focus();
   }
 
@@ -130,8 +129,8 @@
   try { muted = localStorage.getItem("hx-muted") === "1"; } catch {}
   const MOOD_TEXT = m => (window.Melody?.MOODS[m]?.label || "").toLowerCase();
 
-  // --- YouTube: reproductor oculto que se prepara (en silencio) al pasar el ratón o tocar la ficha,
-  //     así al abrirla la canción ya está cargada y suena al instante.
+  // --- YouTube: reproductores ocultos. Las OST de las fichas que tienes en pantalla se dejan cargadas
+  //     y paradas (sin descargar la canción), así al abrir la ficha empieza en medio segundo.
   // Volumen igualado: YouTube baja las canciones más fuertes que su nivel de referencia (loudness > 0)
   // pero no sube las flojas, y desde fuera no se puede pasar del 100 %. Así que el nivel común es el
   // de la OST más floja: las demás se bajan hasta ella y todas suenan igual (como mínimo -7 dB, y sin
@@ -140,58 +139,85 @@
   const YT_TARGET = Math.max(-16, Math.min(-7, quietest - .3));
   const MELODY_LEVEL = Math.pow(10, (YT_TARGET + 7) / 20);   // las melodías siguen al mismo nivel
   const ytVolume = o => Math.round(100 * Math.min(1, Math.pow(10, (YT_TARGET - Math.min(0, +o.loudness || 0)) / 20)));
+  const FADE_MS = 1500, POOL = 4;
   const ytHost = document.createElement("div");
   ytHost.className = "hx-yt-host"; ytHost.setAttribute("aria-hidden", "true");
   document.body.appendChild(ytHost);
-  let yt = null, ytTimer = 0, noWarmUntil = 0;
-  const ytCmd = (func, args = []) => yt?.frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-  function ytPrepare(e) {
-    clearTimeout(ytTimer);
-    if (yt?.e === e) return;
-    ytDestroy();
+  const pool = new Map();          // entrada → reproductor cargado
+  let yt = null;                   // el que está sonando
+  const cmd = (p, func, args = []) => p?.frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  const hasOst = e => e?.kind === "anime" && e.ost?.youtube;
+
+  function ytLoad(e) {
+    if (pool.has(e)) { const p = pool.get(e); pool.delete(e); pool.set(e, p); return p; }   // el más reciente al final
+    for (const [k, p] of pool) { if (pool.size < POOL) break; if (p !== yt) { p.frame.remove(); pool.delete(k); } }
     const id = encodeURIComponent(e.ost.youtube), start = Math.max(0, parseInt(e.ost.start) || 0);
     const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&start=${start}&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?start=${start}&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     f.title = "Soundtrack"; f.tabIndex = -1; f.allow = "autoplay; encrypted-media";
-    yt = { e, frame: f, start, ready: false, play: false };
+    const p = { e, frame: f, start, ready: false, play: false, state: -1, time: start, kick: 0, fade: 0 };
     f.addEventListener("load", () => f.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*"));
-    ytHost.appendChild(f);
-    const mine = yt;   // precargada pero sin abrir: se descarga a los 15 s
-    setTimeout(() => { if (yt === mine && !yt.play) ytDestroy(); }, 15000);
+    ytHost.appendChild(f); pool.set(e, p);
+    return p;
   }
-  function ytApply() {
-    if (!yt?.ready || !yt.play) return;
-    ytCmd("seekTo", [yt.start, true]); ytCmd("setVolume", [ytVolume(yt.e.ost)]);
-    ytCmd(muted ? "mute" : "unMute"); ytCmd("playVideo");
+  function ytPlay(p) {
+    if (!p.ready || !p.play) return;
+    cmd(p, "setVolume", [0]); cmd(p, muted ? "mute" : "unMute");
+    if (Math.abs(p.time - p.start) > 2) cmd(p, "seekTo", [p.start, true]);
+    // YouTube ignora a veces la orden si llega mientras aún arranca: se repite hasta que suene
+    clearInterval(p.kick);
+    let n = 0;
+    const kick = () => { if (!p.play || p.state === 1 || ++n > 25) return clearInterval(p.kick); cmd(p, "playVideo"); };
+    kick(); p.kick = setInterval(kick, 300);
   }
-  function ytDestroy() { clearTimeout(ytTimer); yt?.frame.remove(); yt = null; }
+  // Fundido de entrada: el volumen sube de 0 al nivel igualado en FADE_MS
+  function ytFadeIn(p) {
+    clearInterval(p.fade);
+    const target = ytVolume(p.e.ost), t0 = performance.now();
+    p.fade = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / FADE_MS);
+      cmd(p, "setVolume", [Math.round(target * k)]);
+      if (k >= 1) clearInterval(p.fade);
+    }, 60);
+  }
+  function ytStop(p) {
+    if (!p) return;
+    p.play = false; clearInterval(p.kick); clearInterval(p.fade);
+    cmd(p, "pauseVideo"); cmd(p, "setVolume", [0]);
+  }
   addEventListener("message", ev => {
-    if (!yt || ev.source !== yt.frame.contentWindow) return;
+    let p = null;
+    for (const q of pool.values()) if (ev.source === q.frame.contentWindow) { p = q; break; }
+    if (!p) return;
     let d; try { d = JSON.parse(ev.data); } catch { return; }
-    if (!yt.ready && (d.event === "onReady" || d.event === "initialDelivery")) { yt.ready = true; ytApply(); }
+    const i = d.info || {};
+    if (typeof i.currentTime === "number") p.time = i.currentTime;
+    if (typeof i.playerState === "number") {
+      const was = p.state; p.state = i.playerState;
+      if (p.play && p.state === 1 && was !== 1) ytFadeIn(p);
+    }
+    if (!p.ready && (d.event === "onReady" || d.event === "initialDelivery")) { p.ready = true; ytPlay(p); }
   });
-  const hasOst = e => e?.kind === "anime" && e.ost?.youtube;
-  const cardEntry = t => { const c = t.closest?.(".hx-card"); return c ? all[+c.dataset.idx] : null; };
-  const warm = (ev, delay) => {
-    const e = cardEntry(ev.target);
-    if (!hasOst(e) || !lb.hidden || Date.now() < noWarmUntil) return;
-    clearTimeout(ytTimer); ytTimer = setTimeout(() => ytPrepare(e), delay);
-  };
-  yearsEl.addEventListener("pointerover", ev => warm(ev, 120));
-  yearsEl.addEventListener("focusin", ev => warm(ev, 0));
-  yearsEl.addEventListener("pointerdown", ev => warm(ev, 0));
-  const cool = ev => {
-    if (!lb.hidden || !cardEntry(ev.target) || cardEntry(ev.relatedTarget || document.body)) return;
-    clearTimeout(ytTimer); ytTimer = setTimeout(() => { if (lb.hidden) ytDestroy(); }, 2500);
-  };
-  yearsEl.addEventListener("pointerout", cool);
-  yearsEl.addEventListener("focusout", cool);
+
+  // Precarga: las fichas con OST que están en pantalla (o cerca), y la que tienes bajo el ratón
+  const cardEntry = t => { const c = t?.closest?.(".hx-card"); return c ? all[+c.dataset.idx] : null; };
+  const seen = new IntersectionObserver(items => {
+    for (const it of items) {
+      const e = cardEntry(it.target);
+      if (it.isIntersecting && hasOst(e)) (window.requestIdleCallback || setTimeout)(() => ytLoad(e));
+    }
+  }, { rootMargin: "200px 0px" });
+  const watchCards = () => { seen.disconnect(); yearsEl.querySelectorAll(".hx-card").forEach(c => { if (hasOst(cardEntry(c))) seen.observe(c); }); };
+  new MutationObserver(watchCards).observe(yearsEl, { childList: true });
+  setTimeout(watchCards, 600);     // tras pintar la página: que las fichas carguen antes que la música
+  yearsEl.addEventListener("pointerover", ev => { const e = cardEntry(ev.target); if (hasOst(e)) ytLoad(e); });
+  yearsEl.addEventListener("focusin", ev => { const e = cardEntry(ev.target); if (hasOst(e)) ytLoad(e); });
 
   function startAudio(e) {
     stopAudio();
     let label = "";
     if (hasOst(e)) {
-      ytPrepare(e); yt.play = true; ytApply();
+      yt = ytLoad(e); yt.play = true; ytPlay(yt);
       label = `<span class="hx-audio-k">OST</span><span class="hx-audio-t">${esc(e.ost.title || "Soundtrack")}</span>`;
     } else if (e.kind === "manga" && window.Melody) {
       const p = Melody.forEntry(e);
@@ -206,7 +232,7 @@
   }
   function stopAudio() {
     window.Melody?.stop();
-    ytDestroy();
+    ytStop(yt); yt = null;
     audioEl.innerHTML = ""; audioEl.hidden = true;
   }
   audioEl.addEventListener("click", ev => {
@@ -216,7 +242,7 @@
     try { localStorage.setItem("hx-muted", muted ? "1" : "0"); } catch {}
     b.textContent = muted ? "Unmute" : "Mute"; b.setAttribute("aria-pressed", muted);
     audioEl.classList.toggle("muted", muted);
-    if (yt) ytCmd(muted ? "mute" : "unMute");
+    if (yt) cmd(yt, muted ? "mute" : "unMute");
     else window.Melody?.setMuted(muted);
   });
   yearsEl.addEventListener("click", ev => {

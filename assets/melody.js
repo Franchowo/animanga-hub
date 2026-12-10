@@ -86,7 +86,7 @@ window.Melody = (function () {
     const level = ctx.createGain(), meter = ctx.createAnalyser(); meter.fftSize = 2048;
     out.gain.value = 0; out.connect(comp); comp.connect(meter); comp.connect(level); level.connect(ctx.destination);
     level.gain.value = (LEVEL_START[params.mood] || 1) * targetLevel;
-    out.gain.linearRampToValueAtTime(volume, ctx.currentTime + .35);
+    out.gain.setValueAtTime(0, ctx.currentTime); out.gain.linearRampToValueAtTime(volume, ctx.currentTime + 1.5);   // fundido de entrada
     const buf = new Float32Array(meter.fftSize); let avg = 0;
     const agc = setInterval(() => {
       meter.getFloatTimeDomainData(buf);
