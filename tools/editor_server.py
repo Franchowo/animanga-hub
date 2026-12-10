@@ -58,6 +58,43 @@ def publish():
     return "Published"
 
 
+MOODS = {"tender", "bittersweet", "melancholic", "hopeful", "playful", "mysterious", "nostalgic"}
+
+
+def clean_sound(entry, data):
+    """OST de YouTube (anime) o melodía (manga) de una ficha del historial."""
+    ost, mel = data.get("ost"), data.get("melody")
+    if entry["kind"] == "anime" and isinstance(ost, dict) and ost.get("youtube"):
+        if not re.fullmatch(r"[\w-]{11}", str(ost["youtube"])):
+            raise ValueError("Invalid YouTube link")
+        entry["ost"] = {"youtube": ost["youtube"], "start": max(0, int(ost.get("start") or 0)),
+                        "title": str(ost.get("title") or "").strip()[:120]}
+    else:
+        entry.pop("ost", None)
+    if entry["kind"] == "manga" and isinstance(mel, dict) and mel.get("mood") in MOODS:
+        entry["melody"] = {"mood": mel["mood"]}
+    else:
+        entry.pop("melody", None)
+
+
+def save_history_sounds(data):
+    """Pestaña History del editor: cambia OST/melodías y borra las fichas quitadas (con su imagen)."""
+    hist = json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else {"entries": []}
+    incoming = {e.get("id"): e for e in data.get("entries", []) if isinstance(e, dict)}
+    kept = []
+    for e in hist["entries"]:
+        new = incoming.get(e.get("id"))
+        if new is None:
+            img = ROOT / e.get("image", "")
+            if img.is_file() and img.resolve().parent == HISTORY_IMAGES.resolve():
+                img.unlink()
+            continue
+        clean_sound(e, new)
+        kept.append(e)
+    hist["entries"] = kept
+    HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def add_to_history(data):
     """Guarda una ficha de Templates en data/history.json y su imagen en assets/history/."""
     import base64
@@ -89,6 +126,9 @@ def add_to_history(data):
              "details": data.get("details") if isinstance(data.get("details"), dict) else {}}
     if not entry["video"]:
         del entry["video"]
+    # Si no llega música nueva se conserva la que tenía (se quita desde la pestaña History)
+    data = {**data, "ost": data.get("ost") or prev.get("ost"), "melody": data.get("melody") or prev.get("melody")}
+    clean_sound(entry, data)
     hist["entries"] = [e for e in hist["entries"] if e.get("id") != eid] + [entry]
     hist["entries"].sort(key=lambda e: (e.get("end", ""), e.get("id", "")), reverse=True)
     HISTORY.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -242,6 +282,13 @@ class Handler(SimpleHTTPRequestHandler):
                     except Exception as e:  # sin conexión: queda guardada y sale con el próximo Publish
                         msg = f"Saved locally; publish failed ({e})"
                 return self._json(200, {"ok": True, "entry": entry, "replaced": replaced, "message": msg})
+
+            if self.path == "/api/history-data":
+                data = json.loads(self._body())
+                if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
+                    raise ValueError("Invalid format")
+                save_history_sounds(data)
+                return self._json(200, {"ok": True})
 
             if self.path == "/api/profile":
                 data = json.loads(self._body())

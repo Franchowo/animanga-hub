@@ -105,6 +105,23 @@ body.hx .footer { color: var(--hx-muted); }
   border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); color: #fff; font-size: 1.6rem; line-height: 1;
 }
 .hx-close:hover { background: rgba(255, 255, 255, .14); }
+.hx-audio {
+  display: flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; margin: 14px auto 0; padding: 6px 8px 6px 14px;
+  border-radius: var(--r-pill); border: 1px solid var(--hx-line); background: rgba(255, 255, 255, .05); color: #cfcfd8; font-size: .85rem;
+}
+.hx-audio[hidden] { display: none; }
+/* El reproductor de YouTube suena pero no se ve (display:none lo pararía) */
+.hx-audio { position: relative; }
+.hx-yt { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+.hx-audio-k { font: 600 .66rem var(--body); letter-spacing: 1px; text-transform: uppercase; color: #fff; background: rgba(255, 255, 255, .12); padding: 2px 8px; border-radius: var(--r-pill); }
+.hx-audio-t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hx-mute { font: 600 .78rem var(--body); padding: 5px 12px; border-radius: var(--r-pill); cursor: pointer; border: 1px solid rgba(255, 255, 255, .2); background: transparent; color: #fff; }
+.hx-mute:hover { background: rgba(255, 255, 255, .1); }
+.hx-eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+.hx-eq i { width: 3px; height: 100%; background: #fff; border-radius: 1px; animation: hx-eq .9s ease-in-out infinite; transform-origin: bottom; }
+.hx-eq i:nth-child(2) { animation-delay: -.3s; } .hx-eq i:nth-child(3) { animation-delay: -.6s; }
+.hx-audio.muted .hx-eq i { animation: none; transform: scaleY(.25); }
+@keyframes hx-eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 @keyframes hx-fade { from { opacity: 0; } }
 @keyframes hx-pop { from { opacity: 0; transform: scale(.92) translateY(20px); } }
 

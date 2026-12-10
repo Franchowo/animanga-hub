@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- El editor solo funciona en tu ordenador: fuera de él, a la web pública -->
+  <script>if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace("index.html");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="robots" content="noindex">
+  <title>Editor · History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/editor.css">
+  <style>
+    .he-row { display: grid; grid-template-columns: 200px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; }
+    .he-row:first-child { border-top: 0; }
+    .he-row img { width: 100%; border-radius: 8px; display: block; }
+    .he-info h3 { margin: 0 0 2px; font: 800 1rem var(--round); color: var(--dark); }
+    .he-info .meta { font-size: .8rem; color: var(--muted); }
+    .he-info .row label { flex-direction: column; align-items: stretch; gap: 3px; }
+    .he-info input[type=url] { width: min(420px, 100%); }
+    .he-info input[type=number] { width: 90px; }
+    .he-info input.ttl { width: min(320px, 100%); }
+    .he-info .err { color: #b42318; font-size: .78rem; min-height: 1em; }
+    @media (max-width: 700px) { .he-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="ed-bar">
+    <div class="wrap">
+      <h1>Editor</h1>
+      <a class="tab" href="editor.html">Yearly Ranks</a>
+      <a class="tab" href="editor-milestones.html">Milestones</a>
+      <a class="tab" href="editor-years.html">Past Years</a>
+      <a class="tab" href="editor-challenges.html">Challenges</a>
+      <a class="tab" href="editor-alltime.html">All-Time Top</a>
+      <a class="tab on" href="editor-history.html" aria-current="page">History</a>
+      <span class="spacer"></span>
+      <span id="status" role="status"></span>
+      <a href="history.html" target="_blank">View page</a>
+      <button type="button" class="primary" id="save" disabled>Save changes</button>
+      <button type="button" class="publish" id="publish" title="Upload saved changes to the public website">⇪ Publish</button>
+      <a href="https://franchowo.github.io/animanga-hub/history.html" target="_blank" rel="noopener">Live site ↗</a>
+    </div>
+  </div>
+
+  <main class="wrap" style="max-width:1000px">
+    <div class="offline" id="offline" hidden>
+      Read-only view. To edit, double-click <b>Open AniManga Editor</b> on your Desktop.
+    </div>
+    <section class="panel">
+      <h2>Completed History</h2>
+      <p class="meta" style="margin:0 0 6px;font-size:.85rem;color:var(--muted)">New cards are added from Templates → ⭐ Añadir a historial. Here you set the music each card plays when opened, or remove a card.</p>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/melody.js"></script>
+  <script src="assets/editor-history.js"></script>
+  <script src="assets/editor-tabs.js"></script>
+</body>
+</html>

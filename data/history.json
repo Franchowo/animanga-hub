@@ -45,6 +45,9 @@
     "chapters": "1",
     "story": "Tatsuki Fujimoto",
     "art": "Tatsuki Fujimoto"
+   },
+   "melody": {
+    "mood": "melancholic"
    }
   },
   {
@@ -60,6 +63,9 @@
     "chapters": "6",
     "story": "Amamiya",
     "art": "Amamiya"
+   },
+   "melody": {
+    "mood": "tender"
    }
   },
   {

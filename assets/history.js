@@ -34,7 +34,6 @@
     for (const e of list) { const y = e.end.slice(0, 4); (byYear.get(y) || byYear.set(y, []).get(y)).push(e); }
     let i = 0;
     yearsEl.innerHTML = [...byYear].map(([year, items]) => {
-      const mean = items.reduce((s, e) => s + (+e.score || 0), 0) / items.length;
       const a = items.filter(e => e.kind === "anime").length, m = items.length - a;
       return `<section class="hx-year" aria-labelledby="y${year}">
         <div class="hx-year-head">
@@ -42,7 +41,6 @@
           <div class="hx-year-stats">
             ${a ? `<span class="hx-chip"><b>${a}</b> anime</span>` : ""}
             ${m ? `<span class="hx-chip"><b>${m}</b> manga</span>` : ""}
-            <span class="hx-chip">mean <b>${mean.toFixed(2)}</b></span>
           </div>
         </div>
         <div class="hx-grid">${items.map(e => card(e, i++)).join("")}</div>
@@ -116,12 +114,57 @@
     cap.innerHTML = `<strong>${esc(e.title)}</strong><span>${esc(e.kind)} · ${esc(e.score)}/10 · ${esc(range)}</span>` +
       (e.video ? `<a href="${esc(e.video.replace(/^https:\/\/i\.imgur\.com\/(\w+)\.\w+$/, "https://imgur.com/$1"))}" target="_blank" rel="noopener">View on Imgur</a>` : "");
     lb.hidden = false; document.body.style.overflow = "hidden";
+    startAudio(e);
     document.getElementById("hx-close").focus();
   }
   function close() {
     lb.hidden = true; media.innerHTML = ""; document.body.style.overflow = "";
+    stopAudio();
     lastFocus?.focus();
   }
+
+  // Música al abrir la ficha: la OST de YouTube (anime) o una melodía compuesta para ella (manga)
+  const audioEl = document.getElementById("hx-audio");
+  let muted = false, ytFrame = null;
+  try { muted = localStorage.getItem("hx-muted") === "1"; } catch {}
+  const MOOD_TEXT = m => (window.Melody?.MOODS[m]?.label || "").toLowerCase();
+  function startAudio(e) {
+    stopAudio();
+    let label = "";
+    if (e.kind === "anime" && e.ost?.youtube) {
+      const id = encodeURIComponent(e.ost.youtube), start = Math.max(0, parseInt(e.ost.start) || 0);
+      ytFrame = document.createElement("iframe");
+      ytFrame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${start}&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&enablejsapi=1${muted ? "&mute=1" : ""}`;
+      ytFrame.title = "Soundtrack"; ytFrame.tabIndex = -1; ytFrame.setAttribute("aria-hidden", "true"); ytFrame.allow = "autoplay; encrypted-media";
+      ytFrame.className = "hx-yt";
+      label = `<span class="hx-audio-k">OST</span><span class="hx-audio-t">${esc(e.ost.title || "Soundtrack")}</span>`;
+    } else if (e.kind === "manga" && window.Melody) {
+      const p = Melody.forEntry(e);
+      Melody.play(p); if (muted) Melody.setMuted(true);
+      label = `<span class="hx-audio-k">Melody</span><span class="hx-audio-t">An original ${esc(MOOD_TEXT(p.mood))} tune for this manga</span>`;
+    }
+    if (!label) { audioEl.hidden = true; return; }
+    audioEl.innerHTML = `<span class="hx-eq" aria-hidden="true"><i></i><i></i><i></i></span>${label}
+      <button type="button" class="hx-mute" aria-pressed="${muted}">${muted ? "Unmute" : "Mute"}</button>`;
+    if (ytFrame) audioEl.prepend(ytFrame);
+    audioEl.classList.toggle("muted", muted);
+    audioEl.hidden = false;
+  }
+  function stopAudio() {
+    window.Melody?.stop();
+    ytFrame?.remove(); ytFrame = null;
+    audioEl.innerHTML = ""; audioEl.hidden = true;
+  }
+  audioEl.addEventListener("click", ev => {
+    const b = ev.target.closest(".hx-mute");
+    if (!b) return;
+    muted = !muted;
+    try { localStorage.setItem("hx-muted", muted ? "1" : "0"); } catch {}
+    b.textContent = muted ? "Unmute" : "Mute"; b.setAttribute("aria-pressed", muted);
+    audioEl.classList.toggle("muted", muted);
+    if (ytFrame) ytFrame.contentWindow?.postMessage(JSON.stringify({ event: "command", func: muted ? "mute" : "unMute", args: [] }), "*");
+    else window.Melody?.setMuted(muted);
+  });
   yearsEl.addEventListener("click", ev => {
     const c = ev.target.closest(".hx-card");
     if (c) open(all[+c.dataset.idx]);
