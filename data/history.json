@@ -14,6 +14,11 @@
     "studio": "Toei Animation",
     "season": "FALL 2012",
     "character": "Asura"
+   },
+   "ost": {
+    "youtube": "zPAhfSn7_AE",
+    "start": 180,
+    "title": "\"Trash\" by Yasuha Kominami"
    }
   },
   {
@@ -30,6 +35,11 @@
     "studio": "Toei Animation",
     "season": "WINTER 2009",
     "character": "Setsuna Higashi"
+   },
+   "ost": {
+    "youtube": "hryr5sl1QvI",
+    "start": 45,
+    "title": "\"Let's! Fresh Precure!\" by Moie Mizuki"
    }
   },
   {
@@ -47,7 +57,7 @@
     "art": "Tatsuki Fujimoto"
    },
    "melody": {
-    "mood": "melancholic"
+    "mood": "mysterious"
    }
   },
   {
@@ -82,6 +92,11 @@
     "studio": "CMC Media",
     "season": "SUMMER 2026",
     "character": "Guang Lu"
+   },
+   "ost": {
+    "youtube": "W292aCqTt_M",
+    "start": 45,
+    "title": "\"Shi (时)\" by Yang Runze (杨润泽)"
    }
   },
   {
@@ -98,6 +113,11 @@
     "studio": "Hal Film Maker",
     "season": "SUMMER 2002",
     "character": "Fakir"
+   },
+   "ost": {
+    "youtube": "IwYcU3RSgWI",
+    "start": 45,
+    "title": "\"Morning Grace\" by Ritsuko Okazaki"
    }
   }
  ]
