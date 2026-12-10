@@ -61,14 +61,42 @@ def publish():
 MOODS = {"tender", "bittersweet", "melancholic", "hopeful", "playful", "mysterious", "nostalgic"}
 
 
+_LOUDNESS = {}
+
+
+def yt_loudness(video_id):
+    """Volumen de un vídeo respecto al nivel de referencia de YouTube (dB, >0 = más fuerte).
+    La web lo usa para que todas las OST suenen igual de fuerte. None si no se puede leer."""
+    if video_id not in _LOUDNESS:
+        try:
+            req = urllib.request.Request(f"https://www.youtube.com/watch?v={video_id}",
+                                         headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                html = r.read().decode("utf-8", "replace")
+            m = re.search(r'"loudnessDb":(-?[\d.]+)', html)
+            _LOUDNESS[video_id] = round(float(m.group(1)), 2) if m else None
+        except Exception as e:
+            print(f"Could not read the loudness of {video_id}: {e}")
+            return None
+    return _LOUDNESS[video_id]
+
+
 def clean_sound(entry, data):
     """OST de YouTube (anime) o melodía (manga) de una ficha del historial."""
     ost, mel = data.get("ost"), data.get("melody")
     if entry["kind"] == "anime" and isinstance(ost, dict) and ost.get("youtube"):
         if not re.fullmatch(r"[\w-]{11}", str(ost["youtube"])):
             raise ValueError("Invalid YouTube link")
+        old = entry.get("ost") if isinstance(entry.get("ost"), dict) else {}
+        loud = ost.get("loudness") if isinstance(ost.get("loudness"), (int, float)) else None
+        if loud is None and old.get("youtube") == ost["youtube"]:
+            loud = old.get("loudness")
+        if loud is None:
+            loud = yt_loudness(ost["youtube"])
         entry["ost"] = {"youtube": ost["youtube"], "start": max(0, int(ost.get("start") or 0)),
                         "title": str(ost.get("title") or "").strip()[:120]}
+        if loud is not None:
+            entry["ost"]["loudness"] = loud
     else:
         entry.pop("ost", None)
     if entry["kind"] == "manga" and isinstance(mel, dict) and mel.get("mood") in MOODS:

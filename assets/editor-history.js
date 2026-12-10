@@ -67,7 +67,9 @@
         err.textContent = v && !y ? "That doesn't look like a YouTube video link." : "";
         if (!v) delete e.ost;
         else if (y) {
-          e.ost = { ...(e.ost || {}), youtube: y.id, start: y.start || e.ost?.start || 0 };
+          const same = e.ost?.youtube === y.id;   // otro vídeo: título y volumen se vuelven a leer
+          e.ost = same ? { ...e.ost, start: y.start || e.ost.start || 0 } : { youtube: y.id, start: y.start || 0, title: "" };
+          if (!same) row.querySelector('[data-f="title"]').value = "";
           row.querySelector('[data-f="start"]').value = e.ost.start;
           if (!e.ost.title) fetchTitle(e, row);
         }

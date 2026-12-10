@@ -120,39 +120,93 @@
   function close() {
     lb.hidden = true; media.innerHTML = ""; document.body.style.overflow = "";
     stopAudio();
+    noWarmUntil = Date.now() + 800;   // devolver el foco a la tarjeta no debe volver a cargar la OST
     lastFocus?.focus();
   }
 
   // Música al abrir la ficha: la OST de YouTube (anime) o una melodía compuesta para ella (manga)
   const audioEl = document.getElementById("hx-audio");
-  let muted = false, ytFrame = null;
+  let muted = false;
   try { muted = localStorage.getItem("hx-muted") === "1"; } catch {}
   const MOOD_TEXT = m => (window.Melody?.MOODS[m]?.label || "").toLowerCase();
+
+  // --- YouTube: reproductor oculto que se prepara (en silencio) al pasar el ratón o tocar la ficha,
+  //     así al abrirla la canción ya está cargada y suena al instante.
+  // Volumen igualado: YouTube baja las canciones más fuertes que su nivel de referencia (loudness > 0)
+  // pero no sube las flojas, y desde fuera no se puede pasar del 100 %. Así que el nivel común es el
+  // de la OST más floja: las demás se bajan hasta ella y todas suenan igual (como mínimo -7 dB, y sin
+  // pasar de -16 dB para que una canción muy floja no deje todo demasiado bajo).
+  const quietest = Math.min(0, ...all.filter(e => e.ost?.youtube).map(e => Math.min(0, +e.ost.loudness || 0)));
+  const YT_TARGET = Math.max(-16, Math.min(-7, quietest - .3));
+  const MELODY_LEVEL = Math.pow(10, (YT_TARGET + 7) / 20);   // las melodías siguen al mismo nivel
+  const ytVolume = o => Math.round(100 * Math.min(1, Math.pow(10, (YT_TARGET - Math.min(0, +o.loudness || 0)) / 20)));
+  const ytHost = document.createElement("div");
+  ytHost.className = "hx-yt-host"; ytHost.setAttribute("aria-hidden", "true");
+  document.body.appendChild(ytHost);
+  let yt = null, ytTimer = 0, noWarmUntil = 0;
+  const ytCmd = (func, args = []) => yt?.frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  function ytPrepare(e) {
+    clearTimeout(ytTimer);
+    if (yt?.e === e) return;
+    ytDestroy();
+    const id = encodeURIComponent(e.ost.youtube), start = Math.max(0, parseInt(e.ost.start) || 0);
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&start=${start}&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    f.title = "Soundtrack"; f.tabIndex = -1; f.allow = "autoplay; encrypted-media";
+    yt = { e, frame: f, start, ready: false, play: false };
+    f.addEventListener("load", () => f.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*"));
+    ytHost.appendChild(f);
+    const mine = yt;   // precargada pero sin abrir: se descarga a los 15 s
+    setTimeout(() => { if (yt === mine && !yt.play) ytDestroy(); }, 15000);
+  }
+  function ytApply() {
+    if (!yt?.ready || !yt.play) return;
+    ytCmd("seekTo", [yt.start, true]); ytCmd("setVolume", [ytVolume(yt.e.ost)]);
+    ytCmd(muted ? "mute" : "unMute"); ytCmd("playVideo");
+  }
+  function ytDestroy() { clearTimeout(ytTimer); yt?.frame.remove(); yt = null; }
+  addEventListener("message", ev => {
+    if (!yt || ev.source !== yt.frame.contentWindow) return;
+    let d; try { d = JSON.parse(ev.data); } catch { return; }
+    if (!yt.ready && (d.event === "onReady" || d.event === "initialDelivery")) { yt.ready = true; ytApply(); }
+  });
+  const hasOst = e => e?.kind === "anime" && e.ost?.youtube;
+  const cardEntry = t => { const c = t.closest?.(".hx-card"); return c ? all[+c.dataset.idx] : null; };
+  const warm = (ev, delay) => {
+    const e = cardEntry(ev.target);
+    if (!hasOst(e) || !lb.hidden || Date.now() < noWarmUntil) return;
+    clearTimeout(ytTimer); ytTimer = setTimeout(() => ytPrepare(e), delay);
+  };
+  yearsEl.addEventListener("pointerover", ev => warm(ev, 120));
+  yearsEl.addEventListener("focusin", ev => warm(ev, 0));
+  yearsEl.addEventListener("pointerdown", ev => warm(ev, 0));
+  const cool = ev => {
+    if (!lb.hidden || !cardEntry(ev.target) || cardEntry(ev.relatedTarget || document.body)) return;
+    clearTimeout(ytTimer); ytTimer = setTimeout(() => { if (lb.hidden) ytDestroy(); }, 2500);
+  };
+  yearsEl.addEventListener("pointerout", cool);
+  yearsEl.addEventListener("focusout", cool);
+
   function startAudio(e) {
     stopAudio();
     let label = "";
-    if (e.kind === "anime" && e.ost?.youtube) {
-      const id = encodeURIComponent(e.ost.youtube), start = Math.max(0, parseInt(e.ost.start) || 0);
-      ytFrame = document.createElement("iframe");
-      ytFrame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&start=${start}&loop=1&playlist=${id}&controls=0&rel=0&playsinline=1&enablejsapi=1${muted ? "&mute=1" : ""}`;
-      ytFrame.title = "Soundtrack"; ytFrame.tabIndex = -1; ytFrame.setAttribute("aria-hidden", "true"); ytFrame.allow = "autoplay; encrypted-media";
-      ytFrame.className = "hx-yt";
+    if (hasOst(e)) {
+      ytPrepare(e); yt.play = true; ytApply();
       label = `<span class="hx-audio-k">OST</span><span class="hx-audio-t">${esc(e.ost.title || "Soundtrack")}</span>`;
     } else if (e.kind === "manga" && window.Melody) {
       const p = Melody.forEntry(e);
-      Melody.play(p); if (muted) Melody.setMuted(true);
+      Melody.play(p, { level: MELODY_LEVEL }); if (muted) Melody.setMuted(true);
       label = `<span class="hx-audio-k">Melody</span><span class="hx-audio-t">An original ${esc(MOOD_TEXT(p.mood))} tune for this manga</span>`;
     }
     if (!label) { audioEl.hidden = true; return; }
     audioEl.innerHTML = `<span class="hx-eq" aria-hidden="true"><i></i><i></i><i></i></span>${label}
       <button type="button" class="hx-mute" aria-pressed="${muted}">${muted ? "Unmute" : "Mute"}</button>`;
-    if (ytFrame) audioEl.prepend(ytFrame);
     audioEl.classList.toggle("muted", muted);
     audioEl.hidden = false;
   }
   function stopAudio() {
     window.Melody?.stop();
-    ytFrame?.remove(); ytFrame = null;
+    ytDestroy();
     audioEl.innerHTML = ""; audioEl.hidden = true;
   }
   audioEl.addEventListener("click", ev => {
@@ -162,7 +216,7 @@
     try { localStorage.setItem("hx-muted", muted ? "1" : "0"); } catch {}
     b.textContent = muted ? "Unmute" : "Mute"; b.setAttribute("aria-pressed", muted);
     audioEl.classList.toggle("muted", muted);
-    if (ytFrame) ytFrame.contentWindow?.postMessage(JSON.stringify({ event: "command", func: muted ? "mute" : "unMute", args: [] }), "*");
+    if (yt) ytCmd(muted ? "mute" : "unMute");
     else window.Melody?.setMuted(muted);
   });
   yearsEl.addEventListener("click", ev => {

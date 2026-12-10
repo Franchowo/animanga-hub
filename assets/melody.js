@@ -70,16 +70,33 @@ window.Melody = (function () {
   }
 
   let current = null;
+  const TARGET_RMS = .085;
+  // Ganancia inicial de cada mood (medida), para que suene a su nivel desde el primer segundo
+  const LEVEL_START = { tender: 1.14, bittersweet: 1.24, melancholic: 1.28, hopeful: 1.02, playful: 1.28, mysterious: 1.26, nostalgic: 1.19 };
 
-  function play(params, { volume = .5 } = {}) {
+  function play(params, { volume = .5, level: targetLevel = 1 } = {}) {
     stop(0);
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     const m = MOODS[params.mood] || MOODS.tender, r = rng(params.seed >>> 0 || 1);
     const song = compose(m, r);
-    const ctx = new AC(), out = ctx.createGain(), comp = ctx.createDynamicsCompressor();
-    out.gain.value = 0; out.connect(comp); comp.connect(ctx.destination);
-    out.gain.linearRampToValueAtTime(volume, ctx.currentTime + 2);
+    const ctx = new AC({ latencyHint: "interactive" }), out = ctx.createGain(), comp = ctx.createDynamicsCompressor();
+    // Nivelador automático: mide el volumen y ajusta la ganancia para que todas las melodías
+    // suenen igual de fuertes (y a la par que las OST de YouTube)
+    const level = ctx.createGain(), meter = ctx.createAnalyser(); meter.fftSize = 2048;
+    out.gain.value = 0; out.connect(comp); comp.connect(meter); comp.connect(level); level.connect(ctx.destination);
+    level.gain.value = (LEVEL_START[params.mood] || 1) * targetLevel;
+    out.gain.linearRampToValueAtTime(volume, ctx.currentTime + .35);
+    const buf = new Float32Array(meter.fftSize); let avg = 0;
+    const agc = setInterval(() => {
+      meter.getFloatTimeDomainData(buf);
+      let sum = 0; for (const x of buf) sum += x * x;
+      const rms = Math.sqrt(sum / buf.length);
+      if (rms < .004) return;                                   // silencio o en mute: no tocar
+      avg = avg ? avg * .85 + rms * .15 : rms;
+      const g = Math.min(2.5, Math.max(.1, TARGET_RMS * targetLevel / avg));
+      level.gain.setTargetAtTime(g, ctx.currentTime, .6);
+    }, 120);
     // Reverb: impulso de ruido que decae
     const verb = ctx.createConvolver(), len = ctx.sampleRate * 3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
@@ -116,40 +133,40 @@ window.Melody = (function () {
       }
     }
 
-    const step = 60 / m.bpm / 4; let next = ctx.currentTime + .15, idx = 0;
+    const step = 60 / m.bpm / 4; let next = ctx.currentTime + .05, idx = 0;
     const byStep = new Map(); song.lead.forEach(n => byStep.set(n.bar * 16 + n.step, n));
     function schedule() {
       while (next < ctx.currentTime + .25) {
         const pos = idx % 128, bar = Math.floor(pos / 16), s = pos % 16, t = next, chord = song.chords[bar];
         const swing = s % 2 ? step * .12 : 0;
         if (s === 0) {   // pad + bajo
-          chord.forEach((d, i) => [-7, 7].forEach(dt => voice(t, hz(song.note(d)), step * 15, { type: "sawtooth", gain: .018 - i * .002, attack: .9, release: 1.2, cutoff: m.bright * .55, send: .5, detune: dt })));
+          chord.forEach((d, i) => [-7, 7].forEach(dt => voice(t, hz(song.note(d)), step * 15, { type: "sawtooth", gain: .018 - i * .002, attack: idx ? .9 : .15, release: 1.2, cutoff: m.bright * .55, send: .5, detune: dt })));
           voice(t, hz(song.note(chord[0], -1)), step * 7, { type: "sine", gain: .13, attack: .02, release: .3, cutoff: 400, send: 0 });
         }
         if (s === 8) voice(t, hz(song.note(chord[m.scale === "major" ? 0 : 2], -1)), step * 6, { type: "sine", gain: .09, release: .3, cutoff: 400, send: 0 });
-        if (m.arp && s % 2 === 0 && idx >= 32) {
+        if (m.arp && s % 2 === 0) {
           const order = [0, 1, 2, 3, 2, 1, 0, 2];
           voice(t + swing, hz(song.note(chord[order[(s / 2) % 8]], 1)), step, { type: "sine", gain: .022, release: .35, send: .6 });
         }
-        if (m.drums && idx >= 64) {
+        if (m.drums && idx >= 16) {
           if (s === 0 || (m.drums > 1 && s === 10)) drum(t, "kick");
           if (s === 4 || s === 12) drum(t, "snare");
           if (s % 2 === 0 && (m.drums > 1 || s % 4 === 2)) drum(t + swing, "hat");
         }
-        const n = idx >= 16 ? byStep.get(pos) : null;   // el tema entra tras un compás de introducción
+        const n = byStep.get(pos);   // el tema suena desde el primer instante
         if (n) lead(t + swing, hz(n.midi + (idx >= 256 && Math.floor(idx / 128) % 2 ? 12 : 0)), n.len * step);
         next += step; idx++;
       }
     }
     const timer = setInterval(schedule, 40); schedule();
-    current = { ctx, out, timer, volume };
+    current = { ctx, out, timer, agc, volume };
     return current;
   }
 
   function stop(fade = .8) {
     const c = current; current = null;
     if (!c) return;
-    clearInterval(c.timer);
+    clearInterval(c.timer); clearInterval(c.agc);
     const t = c.ctx.currentTime;
     c.out.gain.cancelScheduledValues(t); c.out.gain.setValueAtTime(c.out.gain.value, t); c.out.gain.linearRampToValueAtTime(0, t + fade);
     setTimeout(() => c.ctx.close().catch(() => {}), fade * 1000 + 100);

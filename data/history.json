@@ -18,7 +18,8 @@
    "ost": {
     "youtube": "zPAhfSn7_AE",
     "start": 180,
-    "title": "\"Trash\" by Yasuha Kominami"
+    "title": "\"Trash\" by Yasuha Kominami",
+    "loudness": 6.26
    }
   },
   {
@@ -39,7 +40,8 @@
    "ost": {
     "youtube": "hryr5sl1QvI",
     "start": 45,
-    "title": "\"Let's! Fresh Precure!\" by Moie Mizuki"
+    "title": "\"Let's! Fresh Precure!\" by Moie Mizuki",
+    "loudness": -6.73
    }
   },
   {
@@ -96,7 +98,8 @@
    "ost": {
     "youtube": "W292aCqTt_M",
     "start": 45,
-    "title": "\"Shi (时)\" by Yang Runze (杨润泽)"
+    "title": "\"Shi (时)\" by Yang Runze (杨润泽)",
+    "loudness": 2.23
    }
   },
   {
@@ -117,7 +120,8 @@
    "ost": {
     "youtube": "IwYcU3RSgWI",
     "start": 45,
-    "title": "\"Morning Grace\" by Ritsuko Okazaki"
+    "title": "\"Morning Grace\" by Ritsuko Okazaki",
+    "loudness": -6.84
    }
   }
  ]

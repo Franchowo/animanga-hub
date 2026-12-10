@@ -111,8 +111,8 @@ body.hx .footer { color: var(--hx-muted); }
 }
 .hx-audio[hidden] { display: none; }
 /* El reproductor de YouTube suena pero no se ve (display:none lo pararía) */
-.hx-audio { position: relative; }
-.hx-yt { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+.hx-yt-host { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.hx-yt-host iframe { width: 1px; height: 1px; border: 0; }
 .hx-audio-k { font: 600 .66rem var(--body); letter-spacing: 1px; text-transform: uppercase; color: #fff; background: rgba(255, 255, 255, .12); padding: 2px 8px; border-radius: var(--r-pill); }
 .hx-audio-t { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hx-mute { font: 600 .78rem var(--body); padding: 5px 12px; border-radius: var(--r-pill); cursor: pointer; border: 1px solid rgba(255, 255, 255, .2); background: transparent; color: #fff; }
