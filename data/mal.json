@@ -1,6 +1,6 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-10T19:05:26Z",
+ "syncedAt": "2026-12-11T05:52:53Z",
  "totals": {
   "completed": 1031,
   "mean": 6.51,
@@ -6806,7 +6806,7 @@
    "year": 2019,
    "season": "Winter",
    "score": 5,
-   "malScore": 7.25,
+   "malScore": 7.24,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -10575,7 +10575,7 @@
    "year": 2017,
    "season": "Spring",
    "score": 0,
-   "malScore": 7.38,
+   "malScore": 7.37,
    "type": "Special",
    "episodes": 1,
    "genres": [
@@ -23398,9 +23398,7 @@
    "chapters": 5,
    "volumes": 1,
    "genres": [
-    "Boys Love",
-    "Drama",
-    "Slice of Life"
+    "Boys Love"
    ],
    "magazines": [
     "gateau"
