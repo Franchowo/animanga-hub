@@ -1,6 +1,24 @@
 {
  "entries": [
   {
+   "id": "2026-12-13-manga-shounen-note",
+   "kind": "manga",
+   "title": "Shounen Note",
+   "score": 8,
+   "start": "2026-08-03",
+   "end": "2026-12-13",
+   "image": "assets/history/2026-12-13-manga-shounen-note.webp",
+   "video": "https://i.imgur.com/P4LuiUw.mp4",
+   "details": {
+    "chapters": "40",
+    "story": "Yuuki Kamatani",
+    "art": "Yuuki Kamatani"
+   },
+   "melody": {
+    "mood": "hopeful"
+   }
+  },
+  {
    "id": "2026-12-10-anime-youjo-senki-ii",
    "kind": "anime",
    "title": "Youjo Senki II",
