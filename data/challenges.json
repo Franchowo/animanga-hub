@@ -68,12 +68,12 @@
    "entries": [
     {
      "year": 2026,
-     "status": "participant",
-     "done": 17,
+     "status": "completed",
+     "done": 18,
      "total": 18,
      "level": "Seer Level",
      "color": "#5a90e8",
-     "badge": "assets/challenges/mrc-2026.png",
+     "badge": "assets/challenges/mrc-2026.png?v=1797179293596",
      "url": "https://myanimelist.net/forum/?topicid=2248536&show=50&msgid=73747590"
     },
     {
