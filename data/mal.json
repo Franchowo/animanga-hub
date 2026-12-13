@@ -1,15 +1,15 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-11T05:52:53Z",
+ "syncedAt": "2026-12-13T16:10:38Z",
  "totals": {
   "completed": 1031,
   "mean": 6.51,
-  "episodes": 14589
+  "episodes": 14594
  },
  "manga": {
-  "completed": 122,
-  "mean": 6.58,
-  "chapters": 3473
+  "completed": 123,
+  "mean": 6.59,
+  "chapters": 3478
  },
  "entries": [
   {
@@ -82,7 +82,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.27,
+   "malScore": 7.26,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -1429,7 +1429,7 @@
    "year": 2024,
    "season": "Summer",
    "score": 6,
-   "malScore": 7.78,
+   "malScore": 7.77,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -1967,7 +1967,7 @@
    "year": 2023,
    "season": "Summer",
    "score": 8,
-   "malScore": 6.87,
+   "malScore": 6.86,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -2480,7 +2480,7 @@
    "year": 2023,
    "season": "Spring",
    "score": 6,
-   "malScore": 7.83,
+   "malScore": 7.84,
    "type": "ONA",
    "episodes": 4,
    "genres": [
@@ -2563,7 +2563,7 @@
    "year": 2023,
    "season": "Summer",
    "score": 7,
-   "malScore": 5.82,
+   "malScore": 5.83,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -3056,7 +3056,7 @@
    "year": 2022,
    "season": "Summer",
    "score": 0,
-   "malScore": 7.82,
+   "malScore": 7.83,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -6806,7 +6806,7 @@
    "year": 2019,
    "season": "Winter",
    "score": 5,
-   "malScore": 7.24,
+   "malScore": 7.25,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -6975,7 +6975,7 @@
    "year": 2018,
    "season": "Spring",
    "score": 3,
-   "malScore": 5.37,
+   "malScore": 5.38,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -8111,7 +8111,7 @@
    "year": 2018,
    "season": "Fall",
    "score": 8,
-   "malScore": 7.58,
+   "malScore": 7.59,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -10575,7 +10575,7 @@
    "year": 2017,
    "season": "Spring",
    "score": 0,
-   "malScore": 7.37,
+   "malScore": 7.38,
    "type": "Special",
    "episodes": 1,
    "genres": [
@@ -11175,7 +11175,7 @@
    "year": 2017,
    "season": "Fall",
    "score": 0,
-   "malScore": 6.99,
+   "malScore": 7,
    "type": "Special",
    "episodes": 1,
    "genres": [
@@ -12965,7 +12965,7 @@
    "year": 2016,
    "season": "Spring",
    "score": 1,
-   "malScore": 5.45,
+   "malScore": 5.46,
    "type": "TV Special",
    "episodes": 1,
    "genres": [],
@@ -15275,7 +15275,7 @@
    "year": 2014,
    "season": "Spring",
    "score": 5,
-   "malScore": 6.91,
+   "malScore": 6.9,
    "type": "TV",
    "episodes": 23,
    "genres": [
@@ -16705,7 +16705,7 @@
    "year": 2013,
    "season": "Winter",
    "score": 6,
-   "malScore": 7.28,
+   "malScore": 7.27,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -18871,7 +18871,7 @@
    "year": 2008,
    "season": "Winter",
    "score": 5,
-   "malScore": 6.23,
+   "malScore": 6.24,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -20405,7 +20405,7 @@
    "year": 2004,
    "season": "Summer",
    "score": 7,
-   "malScore": 6.99,
+   "malScore": 7,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -21445,7 +21445,7 @@
    "year": 1998,
    "season": "Spring",
    "score": 8,
-   "malScore": 7.18,
+   "malScore": 7.19,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -21662,7 +21662,7 @@
    "year": 1996,
    "season": "Spring",
    "score": 7,
-   "malScore": 7.41,
+   "malScore": 7.42,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22949,7 +22949,7 @@
    "titleEn": "Endroll Back",
    "year": 2019,
    "score": 7,
-   "malScore": 6.76,
+   "malScore": 6.75,
    "type": "Manga",
    "chapters": 13,
    "volumes": 3,
@@ -23310,7 +23310,7 @@
    "titleEn": "Fortune Favors a Smile",
    "year": 2017,
    "score": 8,
-   "malScore": 7.07,
+   "malScore": 7.08,
    "type": "Manga",
    "chapters": 20,
    "volumes": 3,
@@ -23497,7 +23497,7 @@
    "titleEn": "Tokidoki",
    "year": 2016,
    "score": 8,
-   "malScore": 8,
+   "malScore": 7.99,
    "type": "One-shot",
    "chapters": 1,
    "volumes": null,
@@ -23796,7 +23796,7 @@
    "titleEn": null,
    "year": 2014,
    "score": 8,
-   "malScore": 6.53,
+   "malScore": 6.52,
    "type": "Manhwa",
    "chapters": 29,
    "volumes": null,
@@ -24099,7 +24099,7 @@
    "titleEn": "A Hedgehog in Love",
    "year": 2013,
    "score": 8,
-   "malScore": 7.49,
+   "malScore": 7.5,
    "type": "Manga",
    "chapters": 25,
    "volumes": 5,
@@ -24722,6 +24722,28 @@
    "published": "2010-00-00"
   },
   {
+   "malId": 23284,
+   "title": "Shounen Note",
+   "titleEn": "Shonen Note: Boy Soprano",
+   "year": 2010,
+   "score": 8,
+   "malScore": 7.52,
+   "type": "Manga",
+   "chapters": 40,
+   "volumes": 8,
+   "genres": [
+    "Drama",
+    "Slice of Life",
+    "Seinen"
+   ],
+   "magazines": [
+    "Morning Two"
+   ],
+   "cover": "https://cdn.myanimelist.net/images/manga/1/152355l.jpg",
+   "finished": "2026-12-13",
+   "published": "2010-11-22"
+  },
+  {
    "malId": 17912,
    "title": "Smarg wa Utawanai",
    "titleEn": null,
@@ -24748,7 +24770,7 @@
    "titleEn": null,
    "year": 2009,
    "score": 8,
-   "malScore": 7.78,
+   "malScore": 7.77,
    "type": "Manhwa",
    "chapters": 41,
    "volumes": 3,
