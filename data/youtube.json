@@ -5,8 +5,16 @@
   "title": "KawaiiPatata!",
   "url": "https://www.youtube.com/@kawaiipatata"
  },
- "syncedAt": "2026-12-13T16:10:39Z",
+ "syncedAt": "2026-12-13T21:33:45Z",
  "videos": [
+  {
+   "id": "eIQflIGOw6I",
+   "title": "Top 200 | Best Anime (v 2026)",
+   "published": "2026-12-13T17:13:32+00:00",
+   "views": 3,
+   "description": "My personal top 200 best anime, updated with 2026 version out of everything that I watched so far.",
+   "short": false
+  },
   {
    "id": "d8jzyU3ne6g",
    "title": "Top 20 Anime Openings | Fall 2026",
@@ -116,14 +124,6 @@
    "title": "Top 20 Anime Openings | Summer 2024",
    "published": "2024-09-24T17:39:43+00:00",
    "views": 262,
-   "description": "Please, respect my opinion, don't be rude.",
-   "short": false
-  },
-  {
-   "id": "lhFH16Mm1pA",
-   "title": "Top 20 Anime Openings | Spring 2024",
-   "published": "2024-06-11T19:04:47+00:00",
-   "views": 50,
    "description": "Please, respect my opinion, don't be rude.",
    "short": false
   }
