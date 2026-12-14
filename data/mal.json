@@ -1,10 +1,10 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-13T16:10:38Z",
+ "syncedAt": "2026-12-14T14:02:32Z",
  "totals": {
   "completed": 1031,
   "mean": 6.51,
-  "episodes": 14594
+  "episodes": 14595
  },
  "manga": {
   "completed": 123,
@@ -82,7 +82,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.26,
+   "malScore": 7.27,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -1151,7 +1151,7 @@
    "year": 2024,
    "season": "Spring",
    "score": 6,
-   "malScore": 8.35,
+   "malScore": 8.34,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -1386,7 +1386,7 @@
    "season": "Winter",
    "score": 1,
    "malScore": 5.22,
-   "type": "TV",
+   "type": "ONA",
    "episodes": 12,
    "genres": [
     "Fantasy",
@@ -1429,7 +1429,7 @@
    "year": 2024,
    "season": "Summer",
    "score": 6,
-   "malScore": 7.77,
+   "malScore": 7.78,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -2480,7 +2480,7 @@
    "year": 2023,
    "season": "Spring",
    "score": 6,
-   "malScore": 7.84,
+   "malScore": 7.83,
    "type": "ONA",
    "episodes": 4,
    "genres": [
@@ -9497,7 +9497,7 @@
    "year": 2017,
    "season": "Fall",
    "score": 7,
-   "malScore": 8.39,
+   "malScore": 8.4,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -12449,7 +12449,7 @@
    "year": 2016,
    "season": "Winter",
    "score": 0,
-   "malScore": 6.37,
+   "malScore": 6.38,
    "type": "OVA",
    "episodes": 1,
    "genres": [
@@ -14182,7 +14182,7 @@
    "year": 2015,
    "season": "Fall",
    "score": 4,
-   "malScore": 5.49,
+   "malScore": 5.5,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -14658,7 +14658,7 @@
    "year": 2014,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.05,
+   "malScore": 7.06,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -15597,7 +15597,7 @@
    "year": 2014,
    "season": "Summer",
    "score": 6,
-   "malScore": 6.01,
+   "malScore": 6,
    "type": "OVA",
    "episodes": 1,
    "genres": [
@@ -19006,7 +19006,7 @@
    "year": 2008,
    "season": "Summer",
    "score": 7,
-   "malScore": 6.91,
+   "malScore": 6.92,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -19685,7 +19685,7 @@
    "year": 2006,
    "season": "Winter",
    "score": 8,
-   "malScore": 7.68,
+   "malScore": 7.69,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -24337,7 +24337,7 @@
    "titleEn": null,
    "year": 2012,
    "score": 6,
-   "malScore": 7.75,
+   "malScore": 7.76,
    "type": "Manga",
    "chapters": 14,
    "volumes": 2,
