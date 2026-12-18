@@ -1,15 +1,15 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-14T14:02:32Z",
+ "syncedAt": "2026-12-18T09:34:34Z",
  "totals": {
   "completed": 1031,
   "mean": 6.51,
-  "episodes": 14595
+  "episodes": 14604
  },
  "manga": {
   "completed": 123,
   "mean": 6.59,
-  "chapters": 3478
+  "chapters": 3480
  },
  "entries": [
   {
@@ -82,7 +82,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.27,
+   "malScore": 7.28,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -168,7 +168,7 @@
    "year": 2026,
    "season": "Spring",
    "score": 10,
-   "malScore": 9.05,
+   "malScore": 9.04,
    "type": "TV",
    "episodes": 19,
    "genres": [
@@ -887,7 +887,7 @@
    "year": 2024,
    "season": "Winter",
    "score": 7,
-   "malScore": 7.64,
+   "malScore": 7.63,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -951,7 +951,7 @@
    "year": 2024,
    "season": "Spring",
    "score": 2,
-   "malScore": 6.12,
+   "malScore": 6.13,
    "type": "ONA",
    "episodes": 8,
    "genres": [
@@ -1213,7 +1213,7 @@
    "year": 2024,
    "season": "Fall",
    "score": 3,
-   "malScore": 5.62,
+   "malScore": 5.63,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -1320,7 +1320,7 @@
    "year": 2024,
    "season": "Spring",
    "score": 8,
-   "malScore": 7.99,
+   "malScore": 7.98,
    "type": "TV",
    "episodes": 8,
    "genres": [
@@ -1429,7 +1429,7 @@
    "year": 2024,
    "season": "Summer",
    "score": 6,
-   "malScore": 7.78,
+   "malScore": 7.77,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -1946,7 +1946,7 @@
    "year": 2023,
    "season": "Fall",
    "score": 6,
-   "malScore": 5.81,
+   "malScore": 5.82,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -2056,7 +2056,7 @@
    "year": 2023,
    "season": "Fall",
    "score": 9,
-   "malScore": 8.84,
+   "malScore": 8.83,
    "type": "TV",
    "episodes": 24,
    "genres": [
@@ -2342,7 +2342,7 @@
    "year": 2023,
    "season": "Winter",
    "score": 10,
-   "malScore": 8.86,
+   "malScore": 8.85,
    "type": "TV Special",
    "episodes": 2,
    "genres": [
@@ -2480,7 +2480,7 @@
    "year": 2023,
    "season": "Spring",
    "score": 6,
-   "malScore": 7.83,
+   "malScore": 7.84,
    "type": "ONA",
    "episodes": 4,
    "genres": [
@@ -4673,7 +4673,7 @@
    "year": 2020,
    "season": "Winter",
    "score": 7,
-   "malScore": 7.53,
+   "malScore": 7.52,
    "type": "ONA",
    "episodes": 7,
    "genres": [
@@ -4914,7 +4914,7 @@
    "year": 2020,
    "season": "Fall",
    "score": 8,
-   "malScore": 8.53,
+   "malScore": 8.52,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -5000,7 +5000,7 @@
    "year": 2020,
    "season": "Summer",
    "score": 1,
-   "malScore": 5.53,
+   "malScore": 5.52,
    "type": "ONA",
    "episodes": 9,
    "genres": [
@@ -6806,7 +6806,7 @@
    "year": 2019,
    "season": "Winter",
    "score": 5,
-   "malScore": 7.25,
+   "malScore": 7.24,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -9497,7 +9497,7 @@
    "year": 2017,
    "season": "Fall",
    "score": 7,
-   "malScore": 8.4,
+   "malScore": 8.39,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -12023,7 +12023,7 @@
    "year": 2016,
    "season": "Fall",
    "score": 0,
-   "malScore": 6.56,
+   "malScore": 6.55,
    "type": "Special",
    "episodes": 2,
    "genres": [
@@ -12965,7 +12965,7 @@
    "year": 2016,
    "season": "Spring",
    "score": 1,
-   "malScore": 5.46,
+   "malScore": 5.45,
    "type": "TV Special",
    "episodes": 1,
    "genres": [],
@@ -13168,7 +13168,7 @@
    "year": 2016,
    "season": "Spring",
    "score": 5,
-   "malScore": 6.66,
+   "malScore": 6.65,
    "type": "TV",
    "episodes": 10,
    "genres": [
@@ -14658,7 +14658,7 @@
    "year": 2014,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.06,
+   "malScore": 7.05,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -18415,7 +18415,7 @@
    "year": 2009,
    "season": "Winter",
    "score": 8,
-   "malScore": 7.4,
+   "malScore": 7.41,
    "type": "OVA",
    "episodes": 5,
    "genres": [
@@ -18603,7 +18603,8 @@
     "Fantasy"
    ],
    "studios": [
-    "Chaos Project"
+    "Chaos Project",
+    "AQUAPLUS"
    ],
    "cover": "https://cdn.myanimelist.net/images/anime/2/46847l.jpg",
    "finished": "2015-11-02",
@@ -18892,7 +18893,7 @@
    "year": 2008,
    "season": "Winter",
    "score": 6,
-   "malScore": 7.13,
+   "malScore": 7.12,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -19161,7 +19162,7 @@
    "year": 2007,
    "season": "Spring",
    "score": 6,
-   "malScore": 6.52,
+   "malScore": 6.53,
    "type": "TV",
    "episodes": 52,
    "genres": [
@@ -22205,7 +22206,7 @@
    "year": 1989,
    "season": "Fall",
    "score": 4,
-   "malScore": 5.55,
+   "malScore": 5.56,
    "type": "OVA",
    "episodes": 1,
    "genres": [
@@ -22437,7 +22438,7 @@
    "year": 1977,
    "season": "Summer",
    "score": 5,
-   "malScore": 5.84,
+   "malScore": 5.83,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22605,7 +22606,7 @@
    "titleEn": "Yamada Wants to Be Perfect",
    "year": 2025,
    "score": 6,
-   "malScore": 6.43,
+   "malScore": 6.44,
    "type": "One-shot",
    "chapters": 1,
    "volumes": null,
@@ -22627,7 +22628,7 @@
    "titleEn": null,
    "year": 2023,
    "score": 10,
-   "malScore": 6.97,
+   "malScore": 6.98,
    "type": "Manga",
    "chapters": 34,
    "volumes": 3,
@@ -22908,7 +22909,7 @@
    "titleEn": "Far from Romance",
    "year": 2020,
    "score": 5,
-   "malScore": 7.42,
+   "malScore": 7.43,
    "type": "Manga",
    "chapters": 6,
    "volumes": 1,
@@ -22928,7 +22929,7 @@
    "titleEn": null,
    "year": 2019,
    "score": 4,
-   "malScore": 6.17,
+   "malScore": 6.16,
    "type": "One-shot",
    "chapters": 1,
    "volumes": null,
@@ -23033,7 +23034,7 @@
    "titleEn": null,
    "year": 2018,
    "score": 6,
-   "malScore": 6.73,
+   "malScore": 6.74,
    "type": "Manga",
    "chapters": 20,
    "volumes": 1,
@@ -23054,7 +23055,7 @@
    "titleEn": "A Vacation With the Ponytailed Tanning Boy",
    "year": 2018,
    "score": 6,
-   "malScore": 7.05,
+   "malScore": 7.06,
    "type": "Manga",
    "chapters": 40,
    "volumes": 4,
@@ -23540,7 +23541,7 @@
    "titleEn": "The Emperor and I",
    "year": 2015,
    "score": 8,
-   "malScore": 7.38,
+   "malScore": 7.39,
    "type": "Manga",
    "chapters": 43,
    "volumes": 4,
@@ -23561,7 +23562,7 @@
    "titleEn": null,
    "year": 2015,
    "score": 4,
-   "malScore": 6.51,
+   "malScore": 6.5,
    "type": "Manga",
    "chapters": 22,
    "volumes": 4,
@@ -23754,7 +23755,7 @@
    "titleEn": "Go For It, Nakamura!",
    "year": 2014,
    "score": 8,
-   "malScore": 7.82,
+   "malScore": 7.83,
    "type": "Manga",
    "chapters": 11,
    "volumes": 1,
@@ -23796,7 +23797,7 @@
    "titleEn": null,
    "year": 2014,
    "score": 8,
-   "malScore": 6.52,
+   "malScore": 6.53,
    "type": "Manhwa",
    "chapters": 29,
    "volumes": null,
@@ -24247,7 +24248,7 @@
    "titleEn": "YataMomo",
    "year": 2013,
    "score": 5,
-   "malScore": 7.61,
+   "malScore": 7.62,
    "type": "Manga",
    "chapters": 20,
    "volumes": 3,
@@ -24727,7 +24728,7 @@
    "titleEn": "Shonen Note: Boy Soprano",
    "year": 2010,
    "score": 8,
-   "malScore": 7.52,
+   "malScore": 7.53,
    "type": "Manga",
    "chapters": 40,
    "volumes": 8,
@@ -24770,7 +24771,7 @@
    "titleEn": null,
    "year": 2009,
    "score": 8,
-   "malScore": 7.77,
+   "malScore": 7.78,
    "type": "Manhwa",
    "chapters": 41,
    "volumes": 3,
@@ -24793,7 +24794,7 @@
    "titleEn": "Ibitsu",
    "year": 2009,
    "score": 9,
-   "malScore": 6.92,
+   "malScore": 6.91,
    "type": "Manga",
    "chapters": 15,
    "volumes": 2,
