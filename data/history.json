@@ -1,6 +1,28 @@
 {
  "entries": [
   {
+   "id": "2026-12-20-anime-kusuriya-no-hitorigoto-3rd-season",
+   "kind": "anime",
+   "title": "Kusuriya no Hitorigoto 3rd Season",
+   "score": 8,
+   "start": "2026-10-03",
+   "end": "2026-12-20",
+   "image": "assets/history/2026-12-20-anime-kusuriya-no-hitorigoto-3rd-season.webp",
+   "video": "https://i.imgur.com/5eQfJe7.mp4",
+   "details": {
+    "episodes": "12",
+    "studio": "OLM",
+    "season": "FALL 2026",
+    "character": "Maomao"
+   },
+   "ost": {
+    "youtube": "lBsQCQDbgOE",
+    "start": 0,
+    "title": "",
+    "loudness": -6.73
+   }
+  },
+  {
    "id": "2026-12-13-manga-shounen-note",
    "kind": "manga",
    "title": "Shounen Note",
