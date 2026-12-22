@@ -1,6 +1,28 @@
 {
  "entries": [
   {
+   "id": "2026-12-22-anime-mahou-shoujo-ikusei-keikaku-restart",
+   "kind": "anime",
+   "title": "Mahou Shoujo Ikusei Keikaku: restart",
+   "score": 6,
+   "start": "2026-10-08",
+   "end": "2026-12-22",
+   "image": "assets/history/2026-12-22-anime-mahou-shoujo-ikusei-keikaku-restart.webp",
+   "video": "https://i.imgur.com/JMBHHMK.mp4",
+   "details": {
+    "episodes": "12",
+    "studio": "SynergySP",
+    "season": "FALL 2026",
+    "character": "Mamori Totoyama"
+   },
+   "ost": {
+    "youtube": "c_MjXwtxp8E",
+    "start": 0,
+    "title": "",
+    "loudness": -4.24
+   }
+  },
+  {
    "id": "2026-12-20-anime-kusuriya-no-hitorigoto-3rd-season",
    "kind": "anime",
    "title": "Kusuriya no Hitorigoto 3rd Season",
