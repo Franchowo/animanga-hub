@@ -1,15 +1,15 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-20T16:36:08Z",
+ "syncedAt": "2026-12-22T18:21:08Z",
  "totals": {
-  "completed": 1032,
+  "completed": 1033,
   "mean": 6.51,
-  "episodes": 14607
+  "episodes": 14610
  },
  "manga": {
   "completed": 123,
   "mean": 6.59,
-  "chapters": 3480
+  "chapters": 3482
  },
  "entries": [
   {
@@ -40,7 +40,7 @@
    "year": 2026,
    "season": "Summer",
    "score": 7,
-   "malScore": 7.36,
+   "malScore": 7.37,
    "type": "ONA",
    "episodes": 1,
    "genres": [
@@ -124,7 +124,7 @@
    "year": 2026,
    "season": "Summer",
    "score": 8,
-   "malScore": 8.02,
+   "malScore": 8.01,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -146,7 +146,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 8,
-   "malScore": 8.45,
+   "malScore": 8.42,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -159,6 +159,27 @@
    "cover": "https://cdn.myanimelist.net/images/anime/1028/160277l.jpg",
    "finished": "2026-12-20",
    "aired": "2026-10-02"
+  },
+  {
+   "malId": 54344,
+   "title": "Mahou Shoujo Ikusei Keikaku: Restart",
+   "titleEn": "Magical Girl Raising Project: Restart",
+   "year": 2026,
+   "season": "Fall",
+   "score": 6,
+   "malScore": 6.83,
+   "type": "TV",
+   "episodes": 12,
+   "genres": [
+    "Action",
+    "Suspense"
+   ],
+   "studios": [
+    "SynergySP"
+   ],
+   "cover": "https://cdn.myanimelist.net/images/anime/1518/160127l.jpg",
+   "finished": "2026-12-22",
+   "aired": "2026-10-06"
   },
   {
    "malId": 59193,
@@ -537,7 +558,7 @@
    "year": 2025,
    "season": "Winter",
    "score": 7,
-   "malScore": 6.58,
+   "malScore": 6.59,
    "type": "TV",
    "episodes": 6,
    "genres": [
@@ -972,7 +993,7 @@
    "year": 2024,
    "season": "Spring",
    "score": 2,
-   "malScore": 6.13,
+   "malScore": 6.12,
    "type": "ONA",
    "episodes": 8,
    "genres": [
@@ -1494,7 +1515,7 @@
    "year": 2024,
    "season": "Fall",
    "score": 10,
-   "malScore": 8.41,
+   "malScore": 8.4,
    "type": "TV",
    "episodes": 16,
    "genres": [
@@ -5088,7 +5109,7 @@
    "year": 2020,
    "season": "Fall",
    "score": 9,
-   "malScore": 7.94,
+   "malScore": 7.95,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -10554,7 +10575,7 @@
    "year": 2017,
    "season": "Spring",
    "score": 1,
-   "malScore": 4.73,
+   "malScore": 4.72,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -10596,7 +10617,7 @@
    "year": 2017,
    "season": "Spring",
    "score": 0,
-   "malScore": 7.37,
+   "malScore": 7.38,
    "type": "Special",
    "episodes": 1,
    "genres": [
@@ -12044,7 +12065,7 @@
    "year": 2016,
    "season": "Fall",
    "score": 0,
-   "malScore": 6.55,
+   "malScore": 6.56,
    "type": "Special",
    "episodes": 2,
    "genres": [
@@ -12470,7 +12491,7 @@
    "year": 2016,
    "season": "Winter",
    "score": 0,
-   "malScore": 6.37,
+   "malScore": 6.38,
    "type": "OVA",
    "episodes": 1,
    "genres": [
@@ -12986,7 +13007,7 @@
    "year": 2016,
    "season": "Spring",
    "score": 1,
-   "malScore": 5.45,
+   "malScore": 5.46,
    "type": "TV Special",
    "episodes": 1,
    "genres": [],
@@ -14679,7 +14700,7 @@
    "year": 2014,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.05,
+   "malScore": 7.06,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -17605,7 +17626,7 @@
    "year": 2012,
    "season": "Fall",
    "score": 4,
-   "malScore": 7.45,
+   "malScore": 7.44,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -18638,7 +18659,7 @@
    "year": 2009,
    "season": "Winter",
    "score": 6,
-   "malScore": 6.69,
+   "malScore": 6.7,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -18914,7 +18935,7 @@
    "year": 2008,
    "season": "Winter",
    "score": 6,
-   "malScore": 7.12,
+   "malScore": 7.13,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -20316,7 +20337,7 @@
    "year": 2004,
    "season": "Winter",
    "score": 7,
-   "malScore": 7.17,
+   "malScore": 7.18,
    "type": "TV",
    "episodes": 49,
    "genres": [
@@ -20499,7 +20520,7 @@
    "year": 2003,
    "season": "Spring",
    "score": 7,
-   "malScore": 7.12,
+   "malScore": 7.13,
    "type": "TV",
    "episodes": 104,
    "genres": [
@@ -22294,7 +22315,7 @@
    "year": 1987,
    "season": "Summer",
    "score": 7,
-   "malScore": 6.71,
+   "malScore": 6.72,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22583,7 +22604,7 @@
    "titleEn": "The God of Time",
    "year": 2025,
    "score": 7,
-   "malScore": 6.9,
+   "malScore": 6.91,
    "type": "Manga",
    "chapters": 15,
    "volumes": 2,
@@ -22670,7 +22691,7 @@
    "titleEn": "#ImLookingForZombies",
    "year": 2022,
    "score": 8,
-   "malScore": 6.59,
+   "malScore": 6.6,
    "type": "Manga",
    "chapters": 17,
    "volumes": 3,
@@ -22713,7 +22734,7 @@
    "titleEn": "Goodbye, Eri",
    "year": 2022,
    "score": 3,
-   "malScore": 8.63,
+   "malScore": 8.62,
    "type": "Manga",
    "chapters": null,
    "volumes": 1,
@@ -22800,7 +22821,7 @@
    "titleEn": "Beasts Giving Love",
    "year": 2020,
    "score": 4,
-   "malScore": 7.09,
+   "malScore": 7.06,
    "type": "Manga",
    "chapters": 6,
    "volumes": 2,
@@ -23562,7 +23583,7 @@
    "titleEn": "The Emperor and I",
    "year": 2015,
    "score": 8,
-   "malScore": 7.38,
+   "malScore": 7.39,
    "type": "Manga",
    "chapters": 43,
    "volumes": 4,
@@ -23776,7 +23797,7 @@
    "titleEn": "Go For It, Nakamura!",
    "year": 2014,
    "score": 8,
-   "malScore": 7.83,
+   "malScore": 7.82,
    "type": "Manga",
    "chapters": 11,
    "volumes": 1,
@@ -24382,7 +24403,7 @@
    "titleEn": null,
    "year": 2012,
    "score": 7,
-   "malScore": 7.14,
+   "malScore": 7.13,
    "type": "Manga",
    "chapters": 9,
    "volumes": 1,
