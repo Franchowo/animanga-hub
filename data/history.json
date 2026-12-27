@@ -1,6 +1,28 @@
 {
  "entries": [
   {
+   "id": "2026-12-28-anime-dragon-ball-daima",
+   "kind": "anime",
+   "title": "Dragon Ball DAIMA",
+   "score": 9,
+   "start": "2026-12-12",
+   "end": "2026-12-28",
+   "image": "assets/history/2026-12-28-anime-dragon-ball-daima.webp",
+   "video": "https://i.imgur.com/H4sU12F.mp4",
+   "details": {
+    "episodes": "20",
+    "studio": "Toei Animation",
+    "season": "FALL 2024",
+    "character": "Son, Gokuu"
+   },
+   "ost": {
+    "youtube": "YUDbl9qBihk",
+    "start": 0,
+    "title": "",
+    "loudness": -9.06
+   }
+  },
+  {
    "id": "2026-12-22-anime-mahou-shoujo-ikusei-keikaku-restart",
    "kind": "anime",
    "title": "Mahou Shoujo Ikusei Keikaku: restart",
