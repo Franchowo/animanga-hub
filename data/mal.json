@@ -1,15 +1,15 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-22T18:21:08Z",
+ "syncedAt": "2026-12-27T23:59:39Z",
  "totals": {
-  "completed": 1033,
+  "completed": 1034,
   "mean": 6.51,
-  "episodes": 14610
+  "episodes": 14616
  },
  "manga": {
   "completed": 123,
   "mean": 6.59,
-  "chapters": 3482
+  "chapters": 3484
  },
  "entries": [
   {
@@ -146,7 +146,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 8,
-   "malScore": 8.42,
+   "malScore": 8.39,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -298,7 +298,7 @@
    "year": 2026,
    "season": "Summer",
    "score": 9,
-   "malScore": 8.16,
+   "malScore": 8.15,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -950,7 +950,7 @@
    "year": 2024,
    "season": "Fall",
    "score": 7,
-   "malScore": 7.52,
+   "malScore": 7.51,
    "type": "TV Special",
    "episodes": 2,
    "genres": [
@@ -1117,6 +1117,30 @@
    "cover": "https://cdn.myanimelist.net/images/anime/1514/143260l.jpg",
    "finished": "2026-10-06",
    "aired": "2024-05-24"
+  },
+  {
+   "malId": 56894,
+   "title": "Dragon Ball Daima",
+   "titleEn": "Dragon Ball Daima",
+   "year": 2024,
+   "season": "Fall",
+   "score": 9,
+   "malScore": 7.53,
+   "type": "TV",
+   "episodes": 20,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Shounen"
+   ],
+   "studios": [
+    "Toei Animation"
+   ],
+   "cover": "https://cdn.myanimelist.net/images/anime/1723/145231l.jpg",
+   "finished": "2026-12-28",
+   "aired": "2024-10-11"
   },
   {
    "malId": 52701,
@@ -1493,7 +1517,7 @@
    "year": 2024,
    "season": "Winter",
    "score": 9,
-   "malScore": 8.12,
+   "malScore": 8.11,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -1580,7 +1604,7 @@
    "year": 2024,
    "season": "Fall",
    "score": 8,
-   "malScore": 8.29,
+   "malScore": 8.28,
    "type": "ONA",
    "episodes": 6,
    "genres": [
@@ -1751,7 +1775,7 @@
    "year": 2023,
    "season": "Spring",
    "score": 8,
-   "malScore": 8.52,
+   "malScore": 8.51,
    "type": "TV",
    "episodes": 11,
    "genres": [
@@ -2208,7 +2232,7 @@
    "year": 2023,
    "season": "Fall",
    "score": 8,
-   "malScore": 7.05,
+   "malScore": 7.06,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -2969,7 +2993,7 @@
    "year": 2022,
    "season": "Spring",
    "score": 5,
-   "malScore": 7.36,
+   "malScore": 7.35,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -3012,7 +3036,7 @@
    "year": 2022,
    "season": "Summer",
    "score": 7,
-   "malScore": 6.65,
+   "malScore": 6.64,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -4385,7 +4409,7 @@
    "year": 2021,
    "season": "Fall",
    "score": 6,
-   "malScore": 7.4,
+   "malScore": 7.41,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -5109,7 +5133,7 @@
    "year": 2020,
    "season": "Fall",
    "score": 9,
-   "malScore": 7.95,
+   "malScore": 7.94,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -7058,7 +7082,7 @@
    "year": 2018,
    "season": "Summer",
    "score": 6,
-   "malScore": 7.72,
+   "malScore": 7.71,
    "type": "TV",
    "episodes": 24,
    "genres": [
@@ -10215,7 +10239,7 @@
    "year": 2017,
    "season": "Fall",
    "score": 8,
-   "malScore": 7.51,
+   "malScore": 7.5,
    "type": "TV",
    "episodes": 10,
    "genres": [
@@ -10535,7 +10559,7 @@
    "year": 2017,
    "season": "Fall",
    "score": 2,
-   "malScore": 6.33,
+   "malScore": 6.32,
    "type": "TV",
    "episodes": 6,
    "genres": [],
@@ -10617,7 +10641,7 @@
    "year": 2017,
    "season": "Spring",
    "score": 0,
-   "malScore": 7.38,
+   "malScore": 7.37,
    "type": "Special",
    "episodes": 1,
    "genres": [
@@ -13068,7 +13092,7 @@
    "year": 2016,
    "season": "Spring",
    "score": 6,
-   "malScore": 5.58,
+   "malScore": 5.59,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -13170,7 +13194,7 @@
    "year": 2016,
    "season": "Fall",
    "score": 0,
-   "malScore": 5.84,
+   "malScore": 5.83,
    "type": "Special",
    "episodes": 1,
    "genres": [
@@ -13595,7 +13619,7 @@
    "year": 2015,
    "season": "Summer",
    "score": 8,
-   "malScore": 7.89,
+   "malScore": 7.88,
    "type": "Special",
    "episodes": 3,
    "genres": [
@@ -16282,7 +16306,7 @@
    "year": 2013,
    "season": "Summer",
    "score": 4,
-   "malScore": 6.44,
+   "malScore": 6.45,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -17561,7 +17585,7 @@
    "year": 2012,
    "season": "Fall",
    "score": 7,
-   "malScore": 7.38,
+   "malScore": 7.37,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -18935,7 +18959,7 @@
    "year": 2008,
    "season": "Winter",
    "score": 6,
-   "malScore": 7.13,
+   "malScore": 7.12,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -19049,7 +19073,7 @@
    "year": 2008,
    "season": "Summer",
    "score": 7,
-   "malScore": 6.91,
+   "malScore": 6.92,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -19640,7 +19664,7 @@
    "year": 2006,
    "season": "Spring",
    "score": 8,
-   "malScore": 8.17,
+   "malScore": 8.18,
    "type": "TV",
    "episodes": 26,
    "genres": [
@@ -19750,7 +19774,7 @@
    "year": 2006,
    "season": "Winter",
    "score": 8,
-   "malScore": 7.3,
+   "malScore": 7.31,
    "type": "TV",
    "episodes": 49,
    "genres": [
@@ -21611,7 +21635,7 @@
    "year": 1997,
    "season": "Spring",
    "score": 9,
-   "malScore": 7.5,
+   "malScore": 7.51,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22315,7 +22339,7 @@
    "year": 1987,
    "season": "Summer",
    "score": 7,
-   "malScore": 6.72,
+   "malScore": 6.71,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22458,7 +22482,7 @@
    "year": 1978,
    "season": "Winter",
    "score": 5,
-   "malScore": 7.19,
+   "malScore": 7.2,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -22604,7 +22628,7 @@
    "titleEn": "The God of Time",
    "year": 2025,
    "score": 7,
-   "malScore": 6.91,
+   "malScore": 6.9,
    "type": "Manga",
    "chapters": 15,
    "volumes": 2,
@@ -22648,7 +22672,7 @@
    "titleEn": "Yamada Wants to Be Perfect",
    "year": 2025,
    "score": 6,
-   "malScore": 6.43,
+   "malScore": 6.44,
    "type": "One-shot",
    "chapters": 1,
    "volumes": null,
@@ -22691,7 +22715,7 @@
    "titleEn": "#ImLookingForZombies",
    "year": 2022,
    "score": 8,
-   "malScore": 6.6,
+   "malScore": 6.58,
    "type": "Manga",
    "chapters": 17,
    "volumes": 3,
@@ -23161,7 +23185,7 @@
    "titleEn": "She doesn't know why she lives.",
    "year": 2018,
    "score": 8,
-   "malScore": 7.63,
+   "malScore": 7.62,
    "type": "Manga",
    "chapters": 28,
    "volumes": 2,
@@ -23583,7 +23607,7 @@
    "titleEn": "The Emperor and I",
    "year": 2015,
    "score": 8,
-   "malScore": 7.39,
+   "malScore": 7.38,
    "type": "Manga",
    "chapters": 43,
    "volumes": 4,
@@ -24142,7 +24166,7 @@
    "titleEn": "A Hedgehog in Love",
    "year": 2013,
    "score": 8,
-   "malScore": 7.5,
+   "malScore": 7.49,
    "type": "Manga",
    "chapters": 25,
    "volumes": 5,
@@ -24836,7 +24860,7 @@
    "titleEn": "Ibitsu",
    "year": 2009,
    "score": 9,
-   "malScore": 6.92,
+   "malScore": 6.91,
    "type": "Manga",
    "chapters": 15,
    "volumes": 2,
