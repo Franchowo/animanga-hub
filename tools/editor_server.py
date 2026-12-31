@@ -25,7 +25,6 @@ OVERRIDES = ROOT / "data" / "overrides.json"
 BANNERS = ROOT / "assets" / "banners"
 IMAGE_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif"}
 PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8765
-URL = f"http://localhost:{PORT}/editor.html"
 MILESTONES = ROOT / "data" / "milestones.json"
 UPLOAD_DIRS = {"banners": ROOT / "assets" / "banners", "milestones": ROOT / "assets" / "milestones",
                "years": ROOT / "assets" / "years", "challenges": ROOT / "assets" / "challenges"}
@@ -346,20 +345,53 @@ class Handler(SimpleHTTPRequestHandler):
             self._json(400, {"ok": False, "error": str(e)})
 
 
-def already_running():
-    with socket.socket() as s:
-        s.settimeout(0.5)
-        return s.connect_ex(("127.0.0.1", PORT)) == 0
+def port_in_use(port):
+    # IPv4 e IPv6: "localhost" puede ir a cualquiera de los dos
+    for family, host in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")):
+        try:
+            with socket.socket(family) as s:
+                s.settimeout(0.5)
+                if s.connect_ex((host, port)) == 0:
+                    return True
+        except OSError:  # equipo sin IPv6
+            pass
+    return False
+
+
+def is_editor(port):
+    """True si lo que responde en ese puerto es este editor y no otro programa."""
+    try:
+        with urllib.request.urlopen(f"http://localhost:{port}/api/private-tabs", timeout=3) as r:
+            return "tabs" in json.loads(r.read())
+    except Exception:
+        return False
+
+
+def find_port():
+    """(puerto, ya_abierto): el editor si ya está abierto; si no, el primer puerto libre desde PORT."""
+    free = None
+    for port in range(PORT, PORT + 5):
+        if not port_in_use(port):
+            free = free or port
+        elif is_editor(port):
+            return port, True
+    if free is None:
+        sys.exit(f"Ports {PORT}-{PORT + 4} are all in use by other programs. Close one and try again.")
+    return free, False
 
 
 if __name__ == "__main__":
-    if already_running():
+    port, running = find_port()
+    URL = f"http://localhost:{port}/editor.html"
+    if running:
         print("The editor is already running; opening it in the browser.")
         if "--no-browser" not in sys.argv:
             webbrowser.open(URL)
         sys.exit(0)
+    if port != PORT:
+        print(f"Port {PORT} is in use by another program; using {port} instead.")
     pull_latest()
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"Editor running at {URL}")
     print("Keep this window open while you edit. Close it to stop the editor.")
     if "--no-browser" not in sys.argv:
