@@ -1,6 +1,28 @@
 {
  "entries": [
   {
+   "id": "2026-12-31-anime-cyberpunk-edgerunners-2",
+   "kind": "anime",
+   "title": "Cyberpunk: Edgerunners 2",
+   "score": 8,
+   "start": "2026-12-28",
+   "end": "2026-12-31",
+   "image": "assets/history/2026-12-31-anime-cyberpunk-edgerunners-2.webp",
+   "video": "https://i.imgur.com/W3bGp22.mp4",
+   "details": {
+    "episodes": "10",
+    "studio": "TRIGGER",
+    "season": "FALL 2026",
+    "character": "Yang, Talia"
+   },
+   "ost": {
+    "youtube": "28FoIVNj33Q",
+    "start": 0,
+    "title": "",
+    "loudness": -8.89
+   }
+  },
+  {
    "id": "2026-12-28-anime-dragon-ball-daima",
    "kind": "anime",
    "title": "Dragon Ball DAIMA",
