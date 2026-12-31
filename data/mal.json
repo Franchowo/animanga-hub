@@ -1,15 +1,15 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-31T14:16:34Z",
+ "syncedAt": "2026-12-31T23:36:41Z",
  "totals": {
   "completed": 1035,
   "mean": 6.51,
   "episodes": 14626
  },
  "manga": {
-  "completed": 123,
+  "completed": 124,
   "mean": 6.59,
-  "chapters": 3487
+  "chapters": 3492
  },
  "entries": [
   {
@@ -103,7 +103,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 0,
-   "malScore": 7.28,
+   "malScore": 7.27,
    "type": "Music",
    "episodes": 1,
    "genres": [
@@ -690,7 +690,7 @@
    "year": 2025,
    "season": "Spring",
    "score": 4,
-   "malScore": 6.56,
+   "malScore": 6.57,
    "type": "ONA",
    "episodes": 18,
    "genres": [
@@ -1146,7 +1146,7 @@
    "year": 2024,
    "season": "Fall",
    "score": 9,
-   "malScore": 7.52,
+   "malScore": 7.53,
    "type": "TV",
    "episodes": 20,
    "genres": [
@@ -1582,7 +1582,7 @@
    "year": 2024,
    "season": "Winter",
    "score": 8,
-   "malScore": 7.58,
+   "malScore": 7.57,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -5734,7 +5734,7 @@
    "year": 2019,
    "season": "Winter",
    "score": 5,
-   "malScore": 7.2,
+   "malScore": 7.19,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -12110,7 +12110,7 @@
    "year": 2016,
    "season": "Fall",
    "score": 0,
-   "malScore": 6.55,
+   "malScore": 6.56,
    "type": "Special",
    "episodes": 2,
    "genres": [
@@ -23333,7 +23333,7 @@
    "titleEn": null,
    "year": 2017,
    "score": 7,
-   "malScore": 7.09,
+   "malScore": 7.1,
    "type": "One-shot",
    "chapters": 1,
    "volumes": null,
@@ -24463,6 +24463,27 @@
    "published": "2012-08-23"
   },
   {
+   "malId": 86204,
+   "title": "Kageki Shoujo!",
+   "titleEn": "Kageki Shojo!! The Curtain Rises",
+   "year": 2012,
+   "score": 7,
+   "malScore": 7.6,
+   "type": "Manga",
+   "chapters": 14,
+   "volumes": 2,
+   "genres": [
+    "Drama",
+    "Seinen"
+   ],
+   "magazines": [
+    "Jump X"
+   ],
+   "cover": "https://cdn.myanimelist.net/images/manga/2/149763l.jpg",
+   "finished": "2026-12-31",
+   "published": "2012-05-10"
+  },
+  {
    "malId": 65923,
    "title": "Once Again",
    "titleEn": null,
@@ -25206,7 +25227,7 @@
    "titleEn": null,
    "year": 1991,
    "score": 5,
-   "malScore": 7.63,
+   "malScore": 7.64,
    "type": "Manga",
    "chapters": 5,
    "volumes": 1,
