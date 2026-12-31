@@ -1,6 +1,23 @@
 {
  "entries": [
   {
+   "id": "2026-12-31-manga-kageki-shoujo",
+   "kind": "manga",
+   "title": "Kageki Shoujo!",
+   "score": 7,
+   "start": "2026-12-17",
+   "end": "2026-12-31",
+   "image": "assets/history/2026-12-31-manga-kageki-shoujo.webp",
+   "details": {
+    "chapters": "15",
+    "story": "Saiki, Kumiko",
+    "art": "Saiki, Kumiko"
+   },
+   "melody": {
+    "mood": "hopeful"
+   }
+  },
+  {
    "id": "2026-12-31-anime-cyberpunk-edgerunners-2",
    "kind": "anime",
    "title": "Cyberpunk: Edgerunners 2",
