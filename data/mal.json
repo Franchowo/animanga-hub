@@ -1,15 +1,15 @@
 {
  "user": "Franchowo",
- "syncedAt": "2026-12-27T23:59:39Z",
+ "syncedAt": "2026-12-31T14:16:34Z",
  "totals": {
-  "completed": 1034,
+  "completed": 1035,
   "mean": 6.51,
-  "episodes": 14616
+  "episodes": 14626
  },
  "manga": {
   "completed": 123,
   "mean": 6.59,
-  "chapters": 3484
+  "chapters": 3487
  },
  "entries": [
   {
@@ -74,6 +74,27 @@
    "cover": "https://cdn.myanimelist.net/images/anime/1273/156615l.jpg",
    "finished": "2026-05-02",
    "aired": "2026-05-02"
+  },
+  {
+   "malId": 61990,
+   "title": "Cyberpunk: Edgerunners 2",
+   "titleEn": "Cyberpunk: Edgerunners 2",
+   "year": 2026,
+   "season": "Fall",
+   "score": 8,
+   "malScore": 8.09,
+   "type": "ONA",
+   "episodes": 10,
+   "genres": [
+    "Action",
+    "Sci-Fi"
+   ],
+   "studios": [
+    "Trigger"
+   ],
+   "cover": "https://cdn.myanimelist.net/images/anime/1431/160542l.jpg",
+   "finished": "2026-12-31",
+   "aired": "2026-10-20"
   },
   {
    "malId": 65599,
@@ -146,7 +167,7 @@
    "year": 2026,
    "season": "Fall",
    "score": 8,
-   "malScore": 8.39,
+   "malScore": 8.38,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -669,7 +690,7 @@
    "year": 2025,
    "season": "Spring",
    "score": 4,
-   "malScore": 6.57,
+   "malScore": 6.56,
    "type": "ONA",
    "episodes": 18,
    "genres": [
@@ -1125,7 +1146,7 @@
    "year": 2024,
    "season": "Fall",
    "score": 9,
-   "malScore": 7.53,
+   "malScore": 7.52,
    "type": "TV",
    "episodes": 20,
    "genres": [
@@ -2629,7 +2650,7 @@
    "year": 2023,
    "season": "Summer",
    "score": 7,
-   "malScore": 5.83,
+   "malScore": 5.82,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -2907,7 +2928,7 @@
    "year": 2022,
    "season": "Winter",
    "score": 3,
-   "malScore": 5.85,
+   "malScore": 5.84,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -3187,7 +3208,7 @@
    "year": 2022,
    "season": "Summer",
    "score": 7,
-   "malScore": 8.01,
+   "malScore": 8,
    "type": "Movie",
    "episodes": 1,
    "genres": [
@@ -5713,7 +5734,7 @@
    "year": 2019,
    "season": "Winter",
    "score": 5,
-   "malScore": 7.19,
+   "malScore": 7.2,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -6213,7 +6234,7 @@
    "year": 2019,
    "season": "Winter",
    "score": 8,
-   "malScore": 7.1,
+   "malScore": 7.11,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -9872,7 +9893,7 @@
    "year": 2017,
    "season": "Summer",
    "score": 3,
-   "malScore": 7.07,
+   "malScore": 7.06,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -12089,7 +12110,7 @@
    "year": 2016,
    "season": "Fall",
    "score": 0,
-   "malScore": 6.56,
+   "malScore": 6.55,
    "type": "Special",
    "episodes": 2,
    "genres": [
@@ -12537,7 +12558,7 @@
    "year": 2016,
    "season": "Spring",
    "score": 2,
-   "malScore": 7.2,
+   "malScore": 7.19,
    "type": "ONA",
    "episodes": 20,
    "genres": [
@@ -13031,7 +13052,7 @@
    "year": 2016,
    "season": "Spring",
    "score": 1,
-   "malScore": 5.46,
+   "malScore": 5.45,
    "type": "TV Special",
    "episodes": 1,
    "genres": [],
@@ -13619,7 +13640,7 @@
    "year": 2015,
    "season": "Summer",
    "score": 8,
-   "malScore": 7.88,
+   "malScore": 7.89,
    "type": "Special",
    "episodes": 3,
    "genres": [
@@ -16009,7 +16030,7 @@
    "year": 2014,
    "season": "Summer",
    "score": 8,
-   "malScore": 7.79,
+   "malScore": 7.8,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -18959,7 +18980,7 @@
    "year": 2008,
    "season": "Winter",
    "score": 6,
-   "malScore": 7.12,
+   "malScore": 7.13,
    "type": "TV",
    "episodes": 13,
    "genres": [
@@ -19181,7 +19202,7 @@
    "year": 2008,
    "season": "Summer",
    "score": 7,
-   "malScore": 7.31,
+   "malScore": 7.3,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -20047,7 +20068,7 @@
    "year": 2005,
    "season": "Winter",
    "score": 8,
-   "malScore": 7.27,
+   "malScore": 7.28,
    "type": "TV",
    "episodes": 12,
    "genres": [
@@ -20544,7 +20565,7 @@
    "year": 2003,
    "season": "Spring",
    "score": 7,
-   "malScore": 7.13,
+   "malScore": 7.14,
    "type": "TV",
    "episodes": 104,
    "genres": [
@@ -22694,7 +22715,7 @@
    "titleEn": null,
    "year": 2023,
    "score": 10,
-   "malScore": 6.98,
+   "malScore": 6.99,
    "type": "Manga",
    "chapters": 34,
    "volumes": 3,
@@ -22715,7 +22736,7 @@
    "titleEn": "#ImLookingForZombies",
    "year": 2022,
    "score": 8,
-   "malScore": 6.58,
+   "malScore": 6.59,
    "type": "Manga",
    "chapters": 17,
    "volumes": 3,
@@ -23016,7 +23037,7 @@
    "titleEn": "Endroll Back",
    "year": 2019,
    "score": 7,
-   "malScore": 6.75,
+   "malScore": 6.74,
    "type": "Manga",
    "chapters": 13,
    "volumes": 3,
@@ -23226,7 +23247,7 @@
    "titleEn": null,
    "year": 2018,
    "score": 7,
-   "malScore": 6.88,
+   "malScore": 6.89,
    "type": "Manga",
    "chapters": 10,
    "volumes": 1,
@@ -23607,7 +23628,7 @@
    "titleEn": "The Emperor and I",
    "year": 2015,
    "score": 8,
-   "malScore": 7.38,
+   "malScore": 7.39,
    "type": "Manga",
    "chapters": 43,
    "volumes": 4,
@@ -23667,7 +23688,7 @@
    "titleEn": null,
    "year": 2015,
    "score": 7,
-   "malScore": 7.32,
+   "malScore": 7.31,
    "type": "Manga",
    "chapters": 40,
    "volumes": 2,
@@ -23970,7 +23991,7 @@
    "titleEn": null,
    "year": 2014,
    "score": 7,
-   "malScore": 6.93,
+   "malScore": 6.92,
    "type": "Manga",
    "chapters": 20,
    "volumes": 4,
@@ -24038,7 +24059,7 @@
    "titleEn": null,
    "year": 2014,
    "score": 5,
-   "malScore": 7.2,
+   "malScore": 7.19,
    "type": "Doujinshi",
    "chapters": null,
    "volumes": 1,
@@ -24860,7 +24881,7 @@
    "titleEn": "Ibitsu",
    "year": 2009,
    "score": 9,
-   "malScore": 6.91,
+   "malScore": 6.92,
    "type": "Manga",
    "chapters": 15,
    "volumes": 2,
@@ -25185,7 +25206,7 @@
    "titleEn": null,
    "year": 1991,
    "score": 5,
-   "malScore": 7.64,
+   "malScore": 7.63,
    "type": "Manga",
    "chapters": 5,
    "volumes": 1,
