@@ -8,6 +8,16 @@
    "banner": "assets/challenges/awc-banner.webp",
    "entries": [
     {
+     "year": 2027,
+     "status": "participant",
+     "done": 0,
+     "total": 0,
+     "level": "???",
+     "color": "#fb8149",
+     "badge": "assets/challenges/awc-2027.png?v=1798768251760",
+     "url": ""
+    },
+    {
      "year": 2026,
      "status": "completed",
      "done": 75,
@@ -66,6 +76,16 @@
    "unit": "manga",
    "banner": "assets/challenges/mrc-banner.webp",
    "entries": [
+    {
+     "year": 2027,
+     "status": "participant",
+     "done": 0,
+     "total": 0,
+     "level": "",
+     "color": "#737373",
+     "badge": "",
+     "url": ""
+    },
     {
      "year": 2026,
      "status": "completed",

@@ -96,6 +96,846 @@
    21267,
    648,
    3417
+  ],
+  "images": {
+   "wide": "assets/years/2026-wide.png",
+   "tall": "assets/years/2026-tall.png"
+  }
+ },
+ "stats": {
+  "year": 2026,
+  "asOf": "2027-01-01",
+  "anime": {
+   "completed": 1035,
+   "mean": 6.51,
+   "episodes": 14626
+  },
+  "manga": {
+   "completed": 124,
+   "mean": 6.59,
+   "chapters": 3492
+  },
+  "months": [
+   11,
+   2,
+   10,
+   9,
+   8,
+   10,
+   4,
+   6,
+   9,
+   6,
+   1,
+   7
+  ],
+  "prevMonths": [
+   5,
+   8,
+   15,
+   5,
+   4,
+   18,
+   8,
+   6,
+   9,
+   2,
+   1,
+   5
+  ],
+  "total": 83,
+  "prevTotal": 86,
+  "change": -3.49,
+  "yearMean": 6.81,
+  "genres": [
+   {
+    "name": "Shounen",
+    "count": 156,
+    "mean": 7.3
+   },
+   {
+    "name": "Adventure",
+    "count": 212,
+    "mean": 7.24
+   },
+   {
+    "name": "Suspense",
+    "count": 98,
+    "mean": 7.11
+   },
+   {
+    "name": "Mystery",
+    "count": 87,
+    "mean": 7.01
+   },
+   {
+    "name": "Drama",
+    "count": 274,
+    "mean": 6.99
+   }
+  ],
+  "studios": [
+   {
+    "name": "ufotable",
+    "count": 20,
+    "mean": 8.35
+   },
+   {
+    "name": "White Fox",
+    "count": 20,
+    "mean": 8.1
+   },
+   {
+    "name": "Wit Studio",
+    "count": 19,
+    "mean": 8.0
+   },
+   {
+    "name": "Kinema Citrus",
+    "count": 15,
+    "mean": 7.53
+   },
+   {
+    "name": "OLM",
+    "count": 34,
+    "mean": 7.5
+   }
+  ],
+  "seasonals": {
+   "Winter": {
+    "count": 4,
+    "featured": {
+     "malId": 59978,
+     "title": "Sousou no Frieren 2nd Season",
+     "cover": "https://cdn.myanimelist.net/images/anime/1921/154528l.jpg",
+     "score": 9
+    },
+    "options": [
+     {
+      "malId": 59978,
+      "title": "Sousou no Frieren 2nd Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1921/154528l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 60058,
+      "title": "[Oshi no Ko] 3rd Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1979/153329l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 57658,
+      "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+      "cover": "https://cdn.myanimelist.net/images/anime/1659/154920l.jpg",
+      "score": 4
+     },
+     {
+      "malId": 59711,
+      "title": "Shibou Yuugi de Meshi wo Kuu.",
+      "cover": "https://cdn.myanimelist.net/images/anime/1834/151169l.jpg",
+      "score": 3
+     }
+    ]
+   },
+   "Spring": {
+    "count": 5,
+    "featured": {
+     "malId": 61316,
+     "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+     "cover": "https://cdn.myanimelist.net/images/anime/1540/155824l.jpg",
+     "score": 10
+    },
+    "options": [
+     {
+      "malId": 61316,
+      "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1540/155824l.jpg",
+      "score": 10
+     },
+     {
+      "malId": 51553,
+      "title": "Tongari Boushi no Atelier",
+      "cover": "https://cdn.myanimelist.net/images/anime/1726/155542l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 59983,
+      "title": "Tsue to Tsurugi no Wistoria Season 2",
+      "cover": "https://cdn.myanimelist.net/images/anime/1190/155788l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 63130,
+      "title": "Boku no Hero Academia: More",
+      "cover": "https://cdn.myanimelist.net/images/anime/1273/156615l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 63857,
+      "title": "Tsue to Tsurugi no Wistoria Recap",
+      "cover": "https://cdn.myanimelist.net/images/anime/1030/156425l.jpg",
+      "score": 0
+     }
+    ]
+   },
+   "Summer": {
+    "count": 6,
+    "featured": {
+     "malId": 59193,
+     "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+     "cover": "https://cdn.myanimelist.net/images/anime/1527/158340l.jpg",
+     "score": 9
+    },
+    "options": [
+     {
+      "malId": 59193,
+      "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+      "cover": "https://cdn.myanimelist.net/images/anime/1527/158340l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 62076,
+      "title": "Super no Ura de Yani Suu Futari",
+      "cover": "https://cdn.myanimelist.net/images/anime/1768/156339l.jpg",
+      "score": 9
+     },
+     {
+      "malId": 61607,
+      "title": "Shiguang Dailiren III",
+      "cover": "https://cdn.myanimelist.net/images/anime/1559/159496l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 62811,
+      "title": "Kimi no Koto ga Daidaidaidaidaisuki na 100-nin no Kanojo 3rd Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1755/159708l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 49233,
+      "title": "Youjo Senki II",
+      "cover": "https://cdn.myanimelist.net/images/anime/1917/158371l.jpg",
+      "score": 7
+     },
+     {
+      "malId": 64107,
+      "title": "Boku no Hero Academia: I Am a Hero Too",
+      "cover": "https://cdn.myanimelist.net/images/anime/1397/159346l.jpg",
+      "score": 7
+     }
+    ]
+   },
+   "Fall": {
+    "count": 4,
+    "featured": {
+     "malId": 61990,
+     "title": "Cyberpunk: Edgerunners 2",
+     "cover": "https://cdn.myanimelist.net/images/anime/1431/160542l.jpg",
+     "score": 8
+    },
+    "options": [
+     {
+      "malId": 61987,
+      "title": "Kusuriya no Hitorigoto 3rd Season",
+      "cover": "https://cdn.myanimelist.net/images/anime/1028/160277l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 61990,
+      "title": "Cyberpunk: Edgerunners 2",
+      "cover": "https://cdn.myanimelist.net/images/anime/1431/160542l.jpg",
+      "score": 8
+     },
+     {
+      "malId": 54344,
+      "title": "Mahou Shoujo Ikusei Keikaku: Restart",
+      "cover": "https://cdn.myanimelist.net/images/anime/1518/160127l.jpg",
+      "score": 6
+     },
+     {
+      "malId": 65599,
+      "title": "Evergreen",
+      "cover": "https://cdn.myanimelist.net/images/anime/1619/161464l.jpg",
+      "score": 0
+     }
+    ]
+   }
+  },
+  "completed": [
+   {
+    "malId": 61316,
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1540/155824l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 58514,
+    "title": "Kusuriya no Hitorigoto 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1025/147458l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 58883,
+    "title": "Dead Dead Demons Dededede Destruction (ONA)",
+    "cover": "https://cdn.myanimelist.net/images/anime/1528/143212l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 59978,
+    "title": "Sousou no Frieren 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1921/154528l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 60058,
+    "title": "[Oshi no Ko] 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1979/153329l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 59193,
+    "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1527/158340l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 51553,
+    "title": "Tongari Boushi no Atelier",
+    "cover": "https://cdn.myanimelist.net/images/anime/1726/155542l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 51440,
+    "title": "Sasaki to Miyano Movie: Sotsugyou-hen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1574/128922l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 486,
+    "title": "Kino no Tabi: The Beautiful World",
+    "cover": "https://cdn.myanimelist.net/images/anime/1763/95397l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 38088,
+    "title": "Digimon Adventure: Last Evolution Kizuna",
+    "cover": "https://cdn.myanimelist.net/images/anime/1654/104884l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 62076,
+    "title": "Super no Ura de Yani Suu Futari",
+    "cover": "https://cdn.myanimelist.net/images/anime/1768/156339l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 2450,
+    "title": "Crayon Shin-chan Movie 09: Arashi wo Yobu Mouretsu! Otona Teikoku no Gyakushuu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1824/94859l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 56894,
+    "title": "Dragon Ball Daima",
+    "cover": "https://cdn.myanimelist.net/images/anime/1723/145231l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 522,
+    "title": "Metropolis",
+    "cover": "https://cdn.myanimelist.net/images/anime/1843/160607l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 5684,
+    "title": "Fresh Precure!",
+    "cover": "https://cdn.myanimelist.net/images/anime/9/21267l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 58222,
+    "title": "Given Movie 3: Umi e",
+    "cover": "https://cdn.myanimelist.net/images/anime/1663/144261l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 61607,
+    "title": "Shiguang Dailiren III",
+    "cover": "https://cdn.myanimelist.net/images/anime/1559/159496l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 61987,
+    "title": "Kusuriya no Hitorigoto 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1028/160277l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 48561,
+    "title": "Jujutsu Kaisen 0 Movie",
+    "cover": "https://cdn.myanimelist.net/images/anime/1121/119044l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 57433,
+    "title": "Seishun Buta Yarou wa Santa Claus no Yume wo Minai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1823/149858l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 59983,
+    "title": "Tsue to Tsurugi no Wistoria Season 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1190/155788l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 61990,
+    "title": "Cyberpunk: Edgerunners 2",
+    "cover": "https://cdn.myanimelist.net/images/anime/1431/160542l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 63130,
+    "title": "Boku no Hero Academia: More",
+    "cover": "https://cdn.myanimelist.net/images/anime/1273/156615l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 54791,
+    "title": "Given Movie 2: Hiiragi Mix",
+    "cover": "https://cdn.myanimelist.net/images/anime/1095/140582l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 62811,
+    "title": "Kimi no Koto ga Daidaidaidaidaisuki na 100-nin no Kanojo 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1755/159708l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 48171,
+    "title": "Summer Ghost",
+    "cover": "https://cdn.myanimelist.net/images/anime/1651/117943l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 322,
+    "title": "Paradise Kiss",
+    "cover": "https://cdn.myanimelist.net/images/anime/7/80636l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 40615,
+    "title": "Umibe no Étranger",
+    "cover": "https://cdn.myanimelist.net/images/anime/1668/108792l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 8362,
+    "title": "Crayon Shin-chan Movie 08: Arashi wo Yobu Jungle",
+    "cover": "https://cdn.myanimelist.net/images/anime/13/22024l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 36466,
+    "title": "Digimon Adventure tri. 6: Bokura no Mirai",
+    "cover": "https://cdn.myanimelist.net/images/anime/10/88936l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 8074,
+    "title": "Highschool of the Dead",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/78311l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 57907,
+    "title": "Tate no Yuusha no Nariagari Season 4",
+    "cover": "https://cdn.myanimelist.net/images/anime/1638/150592l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 49523,
+    "title": "Digimon Adventure 02: The Beginning",
+    "cover": "https://cdn.myanimelist.net/images/anime/1331/137453l.jpg",
+    "score": 8
+   },
+   {
+    "malId": 721,
+    "title": "Princess Tutu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1145/93646l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 40421,
+    "title": "Given Movie 1",
+    "cover": "https://cdn.myanimelist.net/images/anime/1648/111422l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 49233,
+    "title": "Youjo Senki II",
+    "cover": "https://cdn.myanimelist.net/images/anime/1917/158371l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 36106,
+    "title": "Shingeki no Kyojin: Lost Girls",
+    "cover": "https://cdn.myanimelist.net/images/anime/3/89417l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 1379,
+    "title": "Kino no Tabi: The Beautiful World - Nanika wo Suru Tame ni - Life Goes On.",
+    "cover": "https://cdn.myanimelist.net/images/anime/5/73888l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 2175,
+    "title": "Kino no Tabi: The Beautiful World - Byouki no Kuni - For You",
+    "cover": "https://cdn.myanimelist.net/images/anime/8/73906l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 52364,
+    "title": "Hirano to Kagiura",
+    "cover": "https://cdn.myanimelist.net/images/anime/1818/134200l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 32551,
+    "title": "Digimon Adventure tri. 3: Kokuhaku",
+    "cover": "https://cdn.myanimelist.net/images/anime/4/82612l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 41567,
+    "title": "Isekai Quartet Movie: Another World",
+    "cover": "https://cdn.myanimelist.net/images/anime/1222/122000l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 61851,
+    "title": "Isekai Quartet 3",
+    "cover": "https://cdn.myanimelist.net/images/anime/1044/152103l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 64107,
+    "title": "Boku no Hero Academia: I Am a Hero Too",
+    "cover": "https://cdn.myanimelist.net/images/anime/1397/159346l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 34299,
+    "title": "Digimon Adventure tri. 4: Soushitsu",
+    "cover": "https://cdn.myanimelist.net/images/anime/10/82613l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 273,
+    "title": "Mahoutsukai ni Taisetsu na Koto",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/18931l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 59277,
+    "title": "Kanojo, Okarishimasu 4th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1071/150808l.jpg",
+    "score": 7
+   },
+   {
+    "malId": 51009,
+    "title": "Jujutsu Kaisen 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1792/138022l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 40748,
+    "title": "Jujutsu Kaisen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1171/109222l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 32108,
+    "title": "Digimon Adventure tri. 2: Ketsui",
+    "cover": "https://cdn.myanimelist.net/images/anime/2/77425l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 50694,
+    "title": "Summer Pockets",
+    "cover": "https://cdn.myanimelist.net/images/anime/1691/148602l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 33983,
+    "title": "Onihei",
+    "cover": "https://cdn.myanimelist.net/images/anime/1330/133826l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 28149,
+    "title": "Nihon Animator Mihonichi",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/71901l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 3692,
+    "title": "Yes! Precure 5 GoGo!",
+    "cover": "https://cdn.myanimelist.net/images/anime/1149/90381l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 953,
+    "title": "Juu Ou Sei",
+    "cover": "https://cdn.myanimelist.net/images/anime/1355/115472l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 34962,
+    "title": "Digimon Adventure tri. 5: Kyousei",
+    "cover": "https://cdn.myanimelist.net/images/anime/1743/93826l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 6178,
+    "title": "Pokemon Movie 12: Arceus Choukoku no Jikuu e",
+    "cover": "https://cdn.myanimelist.net/images/anime/8/21315l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 8475,
+    "title": "Asura",
+    "cover": "https://cdn.myanimelist.net/images/anime/7/44289l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 54344,
+    "title": "Mahou Shoujo Ikusei Keikaku: Restart",
+    "cover": "https://cdn.myanimelist.net/images/anime/1518/160127l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 670,
+    "title": "Lamune",
+    "cover": "https://cdn.myanimelist.net/images/anime/4/15900l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 38341,
+    "title": "Bai Niao",
+    "cover": "https://cdn.myanimelist.net/images/anime/1354/112739l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 32447,
+    "title": "Nora to Oujo to Noraneko Heart",
+    "cover": "https://cdn.myanimelist.net/images/anime/1969/116702l.jpg",
+    "score": 6
+   },
+   {
+    "malId": 35737,
+    "title": "Pluto",
+    "cover": "https://cdn.myanimelist.net/images/anime/1021/138568l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 51986,
+    "title": "Pui Pui Molcar: Driving School",
+    "cover": "https://cdn.myanimelist.net/images/anime/1382/125361l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 41206,
+    "title": "Digimon Adventure: 20-shuunen Memorial Story",
+    "cover": "https://cdn.myanimelist.net/images/anime/1554/105788l.jpg",
+    "score": 5
+   },
+   {
+    "malId": 57658,
+    "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1659/154920l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 3701,
+    "title": "Kaiba",
+    "cover": "https://cdn.myanimelist.net/images/anime/1959/147908l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 54968,
+    "title": "Giji Harem",
+    "cover": "https://cdn.myanimelist.net/images/anime/1607/143547l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 570,
+    "title": "Jin-Rou",
+    "cover": "https://cdn.myanimelist.net/images/anime/1323/103343l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 1965,
+    "title": "Sola",
+    "cover": "https://cdn.myanimelist.net/images/anime/7/46119l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 3174,
+    "title": "Sola Specials",
+    "cover": "https://cdn.myanimelist.net/images/anime/10/21665l.jpg",
+    "score": 4
+   },
+   {
+    "malId": 875,
+    "title": "Mind Game",
+    "cover": "https://cdn.myanimelist.net/images/anime/1861/112656l.jpg",
+    "score": 3
+   },
+   {
+    "malId": 59711,
+    "title": "Shibou Yuugi de Meshi wo Kuu.",
+    "cover": "https://cdn.myanimelist.net/images/anime/1834/151169l.jpg",
+    "score": 3
+   },
+   {
+    "malId": 21267,
+    "title": "Go! Go! 575",
+    "cover": "https://cdn.myanimelist.net/images/anime/12/75228l.jpg",
+    "score": 3
+   },
+   {
+    "malId": 36001,
+    "title": "Alice or Alice",
+    "cover": "https://cdn.myanimelist.net/images/anime/1033/116744l.jpg",
+    "score": 3
+   },
+   {
+    "malId": 648,
+    "title": "Tsuki wa Higashi ni Hi wa Nishi ni: Operation Sanctuary",
+    "cover": "https://cdn.myanimelist.net/images/anime/1/648l.jpg",
+    "score": 2
+   },
+   {
+    "malId": 3417,
+    "title": "Yawaraka Sangokushi Tsukisase!! Ryofuko-chan",
+    "cover": "https://cdn.myanimelist.net/images/anime/2/25313l.jpg",
+    "score": 1
+   },
+   {
+    "malId": 49053,
+    "title": "Given: Uragawa no Sonzai",
+    "cover": "https://cdn.myanimelist.net/images/anime/1031/115154l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 65599,
+    "title": "Evergreen",
+    "cover": "https://cdn.myanimelist.net/images/anime/1619/161464l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 58920,
+    "title": "Dead Dead Demons Dededede Destruction (ONA) Episode 0",
+    "cover": "https://cdn.myanimelist.net/images/anime/1514/143260l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 63857,
+    "title": "Tsue to Tsurugi no Wistoria Recap",
+    "cover": "https://cdn.myanimelist.net/images/anime/1030/156425l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 28077,
+    "title": "Go! Go! 575: Meippai ni, Hajiketeru?",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/68433l.jpg",
+    "score": 0
+   },
+   {
+    "malId": 32760,
+    "title": "Bungaku Shounen no Yuuutsu",
+    "cover": "https://cdn.myanimelist.net/images/anime/11/78588l.jpg",
+    "score": 0
+   }
+  ],
+  "top10": [
+   61316,
+   58883,
+   58514,
+   51553,
+   59193,
+   5684,
+   56894,
+   59978,
+   486,
+   60058
+  ],
+  "top10Items": [
+   {
+    "malId": 61316,
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1540/155824l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 58883,
+    "title": "Dead Dead Demons Dededede Destruction (ONA)",
+    "cover": "https://cdn.myanimelist.net/images/anime/1528/143212l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 58514,
+    "title": "Kusuriya no Hitorigoto 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1025/147458l.jpg",
+    "score": 10
+   },
+   {
+    "malId": 51553,
+    "title": "Tongari Boushi no Atelier",
+    "cover": "https://cdn.myanimelist.net/images/anime/1726/155542l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 59193,
+    "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+    "cover": "https://cdn.myanimelist.net/images/anime/1527/158340l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 5684,
+    "title": "Fresh Precure!",
+    "cover": "https://cdn.myanimelist.net/images/anime/9/21267l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 56894,
+    "title": "Dragon Ball Daima",
+    "cover": "https://cdn.myanimelist.net/images/anime/1723/145231l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 59978,
+    "title": "Sousou no Frieren 2nd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1921/154528l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 486,
+    "title": "Kino no Tabi: The Beautiful World",
+    "cover": "https://cdn.myanimelist.net/images/anime/1763/95397l.jpg",
+    "score": 9
+   },
+   {
+    "malId": 60058,
+    "title": "[Oshi no Ko] 3rd Season",
+    "cover": "https://cdn.myanimelist.net/images/anime/1979/153329l.jpg",
+    "score": 9
+   }
   ]
- }
+ },
+ "frozen": true,
+ "frozenAt": "2027-01-01T01:53:43Z"
 }
