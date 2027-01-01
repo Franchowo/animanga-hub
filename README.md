@@ -64,6 +64,7 @@ The editor pulls those updates when it opens, and **Publish** merges with them b
 - You choose the Top 10 order, the featured anime of each season and the avatar. Everything else comes from MAL.
 - The current year is not public. On **1 January** the MAL sync closes the previous year (its numbers are frozen) and it appears on the site.
 - Rules: completed = finish date in that year; Top 5 genres/studios = best mean score across all your history up to that year (genres with at least 5% of your scored anime, studios with at least 15); seasonals = premiered that year by month (Winter Jan–Mar, Spring Apr–Jun, Summer Jul–Sep, Fall Oct–Dec) and watched that year.
+- Top 5 genres and studios show their genre icon and studio logo. The 2026 PNGs were saved before that, so they don't have them.
 - 2025 and earlier are kept as the original images.
 
 ## Rules

@@ -1,5 +1,6 @@
 // Dibuja la plantilla "wrapped" de un año a partir de sus estadísticas (data/years/AAAA.json o la API del editor).
-// Wrapped.render(stats, { format: "wide" | "tall", profile, avatar, imgUrl }) -> HTMLElement
+// Wrapped.render(stats, { format: "wide" | "tall", profile, avatar, imgUrl, studios }) -> HTMLElement
+// Los géneros llevan su icono (genre-icons.js) y los estudios su logo (studios: data/studios.json).
 window.Wrapped = (function () {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (n, d = 0) => n == null ? "–" : Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -38,11 +39,13 @@ window.Wrapped = (function () {
       </div><div class="lbl">${MONTHS[i]}</div></div>`;
     }).join("");
 
-    const rank = rows => {
+    const logo = n => opt.studios?.[n]?.logo;
+    const studioIcon = n => logo(n) ? `<img src="${img(logo(n))}" alt="">` : `<b>${esc(n[0])}</b>`;
+    const rank = (rows, icon) => {
       const hi = Math.max(...rows.map(r => r.mean), 1), lo = Math.min(...rows.map(r => r.mean));
       return `<ul class="wr-rank">${rows.map(r => {
         const w = 42 + (r.mean - lo) / Math.max(hi - lo, .01) * 48; // 42–90 % del ancho
-        return `<li><span class="bar" style="width:${w}%">${esc(r.name)}</span><span class="wr-num">${fmt(r.mean, 2)}</span></li>`;
+        return `<li><span class="ic">${icon(r.name)}</span><span class="bar" style="width:${w}%">${esc(r.name)}</span><span class="wr-num">${fmt(r.mean, 2)}</span></li>`;
       }).join("")}</ul>`;
     };
 
@@ -95,8 +98,8 @@ window.Wrapped = (function () {
         <div class="wr-bars">${bars}</div>
       </section>
       <section class="wr-card wr-gs">
-        <div><h2 class="wr-h">Top 5 <b>Genres</b></h2>${rank(st.genres)}</div>
-        <div><h2 class="wr-h">Top 5 <b>Studios</b></h2>${rank(st.studios)}</div>
+        <div><h2 class="wr-h">Top 5 <b>Genres</b></h2>${rank(st.genres, GenreIcons.svg)}</div>
+        <div><h2 class="wr-h">Top 5 <b>Studios</b></h2>${rank(st.studios, studioIcon)}</div>
       </section>
       <section class="wr-card wr-seas">
         <h2 class="wr-h">Seasonals <b>${y}</b></h2>

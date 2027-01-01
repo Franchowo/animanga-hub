@@ -48,6 +48,10 @@ html.has-bg body.hub { background-image: none; }
 .hub-btn.soon:hover { transform: none; box-shadow: 0 2px 0 rgba(0, 0, 0, .08); background: var(--brand); }
 .hub-btn.alt.soon:hover { background: var(--brand-soft); }
 
+/* Sin barra de scroll aunque el navegador redondee mal el alto (zoom, escala de Windows) */
+@media (min-height: 300px) {
+  html:has(body.hub) { overflow: hidden; }
+}
 /* Pantallas muy bajas (móvil en horizontal): título en una línea y tres columnas */
 @media (max-height: 480px) {
   .hub-title br { display: none; }

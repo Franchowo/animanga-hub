@@ -2,12 +2,13 @@
   const { esc, colorFor } = Hub;
   const $ = id => document.getElementById(id);
   const year = Number(new URLSearchParams(location.search).get("y"));
-  let idx, data, profile;
+  let idx, data, profile, studios;
   try {
-    [idx, data, profile] = await Promise.all([
+    [idx, data, profile, studios] = await Promise.all([
       Hub.getJson("data/years/index.json"),
       Hub.getJson(`data/years/${year}.json`),
-      Hub.getJson("data/profile.json", {})
+      Hub.getJson("data/profile.json", {}),
+      Hub.getJson("data/studios.json", {})
     ]);
   } catch {
     $("main").innerHTML = `<p class="error">No wrapped found for ${esc(year || "that year")}.</p>`;
@@ -40,7 +41,7 @@
   } else {
     const small = matchMedia("(max-width: 700px)");
     const draw = () => Wrapped.mount($("wrapped"), Wrapped.render(st, {
-      format: small.matches ? "tall" : "wide", profile, avatar: data.picks?.avatar || profile.avatar,
+      format: small.matches ? "tall" : "wide", profile, studios, avatar: data.picks?.avatar || profile.avatar,
       yearsOnMal: data.picks?.yearsOnMal
     }));
     draw();

@@ -12,6 +12,7 @@
     return; // sin servidor no hay estadísticas en vivo
   }
   profile = await Hub.getJson("data/profile.json", {});
+  const studios = await Hub.getJson("data/studios.json", {});   // logos de los estudios
 
   function setDirty(v) {
     dirty = v;
@@ -56,7 +57,7 @@
     return st;
   }
   const renderOpts = extra => ({
-    profile, avatar: picks.avatar || profile.avatar, yearsOnMal: picks.yearsOnMal ?? null, imgUrl: proxied, ...extra
+    profile, studios, avatar: picks.avatar || profile.avatar, yearsOnMal: picks.yearsOnMal ?? null, imgUrl: proxied, ...extra
   });
 
   function renderPreviews() {
