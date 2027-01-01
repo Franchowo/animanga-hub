@@ -6,30 +6,33 @@ body.hub {
     radial-gradient(circle, #c9c3c6 1.4px, transparent 1.6px);
   background-size: 97px 89px, 14px 14px;
   background-position: 7px 3px, 0 0;
-  min-height: 100vh;
+  /* La portada ocupa justo la pantalla: los botones se reparten el alto que queda, sin scroll */
+  display: flex; flex-direction: column; height: 100vh; height: 100dvh;
 }
 /* Con el fondo animado activo, los puntos fijos sobran */
 html.has-bg body.hub { background-image: none; }
-.hub .wrap { max-width: 1080px; }
+.hub .wrap { max-width: 1080px; width: 100%; }
+.hub main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.hub .footer { padding-bottom: clamp(6px, 2vh, 28px); }
 
-.hub-header { text-align: center; padding: 64px 0 12px; }
+.hub-header { text-align: center; padding-top: clamp(8px, 5vh, 64px); }
 .hub-title {
-  font: 400 clamp(2.2rem, 7vw, 4.2rem)/1 var(--display);
+  font: 400 clamp(1.3rem, min(9vw, 8vh), 4.2rem)/1 var(--display);
   text-transform: uppercase; letter-spacing: 1px; margin: 0; color: var(--dark);
 }
 .hub-title span { color: var(--brand); }
-.hub-sub { font: 400 1.25rem var(--display); color: var(--brand); margin: 22px 0 18px; letter-spacing: .5px; }
+.hub-sub { font: 400 clamp(.85rem, 2.6vh, 1.25rem) var(--display); color: var(--brand); margin: clamp(4px, 2vh, 22px) 0 clamp(6px, 2vh, 18px); letter-spacing: .5px; }
 
-.hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 40px; }
+.hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr .46fr .46fr; gap: clamp(6px, 1.6vh, 14px); flex: 0 1 680px; min-height: 0; margin-bottom: clamp(6px, 2vh, 28px); }
 .hub-btn {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  aspect-ratio: 1.55 / 1; border-radius: var(--r-sm); text-decoration: none; color: #fff;
-  font: 400 clamp(1rem, 2vw, 1.45rem)/1.15 var(--display); text-transform: uppercase; letter-spacing: .5px; text-align: center;
+  min-height: 0; border-radius: var(--r-sm); text-decoration: none; color: #fff;
+  font: 400 clamp(.8rem, min(4.6vw, 3.4vh), 1.45rem)/1.15 var(--display); text-transform: uppercase; letter-spacing: .5px; text-align: center;
   background: var(--brand); border: 1px solid rgba(0, 0, 0, .15); box-shadow: 0 2px 0 rgba(0, 0, 0, .08);
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 .hub-btn.alt { background: var(--brand-soft); }
-.hub-btn.wide { grid-column: 1 / -1; aspect-ratio: auto; min-height: 92px; background: linear-gradient(110deg, #2a1745, var(--brand) 55%, #4cbeb9); }
+.hub-btn.wide { grid-column: 1 / -1; background: linear-gradient(110deg, #2a1745, var(--brand) 55%, #4cbeb9); }
 .hub-btn.wide:hover { background: linear-gradient(110deg, #1f1035, var(--brand-dark) 55%, #3aa39f); }
 .hub-btn.tastes { background: linear-gradient(110deg, var(--brand), #ff8c4b 55%, #e2a91d); }
 .hub-btn.tastes:hover { background: linear-gradient(110deg, var(--brand-dark), #e8742f 55%, #c8920f); }
@@ -45,7 +48,10 @@ html.has-bg body.hub { background-image: none; }
 .hub-btn.soon:hover { transform: none; box-shadow: 0 2px 0 rgba(0, 0, 0, .08); background: var(--brand); }
 .hub-btn.alt.soon:hover { background: var(--brand-soft); }
 
-@media (max-width: 760px) {
-  .hub-grid { grid-template-columns: repeat(2, 1fr); }
-  .hub-btn { font-size: 1.25rem; }
+/* Pantallas muy bajas (móvil en horizontal): título en una línea y tres columnas */
+@media (max-height: 480px) {
+  .hub-title br { display: none; }
+}
+@media (max-width: 760px) and (min-height: 481px) {
+  .hub-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr) .6fr .6fr; }
 }
