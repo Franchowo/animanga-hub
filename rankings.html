@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <title>Genres &amp; Studios · Franchowo AniManga Hub</title>
+  <meta name="description" content="Franchowo's favourite anime genres and studios, ranked by mean score, with every rise and drop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/alltime.css">
+  <link rel="stylesheet" href="assets/rankings.css">
+  <script src="assets/bg.js" defer></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <a href="index.html">← Hub</a>
+      <span class="spacer"></span>
+    </div>
+  </div>
+
+  <main class="wrap at-wrap" id="main">
+    <div class="at-head">
+      <h1>Genres &amp; <b>Studios</b></h1>
+      <p class="at-lead">Which genres and studios I rate best, by the mean of my scores. Anime I haven't scored don't count, and a studio needs at least 5 scored anime to get in.</p>
+      <div class="kind-switch" id="boards" role="group" aria-label="Ranking">
+        <button type="button" data-b="genres">Genres</button>
+        <button type="button" data-b="studios">Studios</button>
+      </div>
+    </div>
+    <section class="tr-last" id="last" aria-label="Last change" hidden></section>
+    <section id="top" aria-label="Top 10"></section>
+    <section class="at-rest tr-rest" id="rest" aria-labelledby="rest-title" hidden>
+      <div class="at-rest-head"><h2 id="rest-title">The rest of the ranking</h2></div>
+      <ol class="at-list" id="list" start="11"></ol>
+    </section>
+    <details class="at-log tr-log" id="log" hidden><summary>Previous changes</summary><ul class="lg-list" id="log-list"></ul></details>
+  </main>
+
+  <dialog class="tr-dialog" id="detail" aria-labelledby="detail-title"></dialog>
+
+  <footer class="footer">Anime data linked with <a href="https://myanimelist.net/animelist/Franchowo" target="_blank" rel="noopener">MyAnimeList</a></footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/genre-icons.js"></script>
+  <script src="assets/rankings.js"></script>
+</body>
+</html>

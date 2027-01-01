@@ -177,6 +177,7 @@ def main():
             print(f"No changes in your list ({len(entries)} anime); nothing written.")
             fetch_banners()
             close_years()
+            update_rankings(raw)
             return False
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -192,6 +193,7 @@ def main():
     print(f"{len(raw)} in list, {len(entries)} completed ({sum(1 for x in entries if x['score'])} scored) -> {OUT}  (no year: {no_year})")
     fetch_banners()
     close_years()
+    update_rankings(raw)
     return True
 
 
@@ -207,6 +209,21 @@ def fetch_banners():
         anilist_relations.main()
     except Exception as e:
         print(f"Could not fetch AniList relations: {e}")
+
+
+def update_rankings(raw):
+    """Ranking de géneros y estudios (con sus cambios) y logos de los estudios nuevos."""
+    try:
+        import taste_ranks
+        if taste_ranks.update():
+            print("Genre and studio rankings updated.")
+    except Exception as e:  # nunca debe romper la sincronización
+        print(f"Could not update the rankings: {e}")
+    try:
+        import studio_logos
+        studio_logos.main(raw)
+    except Exception as e:
+        print(f"Could not fetch studio logos: {e}")
 
 
 def close_years():

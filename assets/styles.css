@@ -31,6 +31,8 @@ html.has-bg body.hub { background-image: none; }
 .hub-btn.alt { background: var(--brand-soft); }
 .hub-btn.wide { grid-column: 1 / -1; aspect-ratio: auto; min-height: 92px; background: linear-gradient(110deg, #2a1745, var(--brand) 55%, #4cbeb9); }
 .hub-btn.wide:hover { background: linear-gradient(110deg, #1f1035, var(--brand-dark) 55%, #3aa39f); }
+.hub-btn.tastes { background: linear-gradient(110deg, var(--brand), #ff8c4b 55%, #e2a91d); }
+.hub-btn.tastes:hover { background: linear-gradient(110deg, var(--brand-dark), #e8742f 55%, #c8920f); }
 .hub-btn:hover, .hub-btn:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(212, 8, 79, .28); }
 .hub-btn:hover { background: var(--brand-dark); }
 .hub-btn.alt:hover { background: var(--brand-soft-dark); }

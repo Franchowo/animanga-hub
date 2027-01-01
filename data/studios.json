@@ -1,0 +1,287 @@
+{
+ "8bit": {
+  "checked": "2027-01-01",
+  "id": 441,
+  "logo": "assets/studios/441.jpg"
+ },
+ "A-1 Pictures": {
+  "checked": "2027-01-01",
+  "id": 56,
+  "logo": "assets/studios/56.jpg"
+ },
+ "AIC": {
+  "checked": "2027-01-01",
+  "id": 48,
+  "logo": "assets/studios/48.jpg"
+ },
+ "Actas": {
+  "checked": "2027-01-01",
+  "id": 60,
+  "logo": "assets/studios/60.jpg"
+ },
+ "Bibury Animation Studios": {
+  "checked": "2027-01-01",
+  "id": 1722,
+  "logo": "assets/studios/1722.jpg"
+ },
+ "Bones": {
+  "checked": "2027-01-01",
+  "id": 4,
+  "logo": "assets/studios/4.jpg"
+ },
+ "Brain's Base": {
+  "checked": "2027-01-01",
+  "id": 112,
+  "logo": "assets/studios/112.png"
+ },
+ "C2C": {
+  "checked": "2027-01-01",
+  "id": 605,
+  "logo": "assets/studios/605.jpg"
+ },
+ "CloverWorks": {
+  "checked": "2027-01-01",
+  "id": 1835,
+  "logo": "assets/studios/1835.jpg"
+ },
+ "CoMix Wave Films": {
+  "checked": "2027-01-01",
+  "id": 291,
+  "logo": "assets/studios/291.jpg"
+ },
+ "CygamesPictures": {
+  "checked": "2027-01-01",
+  "id": 1893,
+  "logo": "assets/studios/1893.jpg"
+ },
+ "Diomedéa": {
+  "checked": "2027-01-01",
+  "id": 51,
+  "logo": "assets/studios/51.jpg"
+ },
+ "Doga Kobo": {
+  "checked": "2027-01-01",
+  "id": 95,
+  "logo": "assets/studios/95.jpg"
+ },
+ "EMT Squared": {
+  "checked": "2027-01-01",
+  "id": 1264,
+  "logo": "assets/studios/1264.jpg"
+ },
+ "Fanworks": {
+  "checked": "2027-01-01",
+  "id": 866,
+  "logo": "assets/studios/866.jpg"
+ },
+ "Gonzo": {
+  "checked": "2027-01-01",
+  "id": 3,
+  "logo": "assets/studios/3.jpg"
+ },
+ "Graphinica": {
+  "checked": "2027-01-01",
+  "id": 894,
+  "logo": "assets/studios/894.jpg"
+ },
+ "HAL Film Maker": {
+  "checked": "2027-01-01",
+  "id": 34,
+  "logo": "assets/studios/34.jpg"
+ },
+ "ILCA": {
+  "checked": "2027-01-01",
+  "id": 1169,
+  "logo": "assets/studios/1169.jpg"
+ },
+ "J.C.Staff": {
+  "checked": "2027-01-01",
+  "id": 7,
+  "logo": "assets/studios/7.jpg"
+ },
+ "Kinema Citrus": {
+  "checked": "2027-01-01",
+  "id": 290,
+  "logo": "assets/studios/290.jpg"
+ },
+ "Kyoto Animation": {
+  "checked": "2027-01-01",
+  "id": 2,
+  "logo": "assets/studios/2.jpg"
+ },
+ "LIDENFILMS": {
+  "checked": "2027-01-01",
+  "id": 839,
+  "logo": "assets/studios/839.jpg"
+ },
+ "Lerche": {
+  "checked": "2027-01-01",
+  "id": 456,
+  "logo": "assets/studios/456.jpg"
+ },
+ "MAPPA": {
+  "checked": "2027-01-01",
+  "id": 569,
+  "logo": "assets/studios/569.jpg"
+ },
+ "Madhouse": {
+  "checked": "2027-01-01",
+  "id": 11,
+  "logo": "assets/studios/11.jpg"
+ },
+ "OLM": {
+  "checked": "2027-01-01",
+  "id": 28,
+  "logo": "assets/studios/28.jpg"
+ },
+ "Orange": {
+  "checked": "2027-01-01",
+  "id": 1109,
+  "logo": "assets/studios/1109.png"
+ },
+ "P.A. Works": {
+  "checked": "2027-01-01",
+  "id": 132,
+  "logo": "assets/studios/132.jpg"
+ },
+ "Passione": {
+  "checked": "2027-01-01",
+  "id": 911,
+  "logo": "assets/studios/911.jpg"
+ },
+ "Polygon Pictures": {
+  "checked": "2027-01-01",
+  "id": 1023,
+  "logo": "assets/studios/1023.jpg"
+ },
+ "Production I.G": {
+  "checked": "2027-01-01",
+  "id": 10,
+  "logo": "assets/studios/10.jpg"
+ },
+ "Production IMS": {
+  "checked": "2027-01-01",
+  "id": 1053,
+  "logo": "assets/studios/1053.jpg"
+ },
+ "SILVER LINK.": {
+  "checked": "2027-01-01",
+  "id": 300,
+  "logo": "assets/studios/300.png"
+ },
+ "Satelight": {
+  "checked": "2027-01-01",
+  "id": 41,
+  "logo": "assets/studios/41.jpg"
+ },
+ "Seven": {
+  "checked": "2027-01-01",
+  "id": 541,
+  "logo": "assets/studios/541.jpg"
+ },
+ "Shaft": {
+  "checked": "2027-01-01",
+  "id": 44,
+  "logo": "assets/studios/44.jpg"
+ },
+ "Shin-Ei Animation": {
+  "checked": "2027-01-01",
+  "id": 247,
+  "logo": "assets/studios/247.jpg"
+ },
+ "Studio 3Hz": {
+  "checked": "2027-01-01",
+  "id": 1127,
+  "logo": "assets/studios/1127.jpg"
+ },
+ "Studio Bind": {
+  "checked": "2027-01-01",
+  "id": 1993,
+  "logo": "assets/studios/1993.jpg"
+ },
+ "Studio Deen": {
+  "checked": "2027-01-01",
+  "id": 37,
+  "logo": "assets/studios/37.jpg"
+ },
+ "Studio Ghibli": {
+  "checked": "2027-01-01",
+  "id": 21,
+  "logo": "assets/studios/21.jpg"
+ },
+ "Studio Gokumi": {
+  "checked": "2027-01-01",
+  "id": 418,
+  "logo": "assets/studios/418.jpg"
+ },
+ "Studio Pierrot": {
+  "checked": "2027-01-01",
+  "id": 1,
+  "logo": "assets/studios/1.jpg"
+ },
+ "Studio PuYUKAI": {
+  "checked": "2027-01-01",
+  "id": 443,
+  "logo": "assets/studios/443.jpg"
+ },
+ "Sunrise": {
+  "checked": "2027-01-01",
+  "id": 14,
+  "logo": "assets/studios/14.jpg"
+ },
+ "TMS Entertainment": {
+  "checked": "2027-01-01",
+  "id": 73,
+  "logo": "assets/studios/73.jpg"
+ },
+ "Telecom Animation Film": {
+  "checked": "2027-01-01",
+  "id": 94,
+  "logo": "assets/studios/94.jpg"
+ },
+ "Tezuka Productions": {
+  "checked": "2027-01-01",
+  "id": 200,
+  "logo": "assets/studios/200.jpg"
+ },
+ "Toei Animation": {
+  "checked": "2027-01-01",
+  "id": 18,
+  "logo": "assets/studios/18.jpg"
+ },
+ "Trigger": {
+  "checked": "2027-01-01",
+  "id": 803,
+  "logo": "assets/studios/803.jpg"
+ },
+ "White Fox": {
+  "checked": "2027-01-01",
+  "id": 314,
+  "logo": "assets/studios/314.jpg"
+ },
+ "Wit Studio": {
+  "checked": "2027-01-01",
+  "id": 858,
+  "logo": "assets/studios/858.jpg"
+ },
+ "Xebec": {
+  "checked": "2027-01-01",
+  "id": 27,
+  "logo": "assets/studios/27.jpg"
+ },
+ "Zero-G": {
+  "checked": "2027-01-01",
+  "id": 1379,
+  "logo": "assets/studios/1379.jpg"
+ },
+ "feel.": {
+  "checked": "2027-01-01",
+  "id": 91,
+  "logo": "assets/studios/91.jpg"
+ },
+ "ufotable": {
+  "checked": "2027-01-01",
+  "id": 43,
+  "logo": "assets/studios/43.jpg"
+ }
+}

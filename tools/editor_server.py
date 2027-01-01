@@ -28,7 +28,7 @@ PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 
 MILESTONES = ROOT / "data" / "milestones.json"
 UPLOAD_DIRS = {"banners": ROOT / "assets" / "banners", "milestones": ROOT / "assets" / "milestones",
                "years": ROOT / "assets" / "years", "challenges": ROOT / "assets" / "challenges"}
-PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones", "assets/years", "assets/challenges", "assets/history"]
+PUBLISH_PATHS = ["data", "assets/banners", "assets/milestones", "assets/years", "assets/challenges", "assets/history", "assets/studios"]
 CHALLENGES = ROOT / "data" / "challenges.json"
 PROFILE = ROOT / "data" / "profile.json"
 ALLTIME = ROOT / "data" / "alltime.json"
