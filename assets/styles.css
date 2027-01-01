@@ -14,6 +14,7 @@ html.has-bg body.hub { background-image: none; }
 .hub .wrap { max-width: 1080px; width: 100%; }
 .hub main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .hub .footer { padding-bottom: clamp(6px, 2vh, 28px); }
+.hub-lock { display: inline-block; padding: 8px 12px; margin: -8px -4px; text-decoration: none; }
 
 .hub-header { text-align: center; padding-top: clamp(8px, 5vh, 64px); }
 .hub-title {

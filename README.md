@@ -1,6 +1,6 @@
 # Franchowo AniManga Hub
 
-A static, read-only website that collects my anime resources: challenges, yearly ranks, milestones, past-year recaps, my all-time top and my YouTube channel. Anime data comes from my public [MyAnimeList](https://myanimelist.net/animelist/Franchowo) list.
+A static website that collects my anime resources: challenges, yearly ranks, milestones, past-year recaps, my all-time top and my YouTube channel. Anime data comes from my public [MyAnimeList](https://myanimelist.net/animelist/Franchowo) list.
 
 No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 
@@ -35,6 +35,20 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `data/studios.json`, `assets/studios/`, `tools/studio_logos.py` | Studio logos from MAL; a new studio's logo is downloaded when it enters the ranking |
 | `assets/genre-icons.js` | Hand-drawn SVG icon for each genre |
 | `tools/editor_server.py` | Local server for the editor |
+| `private.html`, `assets/vault/` | Private area (see below), opened with the 🔒 in the home footer |
+| `data/library.json` | Full anime and manga list, every status; updated on every MAL sync |
+| `manifest.json`, `sw.js`, `assets/install.js`, `assets/icons/` | Installable app and offline copy |
+| `apps-script/`, `docs/` | Google Apps Script backend of the private area, with its setup and security guides |
+
+## Private area
+
+Tools moved from OTAKU HUB, in Spanish: **Calificador**, **Planificador**, **Registro** (full list, search and exports), **OP y ED**, **Plantillas** and **Top global**.
+
+- It opens with an access key that the Apps Script backend checks (`OTAKU_HUB_KEY`, see `docs/SEGURIDAD.md`). Ratings, planner and exported rankings live in a private Google Sheet; the key is never in this repo.
+- The code of these pages and `data/library.json` are public, like the MAL profile they come from. MAL notes and tags are left out.
+- Exports: Excel, CSV, MAL XML, JSON, text, and a full backup that also includes the Sheet and this device's rankings.
+- Phone: open the site in Chrome → menu → **Install app**. The home, the list and the unlocked tools also open offline.
+- After changing `SHELL` or `sw.js`, raise `VERSION` in `sw.js`.
 
 ## Editing
 

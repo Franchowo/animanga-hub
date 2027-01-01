@@ -34,7 +34,7 @@ jobs:
       - name: Build the public site (without the editor)
         run: |
           mkdir _site
-          cp *.html _site/
+          cp *.html manifest.json sw.js _site/
           cp -r assets data _site/
           rm -f _site/editor*.html _site/assets/editor*
           touch _site/.nojekyll

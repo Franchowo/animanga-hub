@@ -19,10 +19,12 @@ _args = [a for a in sys.argv[1:] if not a.startswith("--")]
 USER = _args[0] if _args else "Franchowo"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "mal.json"
+LIBRARY = ROOT / "data" / "library.json"
 MILESTONES = ROOT / "data" / "milestones.json"
 STEP = 50
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AnimangaHub/1.0"
 COMPLETED = 2
+STATUS = {1: "watching", 2: "completed", 3: "on_hold", 4: "dropped", 6: "planned"}
 
 
 def fetch_all(user, kind="anime"):
@@ -103,6 +105,63 @@ def detect_milestones(raw, old_ids, total):
     return added
 
 
+def write_library(raw, manga_raw):
+    """Registro completo (todos los estados) para la zona privada: data/library.json.
+
+    Una obra por línea, así el historial de git enseña qué cambió cada día y sirve de copia antigua.
+    Las notas y etiquetas personales de MAL no se guardan: este repositorio es público.
+    """
+    common = lambda e, k: {
+        "id": e[f"{k}_id"],
+        "title": str(e.get(f"{k}_title")),
+        "status": STATUS.get(e.get("status"), "planned"),
+        "score": e.get("score") or 0,
+        "type": e.get(f"{k}_media_type_string"),
+        "genres": [g["name"] for g in (e.get("genres") or []) + (e.get("demographics") or [])],
+        "cover": big_cover(e.get(f"{k}_image_path")),
+        "started": iso_date(e.get("start_date_string")),
+        "finished": iso_date(e.get("finish_date_string")),
+    }
+    anime = [{
+        **common(e, "anime"),
+        "titleEn": str(e["anime_title_eng"]) if e.get("anime_title_eng") else None,
+        "progress": e.get("num_watched_episodes") or 0,
+        "episodes": e.get("anime_num_episodes") or None,
+        "year": air_year(e),
+        "season": (e.get("anime_season") or {}).get("season"),
+        "studios": [x["name"] for x in e.get("anime_studios") or []],
+    } for e in raw]
+    manga = [{
+        **common(e, "manga"),
+        "titleEn": str(e["manga_english"]) if e.get("manga_english") else None,
+        "progress": e.get("num_read_chapters") or 0,
+        "progressVolumes": e.get("num_read_volumes") or 0,
+        "chapters": e.get("manga_num_chapters") or None,
+        "volumes": e.get("manga_num_volumes") or None,
+        "year": start_year(e.get("manga_start_date_string")),
+        "magazines": [x["name"] for x in e.get("manga_magazines") or []],
+    } for e in manga_raw]
+    for lst in (anime, manga):
+        lst.sort(key=lambda x: (x["title"].lower(), x["id"]))
+    try:
+        old = json.loads(LIBRARY.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        old = {}
+    if old.get("anime") == anime and old.get("manga") == manga:
+        return False
+    # Una respuesta vacía de MAL no debe borrar la copia de seguridad
+    if (old.get("anime") and not anime) or (old.get("manga") and not manga):
+        print("MAL returned an empty list; keeping the previous library.json.")
+        return False
+    rows = lambda lst: ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in lst)
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    LIBRARY.write_text(
+        f'{{"user":{json.dumps(USER)},"syncedAt":"{stamp}",\n"anime":[\n{rows(anime)}\n],\n"manga":[\n{rows(manga)}\n]}}\n',
+        encoding="utf-8")
+    print(f"Full list saved: {len(anime)} anime, {len(manga)} manga -> {LIBRARY}")
+    return True
+
+
 def main():
     raw = fetch_all(USER)
     entries = []
@@ -135,6 +194,7 @@ def main():
         "episodes": sum(e.get("num_watched_episodes") or 0 for e in raw),
     }
     manga_raw = fetch_all(USER, "manga")
+    write_library(raw, manga_raw)
     manga_entries = [{
         "malId": e["manga_id"],
         "title": str(e.get("manga_title")),

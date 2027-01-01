@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#d4084f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <title>Zona privada · AniManga Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/base.css?v=3">
+  <link rel="stylesheet" href="assets/vault/vault.css">
+  <script src="assets/bg.js" defer></script>
+  <script src="assets/install.js" defer></script>
+</head>
+<body class="vault">
+  <header class="topbar">
+    <div class="wrap">
+      <a href="index.html">← Hub</a>
+      <nav class="priv-nav" id="privNav" aria-label="Secciones privadas"></nav>
+      <button type="button" class="outbox-badge" id="outboxBadge" hidden onclick="flushOutbox()" aria-live="polite"></button>
+      <button type="button" class="lock-btn" onclick="otakuLogout()" title="Cerrar sesión en este dispositivo" aria-label="Cerrar sesión en este dispositivo">🔒</button>
+    </div>
+  </header>
+
+  <main class="wrap vault-main" id="mainContainer">
+    <div id="hubView" class="view">
+      <h1 class="vault-title">Zona <span>privada</span></h1>
+      <div class="install" id="installBox" hidden>
+        <p><b>Lleva el hub en tu móvil.</b> Se abre como una app, sin la barra del navegador.</p>
+        <button type="button" class="btn btn--primary" onclick="installApp()">Instalar</button>
+      </div>
+      <nav class="tiles" id="hubTiles" aria-label="Herramientas"></nav>
+      <section id="hubUpcoming" hidden></section>
+    </div>
+
+    <div id="calificadorView" class="view">
+      <h2>Calificador</h2>
+      <form class="cal-search" onsubmit="event.preventDefault(); searchAnimeCalificador();">
+        <label class="sr-only" for="calificadorSearchInput">Buscar un anime</label>
+        <input type="search" id="calificadorSearchInput" placeholder="Busca un anime para empezar a puntuarlo" autocomplete="off">
+        <button type="submit" class="btn btn--primary">Buscar</button>
+      </form>
+      <div id="calificadorLoader" class="loader" style="display: none"><div class="spinner"></div>Cargando…</div>
+      <div id="calificadorResultsGrid" class="cal-grid"></div>
+
+      <section id="calificadorTrackerSection" class="cal-sheet" style="display: none">
+        <div class="cal-head">
+          <img id="calificadorAnimeCover" src="data:," alt="">
+          <div class="cal-info">
+            <h3 id="calificadorAnimeTitle"></h3>
+            <p class="cal-meta"><span id="calificadorAnimeMeta"></span>
+              <button type="button" class="link-btn" onclick="changeCalificadorEpisodes()">Cambiar</button></p>
+            <div class="cal-average" id="calificadorAverageBox">
+              <strong id="calificadorAverageScore">0,00</strong>
+              <span>Nota media<br><small id="calificadorTensCount"></small></span>
+            </div>
+          </div>
+        </div>
+        <ol id="calificadorEpisodeList" class="cal-blocks"></ol>
+        <p class="ranker-help ranker-help--small">La nota media es mitad bloques, mitad evaluación final.</p>
+        <div class="calif-final" id="calificadorFinalProposal" hidden></div>
+        <button type="button" id="btnSaveCalificador" class="btn btn--primary cal-save" onclick="saveCurrentCalificadorToCloud()">Guardar progreso</button>
+
+        <div id="calificadorFormModal" class="cal-modal" style="display: none" onclick="if (event.target === this) closeCalificadorForm()">
+          <div class="cal-form" role="dialog" aria-modal="true" aria-labelledby="calificadorFormTitle">
+            <h3 id="calificadorFormTitle"></h3>
+            <p id="calificadorFormDesc" class="ranker-help"></p>
+            <div id="calificadorFormQuestions"></div>
+            <div class="cal-form-foot">
+              <p>Nota del bloque <strong id="calificadorFormLiveScore">0,0</strong></p>
+              <button type="button" class="btn btn--ghost" onclick="closeCalificadorForm()">Cancelar</button>
+              <button type="button" class="btn btn--primary" onclick="submitCalificadorForm()">Aceptar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="calificadorSavedSection" style="display: none">
+        <h3 class="vault-h3">En evaluación <small id="calificadorSyncStatus"></small></h3>
+        <div id="calificadorSavedGrid" class="cal-grid"></div>
+      </section>
+    </div>
+
+    <div id="libraryView" class="view">
+      <h2>Registro</h2>
+      <p class="ranker-help" id="libSynced">Cargando tu lista…</p>
+      <section class="lib-export" aria-labelledby="libExportTitle">
+        <h3 class="vault-h3" id="libExportTitle">Exportar</h3>
+        <div class="lib-formats">
+          <button type="button" class="lib-format" onclick="exportLibrary('xlsx')"><b>Excel</b><span>Anime y manga, .xlsx</span></button>
+          <button type="button" class="lib-format" onclick="exportLibrary('csv-anime')"><b>CSV anime</b><span>Hoja de cálculo, .csv</span></button>
+          <button type="button" class="lib-format" onclick="exportLibrary('csv-manga')"><b>CSV manga</b><span>Hoja de cálculo, .csv</span></button>
+          <button type="button" class="lib-format" onclick="exportLibrary('mal-anime')"><b>MAL anime</b><span>Para importar, .xml</span></button>
+          <button type="button" class="lib-format" onclick="exportLibrary('mal-manga')"><b>MAL manga</b><span>Para importar, .xml</span></button>
+          <button type="button" class="lib-format" onclick="exportLibrary('json')"><b>JSON</b><span>Datos en bruto, .json</span></button>
+          <button type="button" class="lib-format" onclick="exportLibrary('txt')"><b>Texto</b><span>Solo títulos y notas, .txt</span></button>
+        </div>
+        <div class="lib-backup">
+          <p><b>Copia completa.</b> Tus listas, el calificador, el planificador, las hojas antiguas de OTAKU HUB y los rankings de este dispositivo, en un solo archivo.</p>
+          <button type="button" class="btn btn--primary" id="btnBackup" onclick="exportFullBackup()">Descargar copia completa</button>
+        </div>
+      </section>
+      <div class="kind-switch" id="libKind" role="group" aria-label="Anime o manga">
+        <button type="button" data-kind="anime" aria-pressed="true" onclick="setLibView({ kind: 'anime', status: 'all' })">Anime</button>
+        <button type="button" data-kind="manga" aria-pressed="false" onclick="setLibView({ kind: 'manga', status: 'all' })">Manga</button>
+      </div>
+      <div class="lib-chips" id="libStatus" role="group" aria-label="Estado"></div>
+      <div class="lib-tools">
+        <label class="sr-only" for="libSearch">Buscar en tu lista</label>
+        <input type="search" id="libSearch" placeholder="Buscar por título, estudio o revista" oninput="setLibView({ query: this.value })">
+        <label class="sr-only" for="libSort">Ordenar</label>
+        <select id="libSort" onchange="setLibView({ sort: this.value })">
+          <option value="title">Por título</option>
+          <option value="score">Por nota</option>
+          <option value="finished">Por fecha de fin</option>
+          <option value="year">Por año</option>
+        </select>
+      </div>
+      <ol id="libList" class="lib-list"></ol>
+      <button type="button" class="btn btn--ghost lib-more" id="libMore" hidden onclick="libView.shown += LIB_PAGE; renderLibrary()"></button>
+    </div>
+
+    <div id="planificadorView" class="view">
+        <h2>Planificador estacional</h2>
+
+        <div id="planificadorLoader" class="loader" style="display: none">
+            <div class="spinner"></div>
+            Cargando tu planificador…
+        </div>
+
+        <div id="planificadorContent" style="display: none">
+            <div class="filter-panel">
+                <div class="plan-filters">
+                    <div class="filter-group">
+                        <label for="planYearSelect">Año</label>
+                        <input
+                            type="number"
+                            id="planYearSelect"
+                            inputmode="numeric"
+                            onchange="loadSeasonPlanificador()"
+                        />
+                    </div>
+                    <div class="filter-group">
+                        <label for="planSeasonSelect">Temporada</label>
+                        <select
+                            id="planSeasonSelect"
+                            onchange="loadSeasonPlanificador()"
+                        >
+                            <option value="Winter">❄️ Invierno</option>
+                            <option value="Spring">🌸 Primavera</option>
+                            <option value="Summer">☀️ Verano</option>
+                            <option value="Fall">🍂 Otoño</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="planStatusFilter">Filtrar estado</label>
+                        <select
+                            id="planStatusFilter"
+                            onchange="renderSeasonGrid()"
+                        >
+                            <option value="all">👁️ Ver Todos</option>
+                            <option value="viendo">🔵 Viéndolo</option>
+                            <option value="pausa">⏸️ En pausa</option>
+                            <option value="visto">🟣 Lo he visto</option>
+                            <option value="abandonado">✖️ Abandonado</option>
+                            <option value="interesa">🟢 Me interesa</option>
+                            <option value="sin_prisa">🟡 Sin prisa</option>
+                            <option value="poco_interes">🔴 Poco interés</option>
+                            <option value="no_ver">⚫ NO quiero verlo</option>
+                            <option value="default">⚪ Sin marcar</option>
+                        </select>
+                    </div>
+                    <button
+                        class="btn"
+                        onclick="loadSeasonPlanificador()"
+                    >
+                        📡 Desplegar
+                    </button>
+                </div>
+                <div class="plan-save">
+                    <button
+                        class="btn btn--ghost"
+                        id="btnSyncPlanificador"
+                        onclick="syncPlanificadorToCloud()"
+                    >
+                        ☁️ Guardar Cambios
+                    </button>
+                </div>
+            </div>
+
+            <div id="planificadorGrid" class="season-grid"><div class="plan-hint">
+                    Tus datos están sincronizados.<br />Selecciona arriba un Año y Temporada para cargar los animes.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="rankerView" class="view">
+        <h2>Ranker de openings y endings</h2>
+        <div class="ranker-toolbar">
+            <button type="button" class="chip-btn accent-red chip-btn--sm" onclick="resetApp()">↺ Reiniciar</button>
+        </div>
+
+        <div id="step-1" class="screen active">
+            <div class="ranker-kind" role="radiogroup" aria-label="Qué quieres valorar">
+                <label
+                    ><input type="radio" name="rankerKind" value="OP" onchange="setRankerKind(this.value)" checked />
+                    Openings</label
+                >
+                <label><input type="radio" name="rankerKind" value="ED" onchange="setRankerKind(this.value)" /> Endings</label>
+            </div>
+
+            <section class="ranker-season" aria-labelledby="rankerSeasonTitle">
+                <h3 id="rankerSeasonTitle">⚡ Toda una temporada de golpe</h3>
+                <div class="ranker-import">
+                    <label class="sr-only" for="rankerSeason">Temporada</label>
+                    <select id="rankerSeason"></select>
+                    <label class="sr-only" for="rankerSeasonYear">Año</label>
+                    <select id="rankerSeasonYear"></select>
+                    <button type="button" class="chip-btn accent-magenta" id="btn-ranker-season" onclick="importAnisonSeason()">
+                        Cargar temporada
+                    </button>
+                </div>
+                <p class="ranker-help ranker-help--small">
+                    Estrenos y series que siguen en emisión con tema nuevo esa temporada, según
+                    <a href="https://anisonpreviews.com/" target="_blank" rel="noopener">Anison Charts</a>. Sin películas, episodios
+                    especiales ni insert songs.
+                </p>
+            </section>
+
+            <p class="ranker-help">
+                O escribe animes (uno por línea) o añade los de un año de tu lista. Buscaremos sus temas con vídeo y canción.
+            </p>
+            <div class="ranker-import">
+                <label for="rankerImportYear">Mis animes de</label>
+                <select id="rankerImportYear"></select>
+                <button type="button" class="chip-btn accent-cyan" onclick="importRankerYear()">＋ Añadir</button>
+            </div>
+            <textarea id="input" aria-label="Animes, uno por línea" placeholder="Frieren&#10;Bocchi the Rock!&#10;…"></textarea>
+            <button type="button" class="btn" id="btn-start-ranker" onclick="startApp()">🔎 Buscar sus openings</button>
+        </div>
+
+        <div id="step-2" class="screen">
+            <div class="ranker-cut">
+                <label
+                    >Top
+                    <input type="number" id="rankerCut" min="0" max="999" inputmode="numeric" onchange="setRankerCut(this.value)" />
+                    <span id="rankerCutWord">openings</span></label
+                >
+                <span class="ranker-help ranker-help--small">Solo se ordenan esos puestos (0 = todos).</span>
+            </div>
+            <p class="ranker-help" id="ranker-discard-count" role="status" aria-live="polite"></p>
+            <div class="ranker-mode" role="group" aria-label="Cómo valorar">
+                <button
+                    type="button"
+                    class="chip-btn chip-btn--sm"
+                    data-rate-mode="list"
+                    aria-pressed="true"
+                    onclick="setRateMode('list')"
+                >
+                    ☰ Lista
+                </button>
+                <button
+                    type="button"
+                    class="chip-btn chip-btn--sm"
+                    data-rate-mode="focus"
+                    aria-pressed="false"
+                    onclick="setRateMode('focus')"
+                >
+                    ▶ Uno a uno (teclas 0-3)
+                </button>
+            </div>
+            <p class="ranker-help ranker-help--small">
+                ✕ fuera · ★★★ seguro que entra · ★★ puede entrar · ★ relleno. Un tema con más estrellas siempre queda por encima; lo
+                que no valores no entra en los duelos.
+            </p>
+            <div id="rating-focus" hidden></div>
+            <div id="discard-list" class="ranker-list"></div>
+            <button type="button" class="btn" onclick="startDuels()">⚔️ Comenzar duelos</button>
+        </div>
+
+        <div id="step-3" class="screen">
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+            <div id="duel-box" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <div id="plantillasView" class="view">
+        <h2>Plantillas para YouTube</h2>
+        <p class="ranker-help">
+            Sube el CSV del ranking exportado (en la hoja de Drive: Archivo → Descargar → Valores separados por comas). Se crea una
+            imagen de 1920×1080 con fondo transparente por cada puesto, con la portada, el estudio y los episodios de AniList.
+        </p>
+        <div class="plantillas-controls">
+            <label class="chip-btn accent-cyan plantillas-file-btn">
+                📄 Elegir CSV
+                <input type="file" id="plantillasCsv" accept=".csv,text/csv" onchange="loadPlantillasCsv(this.files[0])" />
+            </label>
+            <label
+                >Plantilla
+                <select id="plantillasTemplate" onchange="setPlantillaTemplate(this.value)"></select
+            ></label>
+            <label
+                >Puestos (top)
+                <input type="number" id="plantillasTop" min="1" inputmode="numeric" onchange="setPlantillasTop(this.value)"
+            /></label>
+            <label
+                >Año <input type="number" id="plantillasYear" min="1960" max="2100" onchange="setPlantillaYear(this.value)"
+            /></label>
+            <button type="button" class="chip-btn accent-magenta" id="btn-plantillas-download" onclick="downloadAllPlantillas()">
+                ⬇️ Descargar todas (PNG)
+            </button>
+        </div>
+        <p class="ranker-help ranker-help--small" id="plantillasFile"></p>
+        <p class="ranker-help" id="plantillasStatus" role="status" aria-live="polite"></p>
+        <p class="plantillas-retry">
+            <button
+                type="button"
+                class="chip-btn accent-cyan chip-btn--sm"
+                id="btn-plantillas-retry"
+                hidden
+                onclick="retryPlantillasAnilist()"
+            >
+                🔄 Volver a buscar en AniList los que faltan
+            </button>
+        </p>
+        <div id="plantillasList" class="plantillas-list"></div>
+        <section id="plantillasMontaje" class="plantillas-montaje" hidden aria-labelledby="montajeTitulo">
+            <h3 id="montajeTitulo">🎞️ Vídeo del top</h3>
+            <p class="ranker-help">
+                Monta el vídeo completo en tu ordenador: intro, los puestos del último al primero (cada uno con su OP/ED y su
+                plantilla) y outro, con transiciones y el volumen igualado. De cada vídeo se cogen los segundos más intensos (suele
+                ser el estribillo); si prefieres otro momento, escribe el segundo de inicio en «Inicio del vídeo».
+            </p>
+            <div class="plantillas-controls">
+                <label
+                    >Puestos en el vídeo
+                    <input type="number" id="montajeCount" min="1" onchange="setMontajeOption('videoCount', this.value)"
+                /></label>
+                <label
+                    >Segundos por puesto
+                    <input type="number" id="montajeSeconds" min="3" max="60" onchange="setMontajeOption('seconds', this.value)"
+                /></label>
+                <button type="button" class="chip-btn accent-magenta" id="btn-montaje" onclick="prepararMontaje()">
+                    🎬 Preparar montaje
+                </button>
+            </div>
+            <p class="ranker-help ranker-help--small" id="montajeResumen"></p>
+            <ol class="montaje-pasos">
+                <li>Descarga los vídeos del ranking en una carpeta (Ranker → «Descargar vídeos»).</li>
+                <li>
+                    Pulsa «Preparar montaje» y elige esa misma carpeta: se guardan las plantillas, la intro, el outro y el script.
+                    (Sin Chrome o Edge se descarga un ZIP: descomprímelo dentro de esa carpeta).
+                </li>
+                <li>Solo la primera vez, instala FFmpeg: abre PowerShell y escribe <code>winget install --id Gyan.FFmpeg</code></li>
+                <li>
+                    Abre <code>montar-video.bat</code> con doble clic. El vídeo aparece en la misma carpeta. En Mac o Linux:
+                    <code>bash montar-video.sh</code>
+                </li>
+            </ol>
+        </section>
+    </div>
+
+    <div id="topGlobalView" class="view">
+        <h2>Top global</h2>
+        <p class="ranker-help">
+            Sube el CSV de tu top de anime (Position;Title;Previous position;Change). Cada título se busca en AniList con todas sus
+            temporadas: eliges portada y opening de cada uno, y se preparan las plantillas (la negra, con el cambio de puesto en
+            color), los vídeos y el montaje con las cabeceras TOP 200, 150, 100, 50 y 10.
+        </p>
+        <div class="plantillas-controls">
+            <label class="chip-btn accent-cyan plantillas-file-btn">
+                📄 Elegir CSV
+                <input type="file" id="topgCsv" accept=".csv,text/csv" onchange="loadTopGlobalCsv(this.files[0])" />
+            </label>
+        </div>
+        <p class="ranker-help ranker-help--small" id="topgFile"></p>
+        <p class="ranker-help" id="topgStatus" role="status" aria-live="polite"></p>
+        <div id="topgTools" hidden>
+            <div class="plantillas-controls">
+                <button type="button" class="chip-btn accent-cyan" onclick="detectTopGlobal(true)">
+                    🔄 Detectar los que faltan
+                </button>
+                <button type="button" class="chip-btn accent-cyan" id="btn-topg-themes" onclick="topgLoadAllThemes()">
+                    🎵 Buscar openings en AnimeThemes
+                </button>
+                <button type="button" class="chip-btn accent-cyan" id="btn-topg-songs" onclick="topgFillSongs()">
+                    🎤 Rellenar canciones
+                </button>
+            </div>
+            <p class="ranker-help ranker-help--small" id="topgSummary"></p>
+            <div class="topg-tabs" id="topgTabs" role="toolbar" aria-label="Secciones del top"></div>
+            <div id="topgList" class="topg-list"></div>
+            <section class="plantillas-montaje" aria-labelledby="topgMontajeTitulo">
+                <h3 id="topgMontajeTitulo">🎞️ Vídeos y montaje</h3>
+                <ol class="montaje-pasos">
+                    <li>
+                        <strong>Vídeos:</strong> descarga el script y ábrelo con doble clic. Baja de AnimeThemes lo que encuentre y
+                        te dice qué puestos faltan; pega sus enlaces de YouTube aquí arriba, vuelve a descargarlo y ejecútalo: solo
+                        baja los que faltan.
+                        <div class="ranker-final-actions">
+                            <button type="button" class="chip-btn accent-cyan" onclick="downloadTopgVideoScript('cmd')">
+                                🪟 Script de vídeos para Windows
+                            </button>
+                            <button type="button" class="chip-btn accent-cyan" onclick="downloadTopgVideoScript('sh')">
+                                🍎 Para Mac / Linux
+                            </button>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Montaje:</strong> pulsa «Preparar montaje» y elige la carpeta de los vídeos: se guardan las 200
+                        plantillas, las cabeceras, la intro, el outro y el script. Luego abre <code>montar-video-top.bat</code> con
+                        doble clic (la primera vez instala FFmpeg: <code>winget install --id Gyan.FFmpeg</code>). Si quieres tus
+                        propias cabeceras, pon junto al script <code>cabecera-top200.mp4</code> (o .png),
+                        <code>cabecera-top150</code>… y se usan en vez de las de la app.
+                    </li>
+                </ol>
+                <div class="plantillas-controls">
+                    <label
+                        >Puestos en el vídeo
+                        <input type="number" id="topgCount" min="1" onchange="setTopgOption('count', this.value)"
+                    /></label>
+                    <label
+                        >Segundos por puesto
+                        <input type="number" id="topgSeconds" min="3" max="60" onchange="setTopgOption('seconds', this.value)"
+                    /></label>
+                    <label title="Para la primera versión del top: plantilla sin el cuadro del cambio de puesto"
+                        ><input type="checkbox" id="topgNoChanges" onchange="setTopgNoChanges(this.checked)" /> Versión inicial (sin
+                        cambios de puesto)</label
+                    >
+                    <button type="button" class="chip-btn accent-magenta" id="btn-topg-montaje" onclick="prepararTopgMontaje()">
+                        🎬 Preparar montaje
+                    </button>
+                </div>
+                <p class="ranker-help ranker-help--small" id="topgMontajeResumen"></p>
+            </section>
+        </div>
+    </div>
+  </main>
+
+  <script src="assets/vault/config.js"></script>
+  <script src="assets/vault/utils.js"></script>
+  <script src="assets/vault/ui.js"></script>
+  <script src="assets/vault/visual.js"></script>
+  <script src="assets/vault/sortable.js"></script>
+  <script src="assets/vault/auth.js"></script>
+  <script src="assets/vault/state.js"></script>
+  <script src="assets/vault/anilist.js"></script>
+  <script src="assets/vault/local-store.js"></script>
+  <script src="assets/vault/sheets-api.js"></script>
+  <script src="assets/vault/cloud-sync.js"></script>
+  <script src="assets/vault/app.js"></script>
+  <script src="assets/vault/library.js"></script>
+  <script src="assets/vault/calificador.js"></script>
+  <script src="assets/vault/planificador.js"></script>
+  <script src="assets/vault/ranker.js"></script>
+  <script src="assets/vault/plantillas.js"></script>
+  <script src="assets/vault/montaje.js"></script>
+  <script src="assets/vault/topglobal.js"></script>
+  <script src="assets/vault/pwa.js"></script>
+</body>
+</html>
