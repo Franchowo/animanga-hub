@@ -91,6 +91,7 @@ body.hx .footer { color: var(--hx-muted); }
 .hx-lightbox {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px 16px;
   background: rgba(4, 4, 6, .88); backdrop-filter: blur(14px); animation: hx-fade .25s;
+  grid-template-columns: minmax(0, 1fr);   /* que un título largo no ensanche la ficha */
 }
 .hx-lightbox[hidden] { display: none; }
 .hx-lb-fig { margin: 0; width: min(1280px, 100%); perspective: 1800px; }
@@ -131,7 +132,7 @@ body.hx .footer { color: var(--hx-muted); }
 @keyframes hx-pop { from { opacity: 0; transform: scale(.92) translateY(20px); } }
 
 @media (max-width: 860px) {
-  .hx-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hx-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hx-year { margin-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- El editor solo funciona en tu ordenador: fuera de él, a la web pública -->
-  <script>if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace("index.html");</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Fuera de tu ordenador guarda en GitHub (y pide antes la clave de la zona privada) -->
+  <script src="assets/editor-cloud.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -72,9 +72,20 @@
     .gd-members .sc { flex: none; min-width: 24px; text-align: center; font: 800 .85rem var(--round); color: #fff; border-radius: 4px; padding: 0 6px; }
     .gd-members button { font-size: .72rem; }
     .gd-members li.off span { opacity: .6; }
+    /* Con el dedo solo se arrastra desde el asa: el resto de la fila desplaza la lista */
+    @media (pointer: coarse) { .rk-row .cv, .rk-row .nm { touch-action: pan-x pan-y; } }
+    @media (max-width: 600px) {   /* título arriba, nota y botones debajo */
+      .rk-row { flex-wrap: wrap; row-gap: 2px; padding: 8px 4px; }
+      .rk-row .nm { flex: 1 1 calc(100% - 170px); }
+      .rk-row .nm b { white-space: normal; }
+      .rk-row .mv-wrap { margin-left: auto; }
+      .rk-row button { font-size: 1.1rem; min-width: 40px; min-height: 36px; }
+      .rk-row .grip { padding: 8px 8px; }
+    }
     @media (max-width: 1000px) { .at-ed { grid-template-columns: minmax(0, 1fr); } .at-side { position: static; max-height: none; } }
   </style>
   <script src="assets/bg.js" defer></script>
+  <script src="assets/no-zoom.js" defer></script>
 </head>
 <body>
   <div class="ed-bar">

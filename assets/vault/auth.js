@@ -247,13 +247,15 @@ function showLockScreen(message) {
 async function otakuLogout() {
     const ok = await confirmDialog({
         title: 'Cerrar sesión',
-        message: 'Tendrás que volver a introducir la clave en este dispositivo. También se borrará la copia de tus listas guardada en él.',
+        message:
+            'Tendrás que volver a introducir la clave en este dispositivo. También se borrarán la copia de tus listas y el token de GitHub guardados en él.',
         confirmText: 'Cerrar sesión'
     });
     if (!ok) return;
     try {
         localStorage.removeItem(AUTH_STORAGE_KEY);
     } catch (e) {}
+    EditorCloud.disconnect();
     forgetLocalData();
     showLockScreen('Sesión cerrada en este dispositivo.');
 }

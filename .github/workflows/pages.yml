@@ -1,7 +1,7 @@
 name: Publish website
 
-# Publica solo la web pública en GitHub Pages. El editor (editor*.html, assets/editor*,
-# tools/, Open Editor.bat) se queda fuera: solo funciona en tu ordenador.
+# Publica la web y la zona privada (el editor incluido: sin la clave y tu token de GitHub no puede guardar).
+# tools/, apps-script/, docs/ y Open Editor.bat se quedan fuera.
 
 on:
   push:
@@ -31,16 +31,12 @@ jobs:
         with:
           ref: main
 
-      - name: Build the public site (without the editor)
+      - name: Build the site
         run: |
           mkdir _site
           cp *.html manifest.json sw.js _site/
           cp -r assets data _site/
-          rm -f _site/editor*.html _site/assets/editor*
           touch _site/.nojekyll
-          if ls _site | grep -qi editor || ls _site/assets | grep -qi editor; then
-            echo "Editor files leaked into the public site"; exit 1
-          fi
 
       - uses: actions/upload-pages-artifact@v3
         with:

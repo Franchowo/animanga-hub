@@ -36,8 +36,10 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--dark); font-family: var(--body); line-height: 1.45; }
+html { scroll-behavior: smooth; touch-action: pan-x pan-y; }   /* sin zoom: ver no-zoom.js */
+body { margin: 0; background: var(--paper); color: var(--dark); font-family: var(--body); line-height: 1.45; -webkit-user-select: none; user-select: none; }
+/* El texto no se selecciona, salvo donde se escribe */
+input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; }
 a { color: inherit; }
 img { max-width: 100%; }
 .wrap { max-width: 1540px; margin: 0 auto; padding: 0 16px; }

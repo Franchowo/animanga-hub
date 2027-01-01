@@ -7,13 +7,16 @@ body.hub {
   background-size: 97px 89px, 14px 14px;
   background-position: 7px 3px, 0 0;
   /* La portada ocupa justo la pantalla: los botones se reparten el alto que queda, sin scroll */
-  display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; height: 100vh; height: 100svh;
+  /* svh = el alto con la barra del navegador a la vista. Con dvh, en el móvil el pie (y el candado) a veces
+     quedaba debajo de la pantalla al volver a la portada, y sin scroll no se podía llegar a él. */
 }
 /* Con el fondo animado activo, los puntos fijos sobran */
 html.has-bg body.hub { background-image: none; }
 .hub .wrap { max-width: 1080px; width: 100%; }
 .hub main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
-.hub .footer { padding-bottom: clamp(6px, 2vh, 28px); }
+.hub-header, .hub .footer { flex: none; }
+.hub .footer { padding-bottom: calc(clamp(6px, 2vh, 28px) + env(safe-area-inset-bottom)); }
 .hub-lock { display: inline-block; padding: 8px 12px; margin: -8px -4px; text-decoration: none; }
 
 .hub-header { text-align: center; padding-top: clamp(8px, 5vh, 64px); }

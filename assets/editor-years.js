@@ -2,7 +2,8 @@
   const $ = id => document.getElementById(id);
   const { esc } = Hub;
   const THIS_YEAR = new Date().getFullYear();
-  const proxied = u => (u && /^https:\/\/cdn\.myanimelist\.net\//.test(u)) ? "/api/img/" + encodeURIComponent(u) : u;
+  // Solo el servidor local necesita pasar por /api/img; en la web basta la portada original
+  const proxied = u => (EditorCloud.isLocal && u && /^https:\/\/cdn\.myanimelist\.net\//.test(u)) ? "/api/img/" + encodeURIComponent(u) : u;
   let profile, year, data, picks, dirty = false;
 
   const serverOk = await fetch("/api/ping", { method: "POST" }).then(r => r.ok).catch(() => false);

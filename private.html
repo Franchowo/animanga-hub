@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#d4084f">
@@ -14,10 +14,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/base.css?v=3">
+  <link rel="stylesheet" href="assets/base.css?v=4">
   <link rel="stylesheet" href="assets/vault/vault.css">
+  <script src="assets/editor-cloud.js"></script>
   <script src="assets/bg.js" defer></script>
   <script src="assets/install.js" defer></script>
+  <script src="assets/no-zoom.js" defer></script>
 </head>
 <body class="vault">
   <header class="topbar">
@@ -38,6 +40,11 @@
       </div>
       <nav class="tiles" id="hubTiles" aria-label="Herramientas"></nav>
       <section id="hubUpcoming" hidden></section>
+    </div>
+
+    <div id="editorView" class="view">
+      <h2>Editor</h2>
+      <div id="editorAccess"></div>
     </div>
 
     <div id="calificadorView" class="view">
@@ -457,6 +464,7 @@
   <script src="assets/vault/sheets-api.js"></script>
   <script src="assets/vault/cloud-sync.js"></script>
   <script src="assets/vault/app.js"></script>
+  <script src="assets/vault/editor-access.js"></script>
   <script src="assets/vault/library.js"></script>
   <script src="assets/vault/calificador.js"></script>
   <script src="assets/vault/planificador.js"></script>

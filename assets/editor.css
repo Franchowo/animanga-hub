@@ -29,3 +29,16 @@ input.bad { border-color: #e33131; background: #fff4f4; }
 .hint { color: var(--muted); font-size: .78rem; margin: 6px 0 0; }
 .tag { font: 600 .7rem var(--body); background: #e8f6ff; color: #0b6aa2; padding: 2px 8px; border-radius: var(--r-pill); }
 .offline { background: #fff3c4; color: #6b5200; border: 1px solid #f0d978; padding: 10px 14px; border-radius: var(--r-md); margin-top: 16px; font-size: .88rem; }
+
+.ed-tabs { display: flex; gap: 2px; }
+@media (max-width: 760px) {
+  .ed-bar .wrap { gap: 6px; padding: 6px 10px; }
+  .ed-bar h1, .ed-bar .spacer, .ed-bar a[href^="https://franchowo"] { display: none; }
+  .ed-bar select, .ed-bar button, .ed-bar a { padding: 9px 11px; }
+  .ed-tabs { order: -1; flex: 1 1 calc(100% - 110px); min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .ed-bar .ed-back { order: -2; }
+  .ed-tabs::-webkit-scrollbar { display: none; }
+  .ed-tabs .tab { white-space: nowrap; }
+  #status { flex-basis: 100%; order: 9; }
+  #status:empty { display: none; }
+}

@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Templates - Anime & Manga</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="assets/editor-cloud.js"></script>
+    <meta name="theme-color" content="#683d9c">
+    
+    <!-- Tipografía Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Librería de Recorte -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    <script src="assets/melody.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --panel-bg: #121214;
+            --input-bg: #1a1a1e;
+            --primary: #683d9c;
+            --text-main: #ffffff;
+            --text-muted: #8b8b99;
+            --border-radius: 12px;
+            --card-bg-color: #0b0b0e;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', sans-serif; background-color: var(--bg-dark);
+            color: var(--text-main); min-height: 100vh; display: flex;
+            justify-content: center; align-items: center; padding: 40px 20px;
+        }
+
+        .app-layout {
+            display: flex; gap: 40px; max-width: 1550px; width: 100%;
+            flex-wrap: wrap; justify-content: center; align-items: flex-start;
+        }
+
+        /* === PANEL DE CONTROLES === */
+        .controls-panel {
+            background: linear-gradient(180deg, #17171b 0%, #0f0f12 100%); border: 1px solid rgba(255,255,255,0.06); padding: 35px 30px; border-radius: var(--border-radius);
+            width: 100%; max-width: 400px; box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 30px 60px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .controls-panel h2 {
+            font-size: 1.5rem; margin-bottom: 20px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 1px; text-align: center;
+            background: linear-gradient(90deg, #fff, #a1a1aa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* Selector Anime / Manga */
+        .type-toggle {
+            display: flex; background: var(--input-bg); border-radius: 10px; padding: 5px; margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .type-toggle label {
+            flex: 1; text-align: center; padding: 10px; font-weight: 800; font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 1px; cursor: pointer; border-radius: 6px;
+            color: var(--text-muted); transition: all 0.3s; margin: 0;
+        }
+        .type-toggle input { display: none; }
+        .type-toggle input:checked + span { color: #fff; }
+        .type-toggle label:has(input:checked) { background: var(--primary); box-shadow: 0 4px 15px rgba(104, 61, 156, 0.4); }
+
+        .form-group { margin-bottom: 18px; }
+        .form-row { display: flex; gap: 15px; }
+
+        .input-label {
+            display: block; margin-bottom: 8px; font-size: 0.75rem;
+            color: var(--text-muted); font-weight: 800; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        input[type="text"], input[type="number"], input[type="date"], select {
+            width: 100%; padding: 12px 14px; border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px; background: var(--input-bg); color: white;
+            font-family: 'Outfit', sans-serif; font-size: 0.95rem; font-weight: 500;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--primary); background: #222228; box-shadow: 0 0 0 3px rgba(104, 61, 156, 0.2); }
+
+        .btn {
+            width: 100%; padding: 12px; border: none; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 800; font-family: 'Outfit', sans-serif;
+            cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        input[type="date"] { color-scheme: dark; min-height: 46px; cursor: pointer; }
+        .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .date-field { min-width: 0; }
+        .date-cap { display: flex; align-items: center; justify-content: space-between; min-height: 24px; margin-bottom: 6px;
+            font-size: .7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .btn-today { width: auto; padding: 3px 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; background: #27272a; color: #fff;
+            font-size: .65rem; font-weight: 800; letter-spacing: 1px; font-family: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
+        .btn-today:hover { background: var(--primary); border-color: var(--primary); }
+        .upload-row { display: flex; gap: 10px; margin-bottom: 20px; }
+        .btn-upload { background: #27272a; color: white; flex: 1; font-size: 0.8rem; padding: 10px; }
+        .btn-upload:hover { background: #3f3f46; }
+
+        .btn-export {
+            background: var(--primary); color: white; margin-top: 10px; padding: 16px; font-size: 1rem;
+            box-shadow: 0 10px 30px rgba(104, 61, 156, 0.4);
+        }
+        .btn-export:hover { transform: translateY(-3px); filter: brightness(1.2); box-shadow: 0 15px 35px rgba(104, 61, 156, 0.6); }
+
+        .cropper-container-wrapper {
+            display: none; margin-bottom: 20px; border-radius: 8px; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1); max-height: 250px;
+        }
+        .btn-apply-crop { background: #4ac649; color: white; margin-bottom: 20px; display: none; }
+
+        /* === PREVIEW WEB === */
+        .preview-wrapper { width: 100%; max-width: 950px; display: flex; justify-content: center; align-items: flex-start; }
+
+        .card {
+            position: relative; background-color: var(--card-bg-color); border-radius: 20px;
+            overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.1);
+            aspect-ratio: 16 / 9; container-type: inline-size; width: 100%; 
+            --score-color: #683d9c; 
+        }
+
+        .card-bg-container { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+        .card-bg-blur { position: absolute; inset: -10%; background-size: cover; background-position: center; filter: blur(25px); opacity: 0.5; }
+        .card-bg-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,14,0.85) 0%, rgba(11,11,14,1) 100%); }
+        
+        .ambient-glow {
+            position: absolute; right: -10%; bottom: -20%; width: 50%; aspect-ratio: 1;
+            border-radius: 50%; background: var(--score-color); filter: blur(120px); opacity: 0.2; z-index: 1;
+        }
+
+        .card-header { position: absolute; top: 0; left: 0; right: 0; height: 46%; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 34px), linear-gradient(135deg, color-mix(in srgb, var(--score-color) 40%, #0b0b0e) 0%, #14141a 60%, color-mix(in srgb, var(--score-color) 18%, #0b0b0e) 100%); background-size: cover; background-position: center; z-index: 2; }
+        .header-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 35%; background: linear-gradient(to bottom, transparent 0%, var(--card-bg-color) 100%); }
+        
+        .color-line {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 3px; z-index: 4;
+            background-color: var(--score-color); box-shadow: 0 -2px 15px var(--score-color); 
+        }
+
+        .card-content {
+            position: absolute; top: 46%; left: 0; right: 0; bottom: 0; z-index: 3;
+            padding: 4% 6%; display: flex; justify-content: space-between; align-items: flex-start;
+        }
+
+        .info-layout { display: flex; flex-direction: column; gap: 15px; width: 75%; }
+
+        /* TAMAÑOS REDUCIDOS PARA EVITAR SOLAPAMIENTOS EN PREVIEW */
+        .title-val {
+            font-size: 3.7cqw; font-weight: 900; color: #ffffff; line-height: 1.1;
+            /* Flexibilidad dinámica */
+            display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+            max-width: 95%; letter-spacing: -0.5px; text-shadow: 2px 2px 10px rgba(0,0,0,0.9); margin-bottom: 5px;
+        }
+
+        .stats-grid { display: grid; grid-template-columns: 1fr 1.2fr 1.5fr; gap: 15px 25px; transition: all 0.3s; }
+        .col-group { display: flex; flex-direction: column; gap: 15px; }
+        
+        .stat-item { display: flex; flex-direction: column; gap: 4px; }
+        
+        .stat-label { font-size: 1.1cqw; color: #8b8b99; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; line-height: 1; }
+        .stat-label::before {
+            content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+            background-color: var(--score-color); margin-right: 8px; vertical-align: middle;
+            box-shadow: 0 0 8px var(--score-color); transform: translateY(-1px);
+        }
+
+        .stat-value { 
+            font-size: 1.95cqw; color: #f8f8f8; font-weight: 600; line-height: 1.1; 
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 21cqw; 
+        }
+
+        .season-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: .5cqw 1.2cqw; border-radius: .9cqw; font-weight: 800; font-size: 1.45cqw;
+            letter-spacing: 1px; line-height: 1.2; width: fit-content;
+        }
+
+        .char-item { display: flex; flex-direction: column; gap: 10px; justify-content: flex-start; }
+        .char-content { display: flex; align-items: center; gap: 12px; }
+        .char-avatar {
+            width: 6.3cqw; height: 6.3cqw; border-radius: 50%; background-color: #222; flex-shrink: 0;
+            background-size: cover; background-position: center; border: 3px solid var(--score-color);
+            box-shadow: 0 0 15px var(--score-color);
+        }
+        .char-name { font-size: 1.95cqw; font-weight: 700; color: #fff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 15cqw; }
+
+        .score-wrapper {
+            position: relative; width: 20%; aspect-ratio: 1/1; display: flex; justify-content: center; align-items: center;
+            background: rgba(0,0,0,0.7); border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+            margin-top: 1%; 
+        }
+        .ring-track { position: absolute; inset: 0; border-radius: 50%; border: 7px solid rgba(255,255,255,0.05); }
+        .static-ring {
+            position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--score-color) calc(var(--pct) * 1%), transparent 0); transition: --pct 1s cubic-bezier(.2,.7,.2,1);
+            -webkit-mask: radial-gradient(closest-side, transparent 86%, black 88%);
+            mask: radial-gradient(closest-side, transparent 86%, black 88%);
+        }
+        .score-text { position: relative; font-size: 5.9cqw; font-weight: 900; color: #ffffff; line-height: 1; z-index: 10; text-shadow: 0 0 20px var(--score-color), 2px 2px 5px rgba(0,0,0,0.9); }
+
+        .media-icon {
+            position: absolute; bottom: 2.6cqw; left: 5.8cqw; width: 2.6cqw; height: 2.6cqw;
+            color: var(--score-color); filter: drop-shadow(0 0 10px var(--score-color)); z-index: 5;
+        }
+        .media-icon svg { width: 100%; height: 100%; fill: currentColor; }
+
+        .watermark {
+            position: absolute; bottom: 15px; left: 0; right: 0; text-align: center;
+            font-size: 1.2cqw; color: rgba(255,255,255,0.3); font-weight: 500; letter-spacing: 1px; z-index: 5;
+        }
+
+        #loadingOverlay {
+            display: none; position: fixed; inset: 0; background: rgba(5,5,5,0.95);
+            z-index: 9999; justify-content: center; align-items: center; flex-direction: column;
+            color: white; font-weight: 800; font-size: 1.4rem; backdrop-filter: blur(15px);
+        }
+        .spinner { width: 60px; height: 60px; border: 6px solid rgba(255,255,255,0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 25px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    
+        /* === MEJORAS VISUALES === */
+        body::before {
+            content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background:
+                radial-gradient(60% 50% at 85% 95%, color-mix(in srgb, var(--page-glow, #683d9c) 24%, transparent), transparent 70%),
+                radial-gradient(45% 40% at 8% 0%, rgba(255,255,255,0.05), transparent 70%);
+        }
+        .score-max {
+            position: absolute; bottom: 23%; left: 0; right: 0; text-align: center; z-index: 10;
+            font-size: 1.2cqw; font-weight: 800; letter-spacing: .15cqw; color: rgba(255,255,255,0.45);
+        }
+        .btn-upload { transition: transform .2s, background .2s; }
+        .btn-upload:hover { transform: translateY(-2px); }
+        .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+        .btn:focus-visible, input:focus-visible, select:focus-visible, .type-toggle label:has(input:focus-visible) {
+            outline: 2px solid #fff; outline-offset: 2px;
+        }
+        @property --score-color { syntax: '<color>'; inherits: true; initial-value: #683d9c; }
+        @property --pct { syntax: '<number>'; inherits: false; initial-value: 0; }
+        .card {
+            transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+            transition: transform .25s ease-out, box-shadow .4s, --score-color .5s;
+        }
+        .card::after {
+            content: ''; position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .3s;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.14), transparent 45%);
+        }
+        .card.tilt::after { opacity: 1; }
+        .card:hover { box-shadow: 0 40px 90px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.14), 0 0 80px color-mix(in srgb, var(--score-color) 22%, transparent); }
+        @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+        @keyframes cardIn { from { opacity: 0; transform: translateY(28px) scale(.96); } }
+        @keyframes grow { from { transform: scaleX(0); } }
+        @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-8%,-6%) scale(1.15); } }
+        @keyframes fadeIn { from { opacity: 0; } }
+        .preview-wrapper, .controls-panel { animation: cardIn .8s cubic-bezier(.2,.7,.2,1) both; }
+        .title-val { animation: rise .6s .35s cubic-bezier(.2,.7,.2,1) both; }
+        .stats-grid .col-group:nth-child(1) { animation: rise .6s .5s cubic-bezier(.2,.7,.2,1) both; }
+        .stats-grid .col-group:nth-child(2) { animation: rise .6s .6s cubic-bezier(.2,.7,.2,1) both; }
+        .stats-grid .col-group:nth-child(3) { animation: rise .6s .7s cubic-bezier(.2,.7,.2,1) both; }
+        .score-wrapper { animation: rise .7s .8s cubic-bezier(.2,.7,.2,1) both; }
+        .color-line { transform-origin: left; animation: grow 1s .3s cubic-bezier(.2,.7,.2,1) both; }
+        .ambient-glow { animation: drift 9s ease-in-out infinite; }
+        .cropper-container-wrapper, .btn-apply-crop { animation: rise .35s both; }
+        #loadingOverlay { animation: fadeIn .25s; }
+        .btn:active { transform: scale(.98); }
+        .btn-export { position: relative; overflow: hidden; }
+        .btn-export::after {
+            content: ''; position: absolute; inset: 0; transform: translateX(-120%);
+            background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+        }
+        .btn-export:hover::after { transform: translateX(120%); transition: transform .7s; }
+        .score-scale { display: flex; gap: 3px; margin-top: 8px; height: 16px; align-items: flex-end; }
+        .score-scale i { flex: 1; height: 6px; border-radius: 3px; opacity: .45; transition: height .3s, opacity .3s; }
+        .score-scale i.on { height: 16px; opacity: 1; }
+        #toast {
+            position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 30px); opacity: 0; z-index: 10000;
+            padding: 12px 22px; border-radius: 999px; background: #1d1d22; border: 1px solid rgba(255,255,255,0.12);
+            font-weight: 700; pointer-events: none; transition: opacity .35s, transform .35s;
+        }
+        #toast.show { opacity: 1; transform: translate(-50%, 0); }
+        
+        .card-header::before { content: ''; position: absolute; inset: 0; z-index: 0;
+            background: radial-gradient(ellipse 62% 140% at 50% 50%, transparent 35%, rgba(0,0,0,0.55)), linear-gradient(to bottom, rgba(0,0,0,0.5), transparent 30%); }
+        .card-header::after { content: ''; position: absolute; inset: 0; z-index: 0; background: var(--score-color); mix-blend-mode: overlay; opacity: .22; }
+        .header-fade { z-index: 1; }
+        .card::before { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+        .stats-grid { padding: 1.6cqw 1.8cqw; margin-left: -1.8cqw; border-radius: 1.4cqw; border: 1px solid rgba(255,255,255,0.07);
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)); }
+        .color-line { overflow: hidden; }
+        .color-line::after { content: ''; position: absolute; top: 0; bottom: 0; width: 18%; left: 0; transform: translateX(-120%);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent); animation: shine 4.5s 1.4s ease-in-out infinite; }
+        @keyframes shine { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(650%); } }
+        .stats-grid .col-group:not(:first-child) { border-left: 1px solid rgba(255,255,255,0.07); padding-left: 1.4cqw; }
+        .url-row { display: flex; gap: 8px; margin: -8px 0 14px; }
+        .url-row input { flex: 1; min-width: 0; padding: 10px 12px; font-size: .8rem; }
+        .btn-url { width: auto; padding: 10px 14px; background: #27272a; color: #fff; font-size: .75rem; }
+        .btn-url:hover { background: #3f3f46; }
+        .btn-video { background: #27272a; color: #fff; margin-top: 10px; padding: 14px; font-size: .9rem; }
+        .btn-video:hover { background: #3f3f46; transform: translateY(-2px); }
+        .publish-box { margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.08); }
+        .publish-box .input-label { display: flex; justify-content: space-between; align-items: center; }
+        .imgur-row { display: flex; gap: 8px; }
+        .imgur-row input { flex: 1; min-width: 0; padding: 10px 12px; font-size: .85rem; }
+        .imgur-row.bad input { border-color: #f3322a; }
+        .anilist-out { display: none; margin-top: 10px; }
+        .anilist-out.on { display: block; animation: rise .35s both; }
+        .anilist-code { width: 100%; resize: none; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);
+            background: #0c0c10; color: #b8f5d0; font: 500 .8rem ui-monospace, Consolas, monospace; line-height: 1.4; }
+        .out-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+        .out-row label { flex: 0 1 auto; display: flex; gap: 6px; align-items: center; font-size: .75rem; color: var(--text-muted); cursor: pointer; }
+        .btn-copy { margin-left: auto; width: auto; padding: 9px 16px; background: #02a9ff; color: #fff; font-size: .75rem; }
+        .btn-copy:hover { filter: brightness(1.15); }
+        .imgur-hint { margin-top: 6px; font-size: .72rem; color: var(--text-muted); min-height: 1em; }
+        .imgur-hint.err { color: #ff8a80; }
+        .sound-box { margin-top: 14px; }
+        .sound-box select { flex: 1; min-width: 0; }
+        .btn-history { margin-top: 14px; padding: 15px; font-size: .95rem; color: #fff;
+            background: linear-gradient(110deg, #2a1745, #683d9c 55%, #4cbeb9); box-shadow: 0 10px 30px rgba(104, 61, 156, 0.35); }
+        .btn-history:hover { transform: translateY(-2px); filter: brightness(1.15); }
+        .btn-history.done { background: #1f3b2a; box-shadow: none; }
+        @media (max-width: 900px) { body { padding: 20px 12px; } .controls-panel { padding: 24px 18px; } }
+        @media (prefers-reduced-motion: reduce) { .card { transform: none !important; } *, *::before { transition: none !important; animation-duration: .01ms !important; } }
+            html { touch-action: pan-x pan-y; } body { -webkit-user-select: none; user-select: none; }
+        input, textarea, select { -webkit-user-select: text; user-select: text; }
+    </style>
+  <script src="assets/no-zoom.js" defer></script>
+</head>
+<body>
+
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <div id="loadingText">Renderizando Motor FULL HD (1920x1080)...</div>
+    </div>
+
+    <div id="toast" role="status"></div>
+
+    <div class="app-layout">
+        <div class="controls-panel">
+            <h2>Media Stats</h2>
+            
+            <div class="type-toggle">
+                <label>
+                    <input type="radio" name="mediaType" value="anime" checked onchange="toggleMode()">
+                    <span>Anime</span>
+                </label>
+                <label>
+                    <input type="radio" name="mediaType" value="manga" onchange="toggleMode()">
+                    <span>Manga</span>
+                </label>
+            </div>
+
+            <div class="upload-row">
+                <button class="btn btn-upload" onclick="triggerUpload('banner')">🖼️ Portada / Banner</button>
+                <button class="btn btn-upload" id="charBtn" onclick="triggerUpload('character')">👤 Personaje Fav</button>
+            </div>
+            
+            <div class="url-row">
+                <input type="text" id="urlBanner" placeholder="URL del banner (https://…)" aria-label="URL del banner" onkeydown="if(event.key==='Enter')loadFromUrl('banner')">
+                <button class="btn btn-url" onclick="loadFromUrl('banner')">Cargar</button>
+            </div>
+            <div class="url-row" id="urlCharRow">
+                <input type="text" id="urlChar" placeholder="URL del personaje (https://…)" aria-label="URL del personaje" onkeydown="if(event.key==='Enter')loadFromUrl('character')">
+                <button class="btn btn-url" onclick="loadFromUrl('character')">Cargar</button>
+            </div>
+
+            <input type="file" id="fileInput" accept="image/*" style="display: none;" onchange="loadImage(event)">
+            
+            <div class="cropper-container-wrapper" id="cropperWrapper">
+                <img id="imageToCrop" src="" style="max-width: 100%;">
+            </div>
+            <button class="btn btn-apply-crop" id="btnApplyCrop" onclick="applyCrop()">✂️ Confirmar Recorte</button>
+
+            <div class="form-group">
+                <span class="input-label">Título de la Obra</span>
+                <input type="text" id="inputTitle" value="Seishun Buta Yarou wa Santa Claus no Yume wo Minai" oninput="updatePreview()">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                    <span class="input-label" id="labelEpisodes">Episodios</span>
+                    <input type="text" id="inputEpisodes" value="13" oninput="updatePreview()">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <span class="input-label">Nota (1-10)</span>
+                    <input type="number" id="inputScore" value="8" min="1" max="10" step="0.1" oninput="updatePreview()">
+                    <div class="score-scale" id="scoreScale"></div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                    <span class="input-label" id="labelStudio">Estudio</span>
+                    <input type="text" id="inputStudio" value="CloverWorks" oninput="updatePreview()">
+                </div>
+                <div class="form-group" style="flex: 1;" id="charGroup">
+                    <span class="input-label">Fav Character</span>
+                    <input type="text" id="inputCharacter" value="Mai Sakurajima" oninput="updatePreview()">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                    <span class="input-label" id="labelSeason">Temporada / Año</span>
+                    
+                    <div id="animeSeasonInputs" style="display: flex; gap: 10px;">
+                        <select id="inputSeason" oninput="updatePreview()">
+                            <option value="WINTER">Winter</option>
+                            <option value="SPRING">Spring</option>
+                            <option value="SUMMER">Summer</option>
+                            <option value="FALL" selected>Fall</option>
+                        </select>
+                        <input type="number" id="inputYear" value="2025" style="width: 80px;" oninput="updatePreview()">
+                    </div>
+                    
+                    <input type="text" id="inputArt" value="" style="display: none;" oninput="updatePreview()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <span class="input-label" id="labelWatched">Fechas completado</span>
+                <input type="hidden" id="inputWatched" value="">
+                <div class="date-row">
+                    <div class="date-field">
+                        <div class="date-cap"><label for="inputStartDate">Inicio</label></div>
+                        <input type="date" id="inputStartDate" onclick="openPicker(this)" oninput="syncDates('start')" onchange="syncDates('start')">
+                    </div>
+                    <div class="date-field">
+                        <div class="date-cap"><label for="inputEndDate">Fin</label><button type="button" class="btn-today" onclick="setToday()">Hoy</button></div>
+                        <input type="date" id="inputEndDate" onclick="openPicker(this)" oninput="syncDates('end')" onchange="syncDates('end')">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-export" id="btnExport" onclick="exportToPng()">
+                🚀 Exportar Tarjeta HD
+            </button>
+            <button class="btn btn-video" id="btnVideo" onclick="exportVideo()">🎬 Exportar animación (WebM)</button>
+
+            <div class="publish-box">
+                <span class="input-label"><label for="inputImgur">Enlace del vídeo en Imgur</label></span>
+                <div class="imgur-row" id="imgurRow">
+                    <input type="text" id="inputImgur" placeholder="https://imgur.com/AbC1234" oninput="updateAnilist()" onpaste="setTimeout(updateAnilist)">
+                </div>
+                <div class="imgur-hint" id="imgurHint">Pega el enlace tras subir el vídeo a Imgur.</div>
+                <div class="anilist-out" id="anilistOut">
+                    <textarea class="anilist-code" id="anilistCode" rows="3" readonly aria-label="Código para AniList" onclick="this.select()"></textarea>
+                    <div class="out-row">
+                        <label><input type="checkbox" id="anilistCenter" checked onchange="updateAnilist()"> Centrado</label>
+                        <label><input type="checkbox" id="anilistLink" checked onchange="updateAnilist()"> Enlace al Hub</label>
+                        <button type="button" class="btn btn-copy" onclick="copyAnilist()">Copiar para AniList</button>
+                    </div>
+                </div>
+                <div class="sound-box" id="ostBox">
+                    <span class="input-label"><label for="inputOst">OST para el historial (YouTube)</label></span>
+                    <input type="text" id="inputOst" placeholder="https://youtu.be/…?t=30" oninput="checkOst()">
+                    <div class="imgur-hint" id="ostHint">Sonará al abrir la ficha. Puedes añadir ?t=segundos para empezar en un punto.</div>
+                </div>
+                <div class="sound-box" id="melodyBox">
+                    <span class="input-label"><label for="inputMood">Melodía original para el historial</label></span>
+                    <div class="imgur-row">
+                        <select id="inputMood" onchange="if (_melOn) previewMelody(true)"></select>
+                        <button type="button" class="btn btn-url" id="btnMelody" onclick="previewMelody()">▶ Escuchar</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-history" id="btnHistory" onclick="addToHistory()">⭐ Añadir a historial</button>
+            </div>
+        </div>
+
+        <div class="preview-wrapper">
+            <div class="card" id="previewCard">
+                <div class="card-bg-container">
+                    <div class="card-bg-blur preview-bg"></div>
+                    <div class="ambient-glow"></div>
+                    <div class="card-bg-overlay"></div>
+                </div>
+                
+                <div class="card-header preview-header">
+                    <div class="header-fade"></div>
+                    <div class="color-line" id="colorLine"></div>
+                </div>
+                
+                <div class="card-content">
+                    <div class="info-layout">
+                        <span class="title-val preview-title">Seishun Buta Yarou wa Santa Claus no Yume wo Minai</span>
+                        <div class="stats-grid" id="statsGrid">
+                            
+                            <div class="col-group">
+                                <div class="stat-item">
+                                    <span class="stat-label" id="outLabelEpisodes">EPISODES</span>
+                                    <span class="stat-value preview-episodes">13</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label" id="outLabelSeason">SEASON</span>
+                                    <span class="season-badge preview-season" id="outSeasonVal">SUMMER 2025</span>
+                                </div>
+                            </div>
+
+                            <div class="col-group">
+                                <div class="stat-item">
+                                    <span class="stat-label" id="outLabelStudio">STUDIO</span>
+                                    <span class="stat-value preview-studio">CloverWorks</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label" id="outLabelWatched">WATCHED</span>
+                                    <span class="stat-value preview-watched">20/05/26 - 15/06/26</span>
+                                </div>
+                            </div>
+
+                            <div class="col-group preview-char-item" id="outCharGroup">
+                                <div class="char-item">
+                                    <span class="stat-label">FAV CHARACTER</span>
+                                    <div class="char-content">
+                                        <div class="char-avatar" id="previewAvatar"></div>
+                                        <span class="char-name preview-char-name">Mai Sakurajima</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="score-wrapper">
+                        <div class="ring-track" id="ringTrack"></div>
+                        <div class="static-ring" id="staticRing"></div>
+                        <div class="score-text" id="outScore">8</div>
+                        <div class="score-max">/ 10</div>
+                    </div>
+                </div>
+
+                <div class="media-icon" id="mediaIcon"></div>
+                <div class="watermark">Template and tool made by @Franchowo</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const scoreColors = {
+            1: { hex: '#be332c', rgba: 'rgba(190, 51, 44, 0.2)' },
+            2: { hex: '#f3322a', rgba: 'rgba(243, 50, 42, 0.2)' },
+            3: { hex: '#fe6d01', rgba: 'rgba(254, 109, 1, 0.2)' },
+            4: { hex: '#fc9a01', rgba: 'rgba(252, 154, 1, 0.2)' },
+            5: { hex: '#fce532', rgba: 'rgba(252, 229, 50, 0.2)' },
+            6: { hex: '#aee432', rgba: 'rgba(174, 228, 50, 0.2)' },
+            7: { hex: '#4ac649', rgba: 'rgba(74, 198, 73, 0.2)' },
+            8: { hex: '#4cbeb9', rgba: 'rgba(76, 190, 185, 0.2)' },
+            9: { hex: '#697a9a', rgba: 'rgba(105, 122, 154, 0.2)' },
+            10:{ hex: '#683d9c', rgba: 'rgba(104, 61, 156, 0.2)' }
+        };
+        const seasonColors = { 'WINTER': '#4dd2ff', 'SPRING': '#ff80df', 'SUMMER': '#ffcc00', 'FALL': '#4ac649' };
+
+        const iconPaths = {
+            anime: "M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z",
+            manga: "M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zM21 18.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"
+        };
+
+        let cropper;
+        let cropTarget = ''; 
+        let currentMode = 'anime'; 
+        
+        let originalImageObj = new Image(); 
+        let croppedBannerObj = new Image();  
+        let croppedCharObj = new Image();
+
+        document.querySelector('.preview-bg').style.backgroundColor = '#121214';
+        document.querySelector('.preview-header').style.backgroundColor = '#1a1a1e';
+
+        function toggleMode() {
+            currentMode = document.querySelector('input[name="mediaType"]:checked').value;
+            
+            const charGroup = document.getElementById('charGroup');
+            const charBtn = document.getElementById('charBtn');
+            const animeSeasonInputs = document.getElementById('animeSeasonInputs');
+            const inputArt = document.getElementById('inputArt');
+            
+            const epLabel = document.getElementById('labelEpisodes');
+            const studioLabel = document.getElementById('labelStudio');
+            const seasonLabel = document.getElementById('labelSeason');
+            const watchedLabel = document.getElementById('labelWatched');
+            
+            const outCharGroup = document.getElementById('outCharGroup');
+            const outLabelEpisodes = document.getElementById('outLabelEpisodes');
+            const outLabelStudio = document.getElementById('outLabelStudio');
+            const outLabelSeason = document.getElementById('outLabelSeason');
+            const outLabelWatched = document.getElementById('outLabelWatched');
+            const statsGrid = document.getElementById('statsGrid');
+            
+            if (currentMode === 'anime') {
+                charGroup.style.display = 'block'; charBtn.style.display = 'block'; document.getElementById('urlCharRow').style.display = 'flex';
+                outCharGroup.style.display = 'flex'; animeSeasonInputs.style.display = 'flex';
+                inputArt.style.display = 'none';
+                
+                epLabel.innerText = 'Episodios'; studioLabel.innerText = 'Estudio';
+                seasonLabel.innerText = 'Temporada / Año'; watchedLabel.innerText = 'Fechas completado';
+                
+                outLabelEpisodes.innerText = 'EPISODES'; outLabelStudio.innerText = 'STUDIO';
+                outLabelSeason.innerText = 'SEASON'; outLabelWatched.innerText = 'WATCHED';
+                
+                statsGrid.style.gridTemplateColumns = '1fr 1.2fr 1.5fr'; 
+            } else {
+                charGroup.style.display = 'none'; charBtn.style.display = 'none'; document.getElementById('urlCharRow').style.display = 'none';
+                outCharGroup.style.display = 'none'; animeSeasonInputs.style.display = 'none';
+                inputArt.style.display = 'block';
+                
+                epLabel.innerText = 'Capítulos / Tomos'; studioLabel.innerText = 'Historia (Story)';
+                seasonLabel.innerText = 'Arte (Art)'; watchedLabel.innerText = 'Fechas de lectura';
+                
+                outLabelEpisodes.innerText = 'CHAPTERS'; outLabelStudio.innerText = 'STORY';
+                outLabelSeason.innerText = 'ART'; outLabelWatched.innerText = 'READ';
+                
+                statsGrid.style.gridTemplateColumns = '1fr 1fr'; 
+            }
+
+            document.getElementById('ostBox').style.display = currentMode === 'anime' ? 'block' : 'none';
+            document.getElementById('melodyBox').style.display = currentMode === 'manga' ? 'block' : 'none';
+            if (currentMode === 'anime' && _melOn) previewMelody();
+            document.getElementById('mediaIcon').innerHTML = `<svg viewBox="0 0 24 24"><path d="${iconPaths[currentMode]}"></path></svg>`;
+            updatePreview();
+        }
+
+        function triggerUpload(target) {
+            cropTarget = target;
+            document.getElementById('fileInput').click();
+        }
+
+        function loadImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageElement = document.getElementById('imageToCrop');
+                imageElement.src = e.target.result;
+                
+                if(cropTarget === 'banner') {
+                    originalImageObj.src = e.target.result;
+                    document.querySelector('.preview-bg').style.backgroundImage = `url('${e.target.result}')`;
+                }
+
+                document.getElementById('cropperWrapper').style.display = 'block';
+                document.getElementById('btnApplyCrop').style.display = 'block';
+
+                if(cropper) { cropper.destroy(); }
+                const ratio = cropTarget === 'banner' ? (1920 / 500) : 1; 
+                cropper = new Cropper(imageElement, { viewMode: 1, dragMode: 'move', aspectRatio: ratio, autoCropArea: 1, background: false });
+            };
+            reader.readAsDataURL(file);
+            event.target.value = ''; 
+        }
+
+        async function loadFromUrl(target) {
+            const input = document.getElementById(target === 'banner' ? 'urlBanner' : 'urlChar');
+            const url = input.value.trim();
+            if (!/^https?:\/\//i.test(url)) { showToast('La URL debe empezar por http:// o https://'); return; }
+            const btn = input.nextElementSibling, old = btn.textContent;
+            btn.disabled = true; btn.textContent = '…';
+            const get = async u => { const res = await fetch(u); if (!res.ok) throw 0; const b = await res.blob(); if (!b.type.startsWith('image/')) throw 0; return b; };
+            try {
+                let blob;
+                try { blob = await get(url); }
+                catch { blob = await get('https://images.weserv.nl/?url=' + encodeURIComponent(url.replace(/^https?:\/\//i, ''))); }
+                cropTarget = target;
+                loadImage({ target: { files: [new File([blob], 'imagen', { type: blob.type })], value: '' } });
+            } catch { showToast('No se pudo cargar la imagen. Descárgala y súbela con el botón.'); }
+            btn.disabled = false; btn.textContent = old;
+        }
+
+        function applyCrop() {
+            if (!cropper) return;
+            const size = cropTarget === 'banner' ? 1920 : 400; 
+            const canvas = cropper.getCroppedCanvas({ width: size }); 
+            const croppedBase64 = canvas.toDataURL('image/jpeg', 1.0);
+            
+            if(cropTarget === 'banner') {
+                croppedBannerObj.src = croppedBase64;
+                document.querySelector('.preview-header').style.backgroundImage = `url('${croppedBase64}')`;
+            } else {
+                croppedCharObj.src = croppedBase64;
+                document.getElementById('previewAvatar').style.backgroundImage = `url('${croppedBase64}')`;
+            }
+            
+            document.getElementById('cropperWrapper').style.display = 'none';
+            document.getElementById('btnApplyCrop').style.display = 'none';
+        }
+
+        let _shown = 0, _raf;
+        function animateScore(str) {
+            const el = document.getElementById('outScore'), to = parseFloat(str), from = _shown;
+            cancelAnimationFrame(_raf);
+            if (isNaN(to)) { el.textContent = str; _shown = 0; return; }
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { el.textContent = str; _shown = to; return; }
+            const dec = (str.split('.')[1] || '').length, t0 = performance.now();
+            (function f(t) {
+                const k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3);
+                _shown = from + (to - from) * e;
+                el.textContent = k < 1 ? _shown.toFixed(dec) : str;
+                if (k < 1) _raf = requestAnimationFrame(f); else _shown = to;
+            })(t0);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+            clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove('show'), 2400);
+        }
+
+        const _pw = document.querySelector('.preview-wrapper'), _card = document.getElementById('previewCard');
+        _pw.addEventListener('pointermove', e => {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches || e.pointerType === 'touch') return;
+            const b = _card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+            _card.style.setProperty('--rx', ((.5 - y) * 6) + 'deg'); _card.style.setProperty('--ry', ((x - .5) * 8) + 'deg');
+            _card.style.setProperty('--mx', (x * 100) + '%'); _card.style.setProperty('--my', (y * 100) + '%');
+            _card.classList.add('tilt');
+        });
+        _pw.addEventListener('pointerleave', () => {
+            _card.classList.remove('tilt'); _card.style.setProperty('--rx', '0deg'); _card.style.setProperty('--ry', '0deg');
+        });
+
+        function updatePreview() {
+            let scoreStr = document.getElementById('inputScore').value;
+            let score = Math.round(parseFloat(scoreStr)) || 10;
+            if(score < 1) score = 1; if(score > 10) score = 10;
+
+            document.querySelector('.preview-title').textContent = document.getElementById('inputTitle').value;
+            document.querySelector('.preview-episodes').textContent = document.getElementById('inputEpisodes').value;
+            document.querySelector('.preview-studio').textContent = document.getElementById('inputStudio').value;
+            document.querySelector('.preview-watched').textContent = document.getElementById('inputWatched').value;
+            animateScore(scoreStr);
+
+            const seasonBadge = document.getElementById('outSeasonVal');
+            
+            if (currentMode === 'anime') {
+                const season = document.getElementById('inputSeason').value;
+                const year = document.getElementById('inputYear').value;
+                document.querySelector('.preview-char-name').textContent = document.getElementById('inputCharacter').value;
+                
+                seasonBadge.textContent = `${season} ${year}`;
+                seasonBadge.className = 'season-badge preview-season';
+                const sColor = seasonColors[season];
+                seasonBadge.style.color = sColor;
+                seasonBadge.style.border = `2px solid ${sColor}`;
+                seasonBadge.style.backgroundColor = `${sColor}15`;
+                seasonBadge.style.boxShadow = `0 4px 15px ${sColor}20`; 
+            } else {
+                seasonBadge.textContent = document.getElementById('inputArt').value;
+                seasonBadge.className = 'stat-value preview-season';
+                seasonBadge.style = ''; 
+            }
+
+            const colors = scoreColors[score];
+            document.getElementById('previewCard').style.setProperty('--score-color', colors.hex);
+            document.documentElement.style.setProperty('--page-glow', colors.hex);
+            const _sc = document.getElementById('scoreScale');
+            if (!_sc.children.length) { for (let i = 1; i <= 10; i++) { const e = document.createElement('i'); e.style.background = scoreColors[i].hex; _sc.appendChild(e); } }
+            [..._sc.children].forEach((e, i) => e.classList.toggle('on', i + 1 === score));
+
+            const _t = document.querySelector('.preview-title');
+            _t.style.fontSize = ''; _t.style.display = 'block'; _t.style.whiteSpace = 'nowrap'; _t.style.textOverflow = 'ellipsis';
+            let _fs = parseFloat(getComputedStyle(_t).fontSize);
+            while (_t.scrollWidth > _t.clientWidth && _fs > 12) { _fs -= 1; _t.style.fontSize = _fs + 'px'; }
+
+            document.getElementById('ringTrack').style.borderColor = colors.rgba;
+            
+            const realScoreNum = parseFloat(scoreStr) || 10;
+            let percentage = (realScoreNum / 10) * 100;
+            if(percentage > 100) percentage = 100;
+            document.getElementById('staticRing').style.setProperty('--pct', percentage);
+            
+            const btnExport = document.getElementById('btnExport');
+            btnExport.style.background = colors.hex;
+            btnExport.style.boxShadow = `0 10px 25px ${colors.rgba}`;
+            document.querySelector('.type-toggle label:has(input:checked)').style.background = colors.hex;
+            document.querySelector('.type-toggle label:has(input:checked)').style.boxShadow = `0 4px 15px ${colors.rgba}`;
+        }
+
+        /* =========================================================
+           🚀 NATIVE CANVAS ENGINE - 1920x1080 FULL HD
+           ========================================================= */
+        
+        // Función de dibujado de texto inteligente para Canvas
+        function drawScaledText(ctx, text, x, y, maxW, baseSize, weight, color) {
+            let size = baseSize;
+            ctx.font = `${weight} ${size}px Outfit, sans-serif`;
+            // Reduce el tamaño hasta que encaje en el ancho máximo
+            while(ctx.measureText(text).width > maxW && size > 20) {
+                size -= 1;
+                ctx.font = `${weight} ${size}px Outfit, sans-serif`;
+            }
+            ctx.fillStyle = color;
+            ctx.fillText(text, x, y);
+        }
+
+        const finalWidth = 1920, finalHeight = 1080;
+
+        const _grain = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), d = g.createImageData(256, 256);
+            for (let i = 0; i < d.data.length; i += 4) { const v = Math.random(); d.data[i] = d.data[i + 1] = d.data[i + 2] = v > .5 ? 255 : 0; d.data[i + 3] = Math.abs(v - .5) * 510; } g.putImageData(d, 0, 0); return c; })();
+
+        const _bg = { src: null, ok: false, c: null };
+        function bgSmall() {
+            if (_bg.src !== originalImageObj.src || !_bg.ok) {
+                const c = document.createElement('canvas'); c.width = 96; c.height = 54; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+                const k = Math.max(96 / originalImageObj.width, 54 / originalImageObj.height);
+                g.drawImage(originalImageObj, 48 - originalImageObj.width * k / 2, 27 - originalImageObj.height * k / 2, originalImageObj.width * k, originalImageObj.height * k);
+                _bg.src = originalImageObj.src; _bg.ok = originalImageObj.naturalWidth > 0; _bg.c = c;
+            }
+            return _bg.c;
+        }
+
+        // Dibuja un fotograma de la tarjeta. p = progreso de la entrada (0→1), t = segundos (movimiento ambiental)
+        function drawCard(ctx, p = 1, t = 0, fast = false) {
+            const clamp = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - x, 3);
+            const _a = (a, b) => ease(clamp((p - a) / (b - a))), th = t / 6 * Math.PI * 2;
+            if (fast && !ctx._fast) {
+                const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'shadowBlur');
+                Object.defineProperty(ctx, 'shadowBlur', { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, Math.min(v, 30) * 0.75); } });
+                ctx._fast = true;
+            }
+            ctx.save(); ctx.clearRect(0, 0, finalWidth, finalHeight);
+            const title = document.getElementById('inputTitle').value;
+            const episodes = document.getElementById('inputEpisodes').value;
+            const studio = document.getElementById('inputStudio').value; 
+            const watched = document.getElementById('inputWatched').value;
+            const scoreStr = document.getElementById('inputScore').value;
+            
+            let score = Math.round(parseFloat(scoreStr)) || 10;
+            if(score < 1) score = 1; if(score > 10) score = 10;
+            const colors = scoreColors[score];
+
+            
+
+            function drawLabel(text, x, y) {
+                ctx.fillStyle = colors.hex;
+                ctx.shadowColor = colors.hex; ctx.shadowBlur = 12;
+                ctx.beginPath(); ctx.arc(x - 22, y + 15, 6, 0, Math.PI * 2); ctx.fill(); 
+                ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+                ctx.fillStyle = '#8b8b99';
+                ctx.fillText(text, x, y); 
+            }
+
+            // 1. BORDES REDONDEADOS GLOBALES
+            const radiusRounded = 48;
+            ctx.beginPath();
+            ctx.moveTo(radiusRounded, 0); ctx.lineTo(finalWidth - radiusRounded, 0); ctx.quadraticCurveTo(finalWidth, 0, finalWidth, radiusRounded);
+            ctx.lineTo(finalWidth, finalHeight - radiusRounded); ctx.quadraticCurveTo(finalWidth, finalHeight, finalWidth - radiusRounded, finalHeight);
+            ctx.lineTo(radiusRounded, finalHeight); ctx.quadraticCurveTo(0, finalHeight, 0, finalHeight - radiusRounded);
+            ctx.lineTo(0, radiusRounded); ctx.quadraticCurveTo(0, 0, radiusRounded, 0); ctx.closePath(); ctx.clip(); 
+
+            ctx.fillStyle = "#0b0b0e"; ctx.fillRect(0, 0, finalWidth, finalHeight);
+
+            // 2. FONDO GLOBAL DIFUMINADO
+            if (originalImageObj.src) {
+                ctx.save(); const _s = bgSmall(); ctx.imageSmoothingQuality = 'high';
+                const scale = Math.max(finalWidth / originalImageObj.width, finalHeight / originalImageObj.height);
+                const x = (finalWidth / 2) - (originalImageObj.width / 2) * scale;
+                const y = (finalHeight / 2) - (originalImageObj.height / 2) * scale;
+                ctx.drawImage(_s, -60, -60, finalWidth + 120, finalHeight + 120);
+                ctx.restore();
+            }
+
+            const bgGradient = ctx.createLinearGradient(0, 0, 0, finalHeight);
+            bgGradient.addColorStop(0, "rgba(11,11,14,0.85)"); 
+            bgGradient.addColorStop(1, "rgba(11,11,14,1)");
+            ctx.fillStyle = bgGradient; ctx.fillRect(0, 0, finalWidth, finalHeight);
+
+            // Luz Ambiental Radial
+            const circleRadius = 150; 
+            const circleCenterX = finalWidth - 120 - circleRadius; 
+            const circleCenterY = 500 + ((finalHeight - 500) / 2);
+            
+            const glowGradient = ctx.createRadialGradient(circleCenterX, circleCenterY, 0, circleCenterX, circleCenterY, 700 + 50 * Math.sin(th));
+            glowGradient.addColorStop(0, colors.hex + "30"); 
+            glowGradient.addColorStop(1, "transparent");
+            ctx.fillStyle = glowGradient; ctx.fillRect(0, 0, finalWidth, finalHeight);
+
+            // 3. CABECERA NÍTIDA
+            const headerHeight = 500;
+            if (croppedBannerObj.src) { const z = 1 + 0.09 * (1 - clamp(p)) + 0.04 * (0.5 - 0.5 * Math.cos(th)), mx = finalWidth * (0.09 * (1 - clamp(p)) + 0.04 * (0.5 - 0.5 * Math.cos(th))) / 2, px = Math.max(-mx, Math.min(mx, Math.sin(th) * 14)); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, finalWidth, headerHeight); ctx.clip(); ctx.drawImage(croppedBannerObj, -finalWidth * (z - 1) / 2 + px, -headerHeight * (z - 1) / 2, finalWidth * z, headerHeight * z); ctx.restore(); }
+            else {
+                const ph = ctx.createLinearGradient(0, 0, finalWidth, headerHeight);
+                ph.addColorStop(0, colors.hex + '66'); ph.addColorStop(0.6, '#14141a'); ph.addColorStop(1, colors.hex + '2e');
+                ctx.fillStyle = ph; ctx.fillRect(0, 0, finalWidth, headerHeight);
+                ctx.save(); ctx.beginPath(); ctx.rect(0, 0, finalWidth, headerHeight); ctx.clip();
+                ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 2;
+                for (let x = -headerHeight; x < finalWidth; x += 34) { ctx.beginPath(); ctx.moveTo(x, headerHeight); ctx.lineTo(x + headerHeight, 0); ctx.stroke(); }
+                ctx.translate(finalWidth / 2 - 150, headerHeight / 2 - 150); ctx.scale(12.5, 12.5);
+                ctx.globalAlpha = 0.07; ctx.fillStyle = colors.hex; ctx.fill(new Path2D(iconPaths[currentMode])); ctx.restore();
+            }
+
+            ctx.save(); ctx.beginPath(); ctx.rect(0, 0, finalWidth, headerHeight); ctx.clip();
+            ctx.globalCompositeOperation = fast ? 'source-over' : 'overlay'; ctx.globalAlpha = fast ? 0.12 : 0.22; ctx.fillStyle = colors.hex; ctx.fillRect(0, 0, finalWidth, headerHeight);
+            ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+            const vg = ctx.createRadialGradient(finalWidth / 2, headerHeight / 2, finalWidth * 0.22, finalWidth / 2, headerHeight / 2, finalWidth * 0.62);
+            vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, finalWidth, headerHeight);
+            const tg = ctx.createLinearGradient(0, 0, 0, 150); tg.addColorStop(0, 'rgba(0,0,0,0.5)'); tg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = tg; ctx.fillRect(0, 0, finalWidth, 150); ctx.restore();
+            const headerFade = ctx.createLinearGradient(0, headerHeight - 260, 0, headerHeight);
+            headerFade.addColorStop(0, "transparent"); headerFade.addColorStop(.55, "rgba(11,11,14,0.55)"); headerFade.addColorStop(1, "#0b0b0e");
+            ctx.fillStyle = headerFade; ctx.fillRect(0, headerHeight - 260, finalWidth, 260);
+
+            // Línea Dinámica Color Puntuación
+            ctx.fillStyle = colors.hex;
+            ctx.shadowColor = colors.hex; ctx.shadowBlur = 15;
+            ctx.fillRect(0, headerHeight - 4, finalWidth * _a(.05,.4), 4);
+            ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.shadowColor = 'transparent';
+            { const lx = ((t * 0.22) % 1.5 - 0.25) * finalWidth, lg = ctx.createLinearGradient(lx - 220, 0, lx + 220, 0);
+              lg.addColorStop(0, 'transparent'); lg.addColorStop(.5, 'rgba(255,255,255,0.75)'); lg.addColorStop(1, 'transparent');
+              ctx.fillStyle = lg; ctx.fillRect(0, headerHeight - 4, finalWidth * _a(.05,.4), 4); }
+            ctx.restore(); 
+            ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+
+            // Bokeh ambiental
+            for (let i = 0; i < 16; i++) {
+                const k = 1 + i % 3, r0 = 14 + (i % 4) * 9;
+                const x = (i * 977) % 1920 + Math.sin(k * th + i) * 40, y = 120 + (i * 613) % 900 + Math.cos(k * th + i * 2) * 30 - p * 30 * (1 + i % 3);
+                const g = ctx.createRadialGradient(x, y, 0, x, y, r0);
+                g.addColorStop(0, colors.hex + '55'); g.addColorStop(1, 'transparent');
+                ctx.globalAlpha = _a(.1,.5) * (0.6 + 0.4 * Math.sin(th + i)); ctx.fillStyle = g;
+                ctx.beginPath(); ctx.arc(x, y, r0, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // 4. TEXTOS HD Y GRID ESTRICTO
+            const paddingX = 140; 
+            const startY = headerHeight + 70;
+            
+            // Título Auto-escalable
+            let titleFontSize = 96;
+            ctx.font = `900 ${titleFontSize}px Outfit, sans-serif`;
+            // Reduce hasta encajar en un ancho seguro
+            while(ctx.measureText(title).width > 1250 && titleFontSize > 40) {
+                titleFontSize -= 2;
+                ctx.font = `900 ${titleFontSize}px Outfit, sans-serif`;
+            }
+            ctx.fillStyle = '#ffffff';
+            ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 15; ctx.shadowOffsetX = 3; ctx.shadowOffsetY = 3;
+            ctx.textAlign = "left"; ctx.textBaseline = "top"; 
+            ctx.save(); ctx.globalAlpha = _a(.12,.38); ctx.translate(0, (1 - _a(.12,.38)) * 36); ctx.fillText(title, paddingX - 25, startY); ctx.restore(); 
+            ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+
+            ctx.save(); ctx.globalAlpha = _a(.28,.55); ctx.translate(0, (1 - _a(.28,.55)) * 28);
+            const gridY = startY + 135; 
+            const col2X = currentMode === 'anime' ? 540 : 770; 
+            const col3X = 960; 
+            const row2Y = gridY + 135;
+            { const pg = ctx.createLinearGradient(0, gridY - 40, 0, row2Y + 100);
+              pg.addColorStop(0, 'rgba(255,255,255,0.05)'); pg.addColorStop(1, 'rgba(255,255,255,0.015)');
+              ctx.fillStyle = pg; ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 2;
+              ctx.beginPath(); ctx.roundRect(100, gridY - 40, 1320, row2Y + 100 - (gridY - 40), 28); ctx.fill(); ctx.stroke(); }
+            ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 2;
+            for (const lx of (currentMode === 'anime' ? [500, 922] : [730])) { ctx.beginPath(); ctx.moveTo(lx, gridY - 6); ctx.lineTo(lx, row2Y + 78); ctx.stroke(); } 
+
+            // -- Fila 1 --
+            ctx.font = '800 22px Outfit, sans-serif'; // Reducido para mejor balance
+            drawLabel(currentMode === 'anime' ? "EPISODES" : "CHAPTERS", paddingX, gridY);
+            drawLabel(currentMode === 'anime' ? "STUDIO" : "STORY", col2X, gridY);
+            if (currentMode === 'anime') drawLabel("FAV CHARACTER", col3X, gridY); 
+
+            // Valores con Auto-Escalado
+            drawScaledText(ctx, episodes, paddingX, gridY + 40, 360, 40, '600', '#f8f8f8');
+            drawScaledText(ctx, studio, col2X, gridY + 40, 380, 40, '600', '#f8f8f8');
+
+            // -- Personaje Fav (Solo Anime) --
+            if (currentMode === 'anime') {
+                const character = document.getElementById('inputCharacter').value;
+                const avatarRadius = 45 * (0.6 + 0.4 * _a(.42,.7)); // Reducido para más elegancia
+                const avatarX = col3X + avatarRadius - 10;
+                const avatarY = gridY + 75; 
+
+                if (croppedCharObj.src) {
+                    ctx.save();
+                    ctx.beginPath(); ctx.arc(avatarX, avatarY, avatarRadius, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+                    ctx.drawImage(croppedCharObj, avatarX - avatarRadius, avatarY - avatarRadius, avatarRadius*2, avatarRadius*2);
+                    ctx.restore();
+                } else {
+                    ctx.beginPath(); ctx.arc(avatarX, avatarY, avatarRadius, 0, Math.PI * 2);
+                    ctx.fillStyle = '#222'; ctx.fill();
+                }
+                
+                ctx.beginPath(); ctx.arc(avatarX, avatarY, avatarRadius, 0, Math.PI * 2);
+                ctx.lineWidth = 6; ctx.strokeStyle = colors.hex; ctx.shadowColor = colors.hex; ctx.shadowBlur = 15; ctx.stroke(); 
+                ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+                
+                ctx.beginPath(); ctx.arc(avatarX, avatarY, avatarRadius + 3, 0, Math.PI * 2);
+                ctx.lineWidth = 2; ctx.strokeStyle = "rgba(0,0,0,0.5)"; ctx.stroke();
+
+                drawScaledText(ctx, character, avatarX + avatarRadius + 20, avatarY - 20, 300, 38, '700', '#ffffff');
+            }
+
+            // -- Fila 2 --
+            ctx.font = '800 22px Outfit, sans-serif';
+            drawLabel(currentMode === 'anime' ? "SEASON" : "ART", paddingX, row2Y);
+            drawLabel(currentMode === 'anime' ? "WATCHED" : "READ", col2X, row2Y);
+
+            drawScaledText(ctx, watched, col2X, row2Y + 40, 400, 40, '600', '#f8f8f8');
+
+            if (currentMode === 'anime') {
+                const season = document.getElementById('inputSeason').value;
+                const year = document.getElementById('inputYear').value;
+                const sColor = seasonColors[season];
+                const seasonText = `${season} ${year}`;
+                
+                ctx.font = '800 30px Outfit, sans-serif';
+                const badgeWidth = ctx.measureText(seasonText).width + 40; 
+                const badgeHeight = 50;
+                const badgeY = row2Y + 28;
+                
+                ctx.globalAlpha = 0.15; ctx.fillStyle = sColor;
+                ctx.beginPath(); ctx.roundRect(paddingX, badgeY, badgeWidth, badgeHeight, 14); ctx.fill();
+                ctx.globalAlpha = 1.0;
+
+                ctx.strokeStyle = sColor; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.roundRect(paddingX, badgeY, badgeWidth, badgeHeight, 14); ctx.stroke();
+                
+                ctx.fillStyle = sColor; ctx.textBaseline = "middle";
+                ctx.fillText(seasonText, paddingX + 20, badgeY + (badgeHeight/2) + 3);
+                ctx.textBaseline = "top";
+            } else {
+                const art = document.getElementById('inputArt').value;
+                drawScaledText(ctx, art, paddingX, row2Y + 40, 360, 40, '600', '#f8f8f8');
+            }
+
+            ctx.restore();
+
+            // 5. CÍRCULO PUNTUACIÓN
+            const circleLineWidth = 22;
+            if (t > 4.4) {
+                const u = ((t - 4.4) % 2.4) / 2.4;
+                ctx.save(); ctx.globalAlpha = (1 - u) * 0.4; ctx.strokeStyle = colors.hex; ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.arc(circleCenterX, circleCenterY, circleRadius + 40 + u * 140, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+            }
+            { const hr = 260 * (0.92 + 0.08 * Math.sin(th)), hg = ctx.createRadialGradient(circleCenterX, circleCenterY, 90, circleCenterX, circleCenterY, hr);
+              hg.addColorStop(0, colors.hex + '00'); hg.addColorStop(.55, colors.hex + '33'); hg.addColorStop(1, colors.hex + '00');
+              ctx.globalAlpha = _a(.4,.8); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(circleCenterX, circleCenterY, hr, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; }
+
+            ctx.beginPath(); ctx.arc(circleCenterX, circleCenterY, circleRadius + 20, 0, 2 * Math.PI);
+            ctx.fillStyle = "rgba(0,0,0,0.7)"; ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 40; ctx.fill();
+            ctx.shadowColor = "transparent";
+
+            ctx.beginPath(); ctx.arc(circleCenterX, circleCenterY, circleRadius, 0, 2 * Math.PI);
+            ctx.lineWidth = circleLineWidth; ctx.strokeStyle = colors.rgba; ctx.stroke();
+
+            const realScoreNum = parseFloat(scoreStr) || 10;
+            const ringP = _a(.4,.92); let fillPercentage = (realScoreNum / 10) * ringP;
+            if(fillPercentage > 1) fillPercentage = 1;
+            
+            const arcLength = fillPercentage * (Math.PI * 2);
+            const startAngle = -Math.PI / 2; 
+            const endAngle = startAngle + arcLength;
+            
+            if(realScoreNum > 0 && ringP > 0.001) {
+                ctx.beginPath(); ctx.arc(circleCenterX, circleCenterY, circleRadius, startAngle, endAngle);
+                ctx.lineWidth = circleLineWidth; ctx.lineCap = "round"; ctx.strokeStyle = colors.hex; ctx.stroke();
+            }
+
+            if (realScoreNum > 0 && ringP > 0.001 && ringP < 1) {
+                const ea = -Math.PI / 2 + fillPercentage * Math.PI * 2, sx = circleCenterX + Math.cos(ea) * circleRadius, sy = circleCenterY + Math.sin(ea) * circleRadius;
+                const sg2 = ctx.createRadialGradient(sx, sy, 0, sx, sy, 40);
+                sg2.addColorStop(0, '#ffffff'); sg2.addColorStop(.25, colors.hex); sg2.addColorStop(1, 'transparent');
+                ctx.globalAlpha = 0.9 * (1 - clamp((ringP - .85) / .15)); ctx.fillStyle = sg2;
+                ctx.beginPath(); ctx.arc(sx, sy, 40, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+            }
+            for (let i = 0; i < 10; i++) {
+                const ang = -Math.PI / 2 + (i + .5) * Math.PI / 5, on = (i + .5) / 10 <= fillPercentage + 0.0001;
+                ctx.beginPath(); ctx.moveTo(circleCenterX + Math.cos(ang) * (circleRadius + 32), circleCenterY + Math.sin(ang) * (circleRadius + 32));
+                ctx.lineTo(circleCenterX + Math.cos(ang) * (circleRadius + 48), circleCenterY + Math.sin(ang) * (circleRadius + 48));
+                ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.strokeStyle = on ? colors.hex : 'rgba(255,255,255,0.12)';
+                ctx.shadowColor = on ? colors.hex : 'transparent'; ctx.shadowBlur = on ? 12 : 0; ctx.stroke();
+            }
+            ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
+            const shownStr = ringP >= 1 ? scoreStr : (realScoreNum * ringP).toFixed((scoreStr.split('.')[1] || '').length);
+            let fontSize = scoreStr.length > 2 ? 100 : 130;
+            ctx.font = `900 ${fontSize}px Outfit, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffffff';
+            const pop = 1 + 0.09 * Math.sin(Math.PI * clamp((p - .88) / .12));
+            ctx.save(); ctx.translate(circleCenterX, circleCenterY); ctx.scale(pop, pop); ctx.translate(-circleCenterX, -circleCenterY);
+            ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 15; ctx.fillText(shownStr, circleCenterX, circleCenterY + 8);
+            ctx.shadowColor = colors.hex; ctx.shadowBlur = 40; ctx.fillText(shownStr, circleCenterX, circleCenterY + 8);
+            ctx.restore();
+            ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+            ctx.font = '800 28px Outfit, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.fillText('/ 10', circleCenterX, circleCenterY + 88);
+
+            // 6. ICONO NATIVO (TV/LIBRO)
+            ctx.save();
+            ctx.translate(paddingX - 25, finalHeight - 80); 
+            ctx.scale(2.5, 2.5);
+            ctx.fillStyle = colors.hex;
+            ctx.shadowColor = colors.hex; ctx.shadowBlur = 15;
+            ctx.fill(new Path2D(iconPaths[currentMode]));
+            ctx.restore();
+
+            // 7. WATERMARK (Firma)
+            ctx.shadowColor = "transparent"; ctx.shadowBlur = 0;
+            ctx.font = '500 20px Outfit, sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.2)';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText("Template and tool made by @Franchowo", finalWidth / 2, finalHeight - 30);
+
+            ctx.save(); ctx.globalAlpha = fast ? 0.04 : 0.07;
+            const gf = (fast ? 0 : Math.floor(t * 12)); ctx.translate((gf * 53) % 256, (gf * 97) % 256); ctx.fillStyle = ctx.createPattern(_grain, 'repeat');
+            ctx.fillRect(-256, -256, finalWidth + 512, finalHeight + 512); ctx.restore();
+            const sp2 = clamp(t < 4 ? (t - 1.8) / 1.5 : (t - 7) / 1.5);
+            if (sp2 > 0 && sp2 < 1) {
+                const sx = -500 + (finalWidth + 1000) * ease(sp2), sg = ctx.createLinearGradient(sx - 200, -100, sx + 200, 300);
+                sg.addColorStop(0, 'transparent'); sg.addColorStop(.5, 'rgba(255,255,255,0.14)'); sg.addColorStop(1, 'transparent');
+                ctx.fillStyle = sg; ctx.fillRect(0, 0, finalWidth, finalHeight);
+            }
+            ctx.shadowColor = "transparent"; ctx.lineWidth = 2; ctx.strokeStyle = colors.hex + '40';
+            ctx.beginPath(); ctx.roundRect(1, 1, finalWidth - 2, finalHeight - 2, radiusRounded - 1); ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function saveBlob(url, name) {
+            const l = document.createElement('a'); l.download = name; l.href = url; l.click();
+        }
+        function fileBase() {
+            return (currentMode === 'anime' ? 'AnimeStats' : 'MangaStats') + '_HD_' + document.getElementById('inputTitle').value.replace(/\s+/g, '_');
+        }
+
+        async function exportToPng() {
+            const btn = document.getElementById('btnExport'), loading = document.getElementById('loadingOverlay');
+            btn.disabled = true; loading.style.display = 'flex';
+            document.getElementById('loadingText').textContent = 'Renderizando Motor FULL HD (1920x1080)...';
+            await document.fonts.ready;
+            const canvas = document.createElement('canvas'); canvas.width = finalWidth; canvas.height = finalHeight;
+            drawCard(canvas.getContext('2d'), 1, 0);
+            saveBlob(canvas.toDataURL('image/png', 1.0), fileBase() + '.png');
+            loading.style.display = 'none'; btn.disabled = false;
+            showToast('✓ Tarjeta exportada');
+        }
+
+        async function exportVideo() {
+            if (!window.MediaRecorder) { showToast('Tu navegador no puede grabar vídeo'); return; }
+            const btn = document.getElementById('btnVideo'), loading = document.getElementById('loadingOverlay'), txt = document.getElementById('loadingText');
+            btn.disabled = true; loading.style.display = 'flex'; await document.fonts.ready;
+            const canvas = document.createElement('canvas'); canvas.width = finalWidth; canvas.height = finalHeight;
+            const ctx = canvas.getContext('2d'); drawCard(ctx, 0, 0);
+            const mime = ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm', 'video/mp4;codecs=avc1'].find(m => MediaRecorder.isTypeSupported(m));
+            const opts = { videoBitsPerSecond: 24e6 }; if (mime) opts.mimeType = mime;
+            const stream = canvas.captureStream(30); try { stream.getVideoTracks()[0].contentHint = 'detail'; } catch {}
+            const rec = new MediaRecorder(stream, opts), chunks = [];
+            rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+            const stopped = new Promise(res => rec.onstop = res);
+            const DUR = 10, INTRO = 4.2; let last = -99; rec.start(); const t0 = performance.now();
+            await new Promise(res => (function f(now) {
+                const t = (now - t0) / 1000; if (now - last >= 30 || t >= DUR) { last = now; drawCard(ctx, Math.min(1, t / INTRO), t, true); }
+                txt.textContent = 'Grabando animación… ' + Math.min(100, Math.round(t / DUR * 100)) + '%';
+                if (t < DUR) requestAnimationFrame(f); else res();
+            })(t0));
+            rec.stop(); await stopped;
+            const blob = new Blob(chunks, { type: rec.mimeType || 'video/webm' }), url = URL.createObjectURL(blob);
+            saveBlob(url, fileBase() + (blob.type.includes('mp4') ? '.mp4' : '.webm')); setTimeout(() => URL.revokeObjectURL(url), 10000);
+            loading.style.display = 'none'; btn.disabled = false;
+            showToast('✓ Animación exportada');
+        }
+
+
+        /* ===== Imgur → AniList y Historial ===== */
+        // Devuelve el id del vídeo de Imgur (i.imgur.com/ID.mp4, imgur.com/ID, imgur.com/titulo-ID…) o null
+        function imgurId(raw) {
+            let u; try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); } catch { return null; }
+            if (!/(^|\.)imgur\.com$/i.test(u.hostname)) return null;
+            const parts = u.pathname.split('/').filter(Boolean);
+            if (!parts.length || ['a', 'gallery', 't', 'user'].includes(parts[0].toLowerCase())) return parts.length ? 'album' : null;
+            const last = parts[parts.length - 1].replace(/\.(mp4|gifv|webm|gif|png|jpe?g)$/i, '');
+            const id = last.includes('-') ? last.split('-').pop() : last;
+            return /^[A-Za-z0-9]{5,10}$/.test(id) ? id : null;
+        }
+        function imgurVideo() {
+            const id = imgurId(document.getElementById('inputImgur').value.trim());
+            return id && id !== 'album' ? `https://i.imgur.com/${id}.mp4` : '';
+        }
+        function updateAnilist() {
+            const raw = document.getElementById('inputImgur').value.trim(), id = imgurId(raw);
+            const hint = document.getElementById('imgurHint'), out = document.getElementById('anilistOut'), row = document.getElementById('imgurRow');
+            const ok = id && id !== 'album';
+            row.classList.toggle('bad', !!raw && !ok); hint.classList.toggle('err', !!raw && !ok);
+            hint.textContent = !raw ? 'Pega el enlace tras subir el vídeo a Imgur.'
+                : id === 'album' ? 'Es un álbum: abre el vídeo y copia su enlace directo (clic derecho → Copiar dirección del vídeo).'
+                : !ok ? 'No parece un enlace de Imgur válido.'
+                : 'Vídeo: i.imgur.com/' + id + '.mp4';
+            out.classList.toggle('on', !!ok);
+            if (!ok) return;
+            const HUB = 'https://franchowo.github.io/animanga-hub/';
+            // AniList no admite un vídeo dentro de un enlace (rompe el código): el enlace al Hub va justo debajo
+            const c = document.getElementById('anilistCenter').checked, wrap = x => c ? `~~~${x}~~~` : x;
+            let code = wrap(`webm(https://i.imgur.com/${id}.mp4)`);
+            if (document.getElementById('anilistLink').checked) code += '\n' + wrap(`[✦ Franchowo AniManga Hub ✦](${HUB})`);
+            document.getElementById('anilistCode').value = code;
+        }
+        async function copyAnilist() {
+            const ta = document.getElementById('anilistCode');
+            try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand('copy'); }
+            showToast('✓ Código copiado: pégalo en tu actividad de AniList');
+        }
+
+        // OST de YouTube (anime) y melodía original (manga)
+        function parseYouTube(raw) {
+            let u; try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); } catch { return null; }
+            if (!/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(u.hostname)) return null;
+            const p = u.pathname.split('/').filter(Boolean);
+            const id = /youtu\.be$/i.test(u.hostname) ? p[0] : u.searchParams.get('v') || (['shorts', 'embed', 'live'].includes(p[0]) ? p[1] : null);
+            if (!/^[\w-]{11}$/.test(id || '')) return null;
+            const t = u.searchParams.get('t') || u.searchParams.get('start') || '', m = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+            return { youtube: id, start: m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0 };
+        }
+        function checkOst() {
+            const v = document.getElementById('inputOst').value.trim(), y = v ? parseYouTube(v) : null, h = document.getElementById('ostHint');
+            h.classList.toggle('err', !!v && !y);
+            h.textContent = !v ? 'Sonará al abrir la ficha. Puedes añadir ?t=segundos para empezar en un punto.'
+                : !y ? 'No parece un enlace de vídeo de YouTube.' : '✓ Vídeo ' + y.youtube + (y.start ? ' · empieza en ' + y.start + ' s' : '');
+            return y;
+        }
+        let _melOn = false, _moodTouched = false;
+        { const sel = document.getElementById('inputMood');
+          sel.innerHTML = Object.entries(Melody.MOODS).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join('');
+          sel.addEventListener('change', () => { _moodTouched = true; });
+          document.getElementById('inputScore').addEventListener('input', () => { if (!_moodTouched) sel.value = Melody.byScore(document.getElementById('inputScore').value); });
+          sel.value = Melody.byScore(document.getElementById('inputScore').value); }
+        function melodyParams() {
+            return { mood: document.getElementById('inputMood').value, seed: Melody.forEntry({ id: (document.getElementById('inputEndDate').value || '') + '-manga-' +
+                document.getElementById('inputTitle').value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) }).seed };
+        }
+        function previewMelody(restart) {
+            const b = document.getElementById('btnMelody');
+            if (_melOn && !restart) { Melody.stop(); _melOn = false; b.textContent = '▶ Escuchar'; return; }
+            Melody.play(melodyParams()); _melOn = true; b.textContent = '■ Parar';
+        }
+
+        async function addToHistory() {
+            const btn = document.getElementById('btnHistory');
+            const title = document.getElementById('inputTitle').value.trim();
+            const end = document.getElementById('inputEndDate').value, start = document.getElementById('inputStartDate').value || end;
+            if (!title) { showToast('Falta el título'); return; }
+            if (!end) { showToast('Pon la fecha de fin'); return; }
+            const raw = document.getElementById('inputImgur').value.trim(), video = imgurVideo();
+            const ostRaw = document.getElementById('inputOst').value.trim(), ost = currentMode === 'anime' && ostRaw ? checkOst() : null;
+            if (currentMode === 'anime' && ostRaw && !ost) { showToast('Revisa el enlace de YouTube de la OST'); return; }
+            if (raw && !video) { showToast('Revisa el enlace de Imgur'); return; }
+            const what = (currentMode === 'anime' ? 'anime' : 'manga') + ' · ' + _fmt(end);
+            if (!confirm(`Añadir "${title}" (${what}) al historial y publicarlo en la web?` + (video ? '' : '\n\nSin enlace de Imgur: solo se guardará la imagen.'))) return;
+            btn.disabled = true; const old = btn.textContent; btn.textContent = 'Guardando…';
+            try {
+                await document.fonts.ready;
+                const big = document.createElement('canvas'); big.width = finalWidth; big.height = finalHeight;
+                drawCard(big.getContext('2d'), 1, 0);
+                const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
+                const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(big, 0, 0, 1280, 720);
+                let image = c.toDataURL('image/webp', 0.9);
+                if (!image.startsWith('data:image/webp')) image = c.toDataURL('image/jpeg', 0.92);
+                const v = id => document.getElementById(id).value.trim();
+                const details = currentMode === 'anime'
+                    ? { episodes: v('inputEpisodes'), studio: v('inputStudio'), season: `${v('inputSeason')} ${v('inputYear')}`, character: v('inputCharacter') }
+                    : { chapters: v('inputEpisodes'), story: v('inputStudio'), art: v('inputArt') };
+                const score = parseFloat(v('inputScore'));
+                const r = await fetch('/api/history', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ kind: currentMode, title, start, end, score: isNaN(score) ? null : score, video, details, image, publish: true,
+                        ost: ost || null, melody: currentMode === 'manga' ? { mood: document.getElementById('inputMood').value } : null }) })
+                    .then(r => r.json()).catch(() => ({ ok: false, error: 'Abre Templates desde el editor' }));
+                if (!r.ok) throw new Error(r.error);
+                btn.classList.add('done'); btn.textContent = r.replaced ? '✓ Actualizado en historial' : '✓ Añadido a historial';
+                showToast(r.message === 'Published' ? '✓ Publicado: la web se actualiza en 1–2 min' : r.message);
+                setTimeout(() => { btn.classList.remove('done'); btn.textContent = old; }, 4000);
+            } catch (e) {
+                btn.textContent = old; showToast('No se pudo guardar: ' + e.message);
+            }
+            btn.disabled = false;
+        }
+        window.addEventListener('resize', updatePreview);
+        document.fonts.ready.then(updatePreview);
+        function _iso(d) { const z = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()); }
+        function _fmt(v) { if (!v) return ''; const [y, m, d] = v.split('-'); return d + '/' + m + '/' + y.slice(2); }
+        function openPicker(el) { try { el.showPicker(); } catch {} }
+        function syncDates(changed) {
+            const a = document.getElementById('inputStartDate'), b = document.getElementById('inputEndDate');
+            if (a.value && b.value && a.value > b.value) { if (changed === 'start') b.value = a.value; else a.value = b.value; }
+            document.getElementById('inputWatched').value = [_fmt(a.value), _fmt(b.value)].filter(Boolean).join(' - ');
+            updatePreview();
+        }
+        function setToday() { document.getElementById('inputEndDate').value = _iso(new Date()); syncDates('end'); }
+        { const t = _iso(new Date());
+          document.getElementById('inputStartDate').value = t; document.getElementById('inputEndDate').value = t;
+          document.getElementById('inputWatched').value = _fmt(t) + ' - ' + _fmt(t); }
+        const _sr = document.getElementById('staticRing'); _sr.style.setProperty('--pct', 0); void _sr.offsetWidth;
+        toggleMode();
+    </script>
+</body>
+</html>

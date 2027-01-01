@@ -115,7 +115,7 @@ body.auth-locked { overflow: hidden; }
 .tile-icon { grid-row: span 2; font-size: 1.9rem; }
 .tile-name { font: 400 1.25rem var(--display); text-transform: uppercase; }
 .tile-desc { font-size: .88rem; }
-.tile--planificador, .tile--opening-ranker { background: #2a1745; }
+.tile--planificador, .tile--opening-ranker, .tile--editor { background: #2a1745; }
 .tile--registro, .tile--top-global { background: #0b7285; }
 .install { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; margin-bottom: 16px; border-radius: var(--r-md); background: var(--tint); }
 .install p { margin: 0; }
@@ -282,3 +282,13 @@ body.auth-locked { overflow: hidden; }
   .season-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .plan-filters .btn, .plan-save, .plan-save .btn { width: 100%; } .plan-filters { width: 100%; } .filter-group { flex: 1; } .filter-group:nth-child(3) { flex-basis: 100%; } .filter-group :is(select, input) { width: 100%; } .filter-panel { padding: 12px; }
   .ranker-toolbar { margin: 0 0 12px; } .ranker-duel { grid-template-columns: 1fr; gap: 8px; } .ranker-vs { text-align: center; } .ranker-pick { flex-direction: row; } .ranker-pick .ranker-info { text-align: left; } .ranker-duel-cover.img-container { width: 78px; height: 110px; } .ranker-link { grid-template-columns: 1fr; }
 }
+
+/* --- Editor --- */
+.ed-box { padding: 16px; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--glass-border); border-radius: 16px; }
+.ed-box ol { padding-left: 1.3em; margin: 0 0 14px; } .ed-box li { margin-bottom: 8px; } .ed-box p { margin: 0 0 12px; }
+.ed-box form, .ed-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .ed-box form input { flex: 1 1 240px; }
+.ed-box p a, .ed-box li a { color: var(--brand); overflow-wrap: anywhere; }
+.ed-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.ed-links a { display: grid; place-items: center; min-height: 64px; padding: 10px; text-align: center; text-decoration: none; font: 700 .98rem var(--body); color: var(--dark); background: var(--surface); border: 1px solid #c9bdc3; border-radius: var(--r-md); }
+.ed-links a:hover { background: var(--tint); border-color: var(--brand); color: var(--brand); }
+.ed-msg:empty { display: none; } .ed-msg { color: var(--neon-red); font-weight: 600; }

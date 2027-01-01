@@ -14,7 +14,8 @@ const VIEW_META = {
     libraryView: { slug: 'registro', label: 'Registro', icon: '🗂️', desc: 'Toda tu lista, con copia de seguridad.' },
     rankerView: { slug: 'opening-ranker', label: 'OP y ED', icon: '⚔️', desc: 'Ordena openings y endings a duelos.' },
     plantillasView: { slug: 'plantillas', label: 'Plantillas', icon: '🎬', desc: 'Imágenes y montaje para tus vídeos.' },
-    topGlobalView: { slug: 'top-global', label: 'Top global', icon: '📈', desc: 'Tu top 200 de anime, listo para vídeo.' }
+    topGlobalView: { slug: 'top-global', label: 'Top global', icon: '📈', desc: 'Tu top 200 de anime, listo para vídeo.' },
+    editorView: { slug: 'editor', label: 'Editor', icon: '✏️', desc: 'Edita y publica la web pública.' }
 };
 
 function buildHash(viewId, params = {}) {
@@ -101,6 +102,7 @@ function showView(viewId, params = {}) {
     else if (viewId === 'planificadorView') initMasterDataFetch(() => initPlanificadorFetch());
     else if (viewId === 'libraryView') initMasterDataFetch(() => renderLibrary());
     else if (viewId === 'rankerView') initMasterDataFetch(() => fillRankerYears());
+    else if (viewId === 'editorView') renderEditorAccess();
     else if (viewId === 'plantillasView') renderPlantillas();
     else if (viewId === 'topGlobalView') {
         renderTopGlobal();

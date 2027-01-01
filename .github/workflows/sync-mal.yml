@@ -28,6 +28,9 @@ jobs:
       - name: Download latest YouTube videos
         run: python tools/sync_youtube.py || echo "YouTube sync failed; keeping previous videos"
 
+      - name: Measure the volume of new OSTs
+        run: python tools/yt_loudness.py || echo "OST volume failed; they play at their own volume"
+
       - name: Commit if the list changed
         run: |
           if [ -z "$(git status --porcelain -- data/ assets/studios/)" ]; then

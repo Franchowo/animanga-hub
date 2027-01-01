@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- El editor solo funciona en tu ordenador: fuera de él, a la web pública -->
-  <script>if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace("index.html");</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Fuera de tu ordenador guarda en GitHub (y pide antes la clave de la zona privada) -->
+  <script src="assets/editor-cloud.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -29,7 +29,8 @@
     .banner-pick button.auto { display: grid; place-items: center; font: 600 .75rem var(--body); color: var(--ink); background: #f6f1f3; }
     .banner-pick button[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(212,8,79,.25); }
     #podium-picks label { flex-direction: column; align-items: stretch; gap: 4px; flex: 1 1 220px; }
-    #podium-picks select { font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: var(--r-sm); }
+    #podium-picks label { min-width: 0; max-width: 100%; }
+    #podium-picks select { max-width: 100%; font: .85rem var(--body); padding: 6px 8px; border: 1px solid #ccc; border-radius: var(--r-sm); }
     .cover-card.is-hidden { opacity: .3; }
     .cover-card.is-edited::before {
       content: "✎"; position: absolute; top: 2px; right: 4px; z-index: 2; color: #fff; font-size: .8rem;
@@ -58,6 +59,7 @@
     }
   </style>
   <script src="assets/bg.js" defer></script>
+  <script src="assets/no-zoom.js" defer></script>
 </head>
 <body>
   <div class="ed-bar">

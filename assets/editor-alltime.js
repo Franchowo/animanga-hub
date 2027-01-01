@@ -257,7 +257,7 @@
   $("list").addEventListener("pointerdown", e => {
     const row = e.target.closest(".rk-row");
     if (!row || e.button !== 0 || $("q").value) return;
-    if (!e.target.closest(".grip, .cv, .nm") || e.target.closest("button, input")) return;
+    if (!e.target.closest(e.pointerType === "touch" ? ".grip" : ".grip, .cv, .nm") || e.target.closest("button, input")) return;
     e.preventDefault();
     const r = row.getBoundingClientRect();
     const ph = document.createElement("li");

@@ -3,7 +3,7 @@
 // - Portadas y fuentes: copia primero (no cambian).
 // - Google Sheets y las APIs nunca se guardan aquí: pueden llevar tu clave.
 // Sube VERSION solo si cambia este archivo o la lista SHELL.
-const VERSION = "animanga-1";
+const VERSION = "animanga-2";
 const COVERS = "animanga-covers";
 const FONTS = "animanga-fonts";
 const MAX_COVERS = 800;
@@ -11,9 +11,9 @@ const TIMEOUT = 4000;
 const V = "assets/vault/";
 const SHELL = [
   "index.html", "private.html", "manifest.json", "data/library.json",
-  "assets/base.css?v=3", "assets/styles.css?v=4", "assets/bg.js", "assets/install.js", "assets/favicon.svg", V + "vault.css",
+  "assets/base.css?v=4", "assets/styles.css?v=5", "assets/bg.js", "assets/install.js", "assets/no-zoom.js", "assets/editor-cloud.js", "assets/favicon.svg", V + "vault.css",
   ...["config", "utils", "ui", "visual", "sortable", "auth", "state", "anilist", "local-store", "sheets-api", "cloud-sync", "app", "library",
-    "calificador", "planificador", "ranker", "plantillas", "montaje", "topglobal", "pwa"].map(f => `${V}${f}.js`),
+    "calificador", "planificador", "ranker", "plantillas", "montaje", "topglobal", "editor-access", "pwa"].map(f => `${V}${f}.js`),
   ...["general", "general-sin-cambios", "winter", "spring", "summer", "fall"].map(f => `assets/plantillas/${f}.png`),
   ...["latin-600", "latin-700", "latin-ext-600", "latin-ext-700"].map(f => `assets/fonts/barlow-${f}-normal.woff2`),
 ];

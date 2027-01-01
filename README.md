@@ -17,9 +17,11 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `past-years.html`, `past-year.html?y=2025` | Yearly wrapped (image or live template) and every anime completed that year, by score |
 | `alltime.html` | All-Time Top: every scored anime, franchises merged (mean score), top 10 podium, editions with NEW!/▲/▼/= |
 | `rankings.html` | Genres & Studios: both rankings by mean score, top 10 highlighted, with ▲/▼, mean changes and the anime behind each one |
-| `history.html` | Completed History: every stat card made with the private Templates tool, by year (anime/manga filter, click to play the Imgur animation) |
+| `history.html` | Completed History: every stat card made with the Templates tool, by year (anime/manga filter, click to play the Imgur animation) |
 | `data/history.json`, `assets/history/` | History entries and their card images (added from Templates → **Añadir a historial**). Each card plays music when opened: a YouTube OST for anime, an original melody (`assets/melody.js`) for manga; set them in the editor's **History** tab |
-| `editor.html`, `editor-milestones.html`, `editor-years.html`, `editor-alltime.html` | Private editor: Yearly Ranks, Milestones, Past Years, Challenges and All-Time Top tabs (only works through the local server) |
+| `editor.html`, `editor-milestones.html`, `editor-years.html`, `editor-alltime.html` | Private editor: Yearly Ranks, Milestones, Past Years, Challenges and All-Time Top tabs |
+| `editor-templates.html`, `editor-templates-tool.html` | Templates: makes the stat cards and adds them to the history |
+| `assets/editor-cloud.js` | Runs the editor on the web: does in the browser what `tools/editor_server.py` does on the computer, and saves to GitHub |
 | `data/mal.json` | Snapshot of my MAL list (all completed anime; unscored ones have score 0) |
 | `data/years/AAAA.json`, `data/profile.json` | Past Years: your picks per year and, once closed, its frozen stats |
 | `tools/year_stats.py` | Computes each year's wrapped stats (single source for editor, auto-close and site) |
@@ -33,6 +35,7 @@ No build step: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 | `tools/sync_mal.py` | Downloads my MAL list into `data/mal.json` |
 | `data/rankings.json`, `tools/taste_ranks.py` | Genre and studio rankings with their change history; updated on every MAL sync (`--rebuild` redoes the history from git) |
 | `data/studios.json`, `assets/studios/`, `tools/studio_logos.py` | Studio logos from MAL; a new studio's logo is downloaded when it enters the ranking |
+| `tools/yt_loudness.py` | Fills in the volume of new OSTs on each sync (the web editor cannot read it) |
 | `assets/genre-icons.js` | Hand-drawn SVG icon for each genre |
 | `tools/editor_server.py` | Local server for the editor |
 | `private.html`, `assets/vault/` | Private area (see below), opened with the 🔒 in the home footer |
@@ -46,13 +49,14 @@ Tools moved from OTAKU HUB, in Spanish: **Calificador**, **Planificador**, **Reg
 
 - It opens with an access key that the Apps Script backend checks (`OTAKU_HUB_KEY`, see `docs/SEGURIDAD.md`). Ratings, planner and exported rankings live in a private Google Sheet; the key is never in this repo.
 - The code of these pages and `data/library.json` are public, like the MAL profile they come from. MAL notes and tags are left out.
+- **Editor**: the same editor as on the computer, from any device. Once per device it asks for a fine-grained GitHub token limited to this repo (Contents and Actions, read and write). The token stays on that device; 🔒 removes it. *Save changes* keeps a draft on the device and *Publish* uploads every draft in one commit, merging with whatever changed on GitHub meanwhile.
 - Exports: Excel, CSV, MAL XML, JSON, text, and a full backup that also includes the Sheet and this device's rankings.
 - Phone: open the site in Chrome → menu → **Install app**. The home, the list and the unlocked tools also open offline.
 - After changing `SHELL` or `sw.js`, raise `VERSION` in `sw.js`.
 
 ## Editing
 
-Double-click **Open AniManga Editor** on the Desktop (or `Open Editor.bat` in this folder). A small window opens and the editor appears in your browser. Keep that window open while you edit; close it to stop the editor.
+From any device: private area → **Editor**. On the computer you can also double-click **Open AniManga Editor** on the Desktop (or `Open Editor.bat` in this folder). A small window opens and the editor appears in your browser. Keep that window open while you edit; close it to stop the editor.
 
 In the editor:
 

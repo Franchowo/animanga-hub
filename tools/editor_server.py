@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import sync_mal  # noqa: E402
 import year_stats  # noqa: E402
 import sync_youtube  # noqa: E402
+from yt_loudness import yt_loudness  # noqa: E402
 import urllib.parse  # noqa: E402
 import urllib.request  # noqa: E402
 
@@ -58,26 +59,6 @@ def publish():
 
 
 MOODS = {"tender", "bittersweet", "melancholic", "hopeful", "playful", "mysterious", "nostalgic"}
-
-
-_LOUDNESS = {}
-
-
-def yt_loudness(video_id):
-    """Volumen de un vídeo respecto al nivel de referencia de YouTube (dB, >0 = más fuerte).
-    La web lo usa para que todas las OST suenen igual de fuerte. None si no se puede leer."""
-    if video_id not in _LOUDNESS:
-        try:
-            req = urllib.request.Request(f"https://www.youtube.com/watch?v={video_id}",
-                                         headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"})
-            with urllib.request.urlopen(req, timeout=15) as r:
-                html = r.read().decode("utf-8", "replace")
-            m = re.search(r'"loudnessDb":(-?[\d.]+)', html)
-            _LOUDNESS[video_id] = round(float(m.group(1)), 2) if m else None
-        except Exception as e:
-            print(f"Could not read the loudness of {video_id}: {e}")
-            return None
-    return _LOUDNESS[video_id]
 
 
 def clean_sound(entry, data):
