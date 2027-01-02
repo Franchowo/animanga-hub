@@ -17,7 +17,7 @@
    "Spring": 61316,
    "Fall": 61990
   },
-  "avatar": "assets/years/avatar-2026.jpg?v=1796337032816",
+  "avatar": "assets/years/avatar-2026.png?v=1798853865150",
   "tierOrder": [
    61316,
    58883,
@@ -188,7 +188,7 @@
    {
     "name": "Wit Studio",
     "count": 19,
-    "mean": 8.0
+    "mean": 8
    },
    {
     "name": "Kinema Citrus",
